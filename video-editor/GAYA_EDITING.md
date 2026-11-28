@@ -61,3 +61,12 @@ Langkah:
 - **Teks end card** boleh diubah per video: `OUTRO = ("FOLLOW *Bang Taf*", "Part 2: ...")`.
 - **Salah sebut / ayat bercanggah dibuang** (cth. "bukan angka yang sangat besar" yang bercanggah dengan "prestasi terbaik").
 - Spec setiap video disimpan di `projects/`.
+
+## 5. Auto-tighten jeda (sejak video #2 v2)
+
+- Sebelum render, setiap potongan dianalisis semula: senyap ≥0.2s pada -33dB (selepas highpass 100Hz) dikesan.
+- Jeda dalam ayat yang > 0.30s dipendekkan kepada ~0.15s; hujung potongan dirapatkan (0.07s sebelum suara, 0.10s selepas).
+- Setiap potongan dalam ayat diberi punch-in zoom 1.07x supaya jump cut nampak sengaja.
+- Semak ulangan ayat: angka/fakta yang sama disebut > 2 kali tanpa maklumat baru → buang.
+- Matikan untuk potongan tertentu dengan `notighten=True` dalam spec.
+- Prasyarat: `work/sil33_<klip>.txt` (ffmpeg `highpass=f=100,silencedetect=n=-33dB:d=0.2`).

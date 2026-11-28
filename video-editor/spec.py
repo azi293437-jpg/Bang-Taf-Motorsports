@@ -37,8 +37,6 @@ P = [
  ('B',  1.45,  4.95, "Jadi daripada kita tanya ekonomi teruk ke tak,", dict(bg='studio', z=1.0)),
  ('B',  8.60, 10.65, "soalan yang lebih *menarik* ialah:", dict(bg='studio', z=1.15)),
  ('B', 13.95, 18.85, "Apa yang sebenarnya sedang berlaku kepada *kuasa membeli* rakyat Malaysia?", dict(bg='studio', z=1.0, qmarks=True)),
- ('B', 21.30, 23.35, "Sebab satu benda yang jelas,", dict(bg='proton', z=1.1)),
- ('B', 29.95, 36.95, "*22,632 unit* dalam masa satu bulan ini bukan angka yang *kecil*.", dict(bg='proton', z=1.0, z2=1.08)),
  ('B', 37.05, 40.05, "Dan sebagai orang yang memang dalam *industri kereta*,", dict(bg='showroom', z=1.15)),
  ('B', 40.25, 42.85, "aku akan *breakdown* satu lagi benda:", dict(bg='showroom', layout='pip')),
  ('B', 43.12, 49.30, "kereta Proton yang mana sebenarnya *paling banyak dibeli* oleh rakyat Malaysia sekarang.", dict(bg='showroom', layout='pip')),
@@ -74,7 +72,6 @@ O = [
  ('card', ('A',177.40), ('A',179.62), dict(img='c_pcb95', y=280, w=900, src='paultan.org', sfx='whoosh')),
  ('chip', ('A',178.08), ('A',179.62), dict(emoji="⚡", text="EV makin laju!", y=930, sfx='ding')),
  # penutup
- ('bignum', ('B',30.0), ('B',36.95), dict(text="22,632", color='gold', y=1545, size=180, sub="UNIT DALAM 1 BULAN", sfx='boom')),
  ('chip', ('B',38.86), ('B',40.05), dict(emoji="🔧", text="Orang dalam *industri kereta*", y=1500, sfx='pop')),
  ('card', ('B',44.0), ('B',49.30), dict(img='c_p61fc', y=200, w=540, x=320, rot=4, label='Proton X50', sfx='whoosh')),
  ('card', ('B',45.3), ('B',49.30), dict(img='c_pe508', y=235, w=540, x=760, rot=-4, label='Proton Saga', sfx='whoosh')),

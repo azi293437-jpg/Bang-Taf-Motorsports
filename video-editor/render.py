@@ -33,12 +33,49 @@ def emoji(ch, size):
     return _ec[k]
 
 # ------------------------------------------------------------------ timeline
+# auto-tighten: collapse pauses inside/around each piece (silence -33dB, >=0.2s, after 100Hz highpass)
+TIGHT = dict(head=0.07, tail=0.10, gap_keep_after=0.08, gap_keep_before=0.07, min_gap=0.30)
+def _sil(c):
+    f = f'{S}/work/sil33_{ISL[c]}.txt'
+    if not os.path.exists(f): return []
+    return [tuple(map(float, l.split())) for l in open(f) if len(l.split()) == 2]
+SIL = {c: _sil(c) for c in CLIPS}
+def tighten(c, s, e, op):
+    if op.get('notighten') or not SIL.get(c): return [(s, e)]
+    sp = [[s, e]]
+    for a, b in SIL[c]:
+        if b - a < 0.2 or b <= s or a >= e: continue
+        nsp = []
+        for x, y in sp:
+            if b <= x or a >= y: nsp.append([x, y]); continue
+            if a > x: nsp.append([x, a])
+            if b < y: nsp.append([b, y])
+        sp = nsp
+    sp = [x for x in sp if x[1] - x[0] > 0.04]
+    if not sp: return [(s, e)]
+    segs = [[max(s, sp[0][0] - TIGHT['head']), None]]
+    for k in range(len(sp) - 1):
+        g0, g1 = sp[k][1], sp[k + 1][0]
+        if g1 - g0 > TIGHT['min_gap']:
+            segs[-1][1] = g0 + TIGHT['gap_keep_after']; segs.append([g1 - TIGHT['gap_keep_before'], None])
+    segs[-1][1] = min(e, sp[-1][1] + TIGHT['tail'])
+    return [tuple(x) for x in segs]
+
 pieces = []
 cur = 0
 for i, (c, s, e, txt, op) in enumerate(P):
-    n = int(round((e - s) / SPEED * FPS))
-    pieces.append(dict(i=i, clip=c, s=s, e=e, n=n, f0=cur, txt=txt, op=op))
+    segs = []; n = 0
+    for ss, ee in tighten(c, s, e, op):
+        k = int(round((ee - ss) / SPEED * FPS))
+        if k > 0: segs.append(dict(s=ss, e=ee, f0=n, n=k)); n += k
+    pieces.append(dict(i=i, clip=c, s=s, e=e, n=n, f0=cur, txt=txt, op=op, segs=segs))
     cur += n
+
+def loc(p, t):
+    for g in p['segs']:
+        if t < g['s']: return g['f0'] / FPS
+        if t <= g['e']: return g['f0'] / FPS + (t - g['s']) / SPEED
+    return p['n'] / FPS
 TOTAL = cur
 OUT_N = int(2.2 * FPS)
 
@@ -46,7 +83,7 @@ def anchor(a):
     c, t = a
     for p in pieces:
         if p['clip'] == c and p['s'] - 0.06 <= t <= p['e'] + 0.06:
-            return p['f0'] / FPS + (min(max(t, p['s']), p['e']) - p['s']) / SPEED
+            return p['f0'] / FPS + loc(p, t)
     raise ValueError('anchor not in any piece: %r' % (a,))
 
 # ------------------------------------------------------------------ markup + captions
@@ -91,7 +128,7 @@ for p in pieces:
     toks = parse_markup(p['txt'])
     ws = piece_words(p)
     T0 = p['f0'] / FPS; ps, pe = p['s'], p['e']
-    def o(t): return T0 + (min(max(t, ps), pe) - ps) / SPEED
+    def o(t): return T0 + loc(p, t)
     if len(ws) == len(toks) and ws:
         times = [o(w['s'] + 0.04) for w in ws]
     else:
@@ -594,6 +631,8 @@ def compose(fr_raw, p, fi):
     if layout == 'full':
         z = op.get('z', 1.0); z2 = op.get('z2')
         if z2: z = z + (z2 - z) * ease_io(u / dur)
+        lf = fi - p['f0']; si = sum(1 for g in p['segs'] if g['f0'] <= lf) - 1
+        if si % 2 == 1: z *= 1.07   # jump-cut punch-in on internal cuts
         dx = dy = 0
         sh = op.get('shake')
         if sh:
@@ -646,9 +685,11 @@ def render_range(a, b, out):
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for p in pieces:
-        lo = max(a, p['f0']); hi = min(b, p['f0'] + p['n'])
+      for g in p['segs']:
+        G0 = p['f0'] + g['f0']
+        lo = max(a, G0); hi = min(b, G0 + g['n'])
         if lo >= hi: continue
-        st = p['s'] + (lo - p['f0']) / FPS * SPEED
+        st = g['s'] + (lo - G0) / FPS * SPEED
         dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{st:.4f}', '-i', CLIPS[p['clip']], '-vf', f'setpts=(PTS-STARTPTS)/{SPEED},fps={FPS}', '-frames:v', str(hi - lo),
                                 '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
         last = None
@@ -671,7 +712,8 @@ if __name__ == '__main__':
         fi = int(sys.argv[2])
         if fi >= TOTAL: outro(fi).save(sys.argv[3]); sys.exit()
         p = [q for q in pieces if q['f0'] <= fi < q['f0'] + q['n']][0]
-        st = p['s'] + (fi - p['f0']) / FPS * SPEED
+        g = [x for x in p['segs'] if x['f0'] <= fi - p['f0'] < x['f0'] + x['n']][0]
+        st = g['s'] + (fi - p['f0'] - g['f0']) / FPS * SPEED
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{st:.4f}', '-i', CLIPS[p['clip']], '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
         im = compose(np.frombuffer(raw, np.uint8).reshape(1280, 720, 3), p, fi)
         # warm previous overlays' state not needed
