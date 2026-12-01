@@ -27,6 +27,11 @@ for c in tl:
         base=tx.strip(',.?'); 
         if base in FIX: tx=tx.replace(base,FIX[base])
         ws.append([c['start']+max(s,a0)-a0, c['start']+min(e,a1)-a0, tx, si])
+    j=[]
+    for w in ws:
+        if j and w[2].startswith('-'): j[-1]=[j[-1][0],w[1],j[-1][2]+w[2],j[-1][3]]
+        else: j.append(w)
+    ws=j
     # merge "abang Taf" -> "Bang Taf"
     m=[]
     for w in ws:
@@ -59,21 +64,34 @@ for i,ch in enumerate(subs):
     t0=ch[0][0]; t1=ch[-1][1]+0.25
     if i+1<len(subs): t1=min(max(t1,ch[-1][1]),subs[i+1][0][0]) if subs[i+1][0][0]-ch[-1][1]<0.6 else t1
     ch.insert(0,(t0,t1))
-# question marks for the interviewer's questions
-SF=F('InterDisplay-ExtraBold',66)
+for ch in subs:
+    if ch[0][0]<C['HOOK']['start']+C['HOOK']['dur'] and ch[0][1]>=C['HOOK']['start']+C['HOOK']['dur']-0.5:
+        ch[0]=(ch[0][0],C['HOOK']['start']+C['HOOK']['dur'])
+SF=F('InterDisplay-ExtraBold',66); BF=F('InterDisplay-BlackItalic',104)
 _cache={}
-def sub_sprite(idx,active):
-    key=(idx,active)
+def sub_sprite(idx,active,big=False):
+    key=(idx,active,big)
     if key in _cache: return _cache[key]
-    ch=subs[idx]; ws=[w[2].upper() for w in ch[1:]]
-    sp=SF.getlength(' '); widths=[SF.getlength(w) for w in ws]
-    tw=int(sum(widths)+sp*(len(ws)-1)); pad=24
-    im=Image.new('RGBA',(tw+2*pad,110+2*pad),(0,0,0,0)); d=ImageDraw.Draw(im); x=pad
-    for k,w in enumerate(ws):
-        col=GOLD if k==active else WHITE
-        d.text((x,pad+8),w,font=SF,fill=col,stroke_width=8,stroke_fill=(0,0,0))
-        x+=widths[k]+sp
-    if im.width>980: im=im.resize((980,int(im.height*980/im.width)),Image.LANCZOS)
+    ch=subs[idx]; ws=[w[2].upper().rstrip(',') for w in ch[1:]]
+    FNT=BF if big else SF
+    sp=FNT.getlength(' '); widths=[FNT.getlength(w) for w in ws]
+    lines=[list(range(len(ws)))]
+    if big and sum(widths)+sp*(len(ws)-1)>900 and len(ws)>1:
+        best=None
+        for cut in range(1,len(ws)):
+            a=sum(widths[:cut])+sp*(cut-1); b=sum(widths[cut:])+sp*(len(ws)-cut-1)
+            if best is None or max(a,b)<best[0]: best=(max(a,b),cut)
+        lines=[list(range(best[1])),list(range(best[1],len(ws)))]
+    lh=(128 if big else 110); pad=24
+    lw=[sum(widths[k] for k in L)+sp*(len(L)-1) for L in lines]
+    im=Image.new('RGBA',(int(max(lw))+2*pad,lh*len(lines)+40+2*pad),(0,0,0,0)); d=ImageDraw.Draw(im)
+    for li,L in enumerate(lines):
+        x=pad+(max(lw)-lw[li])/2
+        for k in L:
+            col=GOLD if (k==active or (big and k<active)) else WHITE
+            d.text((x,pad+8+li*lh),ws[k],font=FNT,fill=col,stroke_width=11 if big else 8,stroke_fill=(0,0,0))
+            x+=widths[k]+sp
+    if im.width>990: im=im.resize((990,int(im.height*990/im.width)),Image.LANCZOS)
     sh=im.split()[3].filter(ImageFilter.GaussianBlur(10)).point(lambda v:v*0.6)
     base=Image.new('RGBA',im.size,(0,0,0,0)); base.putalpha(sh)
     base.alpha_composite(im); _cache[key]=base; return base
@@ -91,12 +109,16 @@ CONG=pill('TAHNIAH & SELAMAT MEMANDU!',F('InterDisplay-ExtraBold',46),fg=BLACK,b
 CONG=shadow(CONG,rad=16)[0]
 def cx(sp): return (W-sp.width)//2
 ctaS=C['CTA']['start']
+HOOK_END=C['HOOK']['start']+C['HOOK']['dur']
+_ga=(np.clip(1-np.abs(np.linspace(0,1,1100)-0.55)/0.55,0,1)**1.2*120).astype(np.uint8)
+HOOK_GRAD=Image.new('RGBA',(W,1100),(0,0,0,0)); HOOK_GRAD.putalpha(Image.fromarray(np.repeat(_ga[:,None],W,1)))
+HTAG=shadow(pill('PELANGGAN BANG TAF  \u2022  PROTON S70',F('Inter-ExtraBold',34)),rad=12)[0]
 OV=[ # sprite, x, y, t_in, t_out, anim
- (HOOK,58,430,0.25,C['A']['start']+C['A']['dur']-0.15,'up'),
- (LT,40,1110,C['C']['start']+0.3,C['C']['start']+3.8,'left'),
- (Q1,None,300,C['D2']['start']+1.9,C['F']['start']+C['F']['dur'],'pop'),
+ (HTAG,None,440,0.05,HOOK_END,'up'),
+ (LT,40,1110,C['C']['start']+0.2,C['C']['start']+C['C']['dur'],'left'),
+ (HOOK,58,430,C['S70']['start']+0.15,C['S70']['start']+C['S70']['dur']-0.1,'up'),
  (Q2,None,300,C['G2']['start']+0.4,C['H']['start']+0.6,'pop'),
- (FEAT,None,290,C['H']['start']+1.3,C['I']['start']+2.6,'left'),
+ (FEAT,None,290,C['H']['start']+1.3,C['Q']['start']+2.0,'left'),
  (Q3,None,300,C['J1']['start']+0.3,C['J2']['start']+C['J2']['dur']+0.3,'pop'),
  (STAMP,None,520,C['K2']['start']+0.05,C['X']['start']+0.9,'stamp'),
  (CONG,None,380,C['X']['start']+0.5,ctaS,'up'),
@@ -178,15 +200,20 @@ import os
 def composite(f,t):
     if os.environ.get("NOGFX"): return f
     im=Image.fromarray(f).convert('RGBA')
+    if t<HOOK_END+0.3:
+        a=1.0 if t<HOOK_END else max(0,1-(t-HOOK_END)/0.3)
+        g=HOOK_GRAD.copy(); g.putalpha(HOOK_GRAD.split()[3].point(lambda v:int(v*a))); im.alpha_composite(g,(0,0))
     if t<ctaS: im.alpha_composite(LOGO,(36,150))
     for sp,x,y,a,b,an in OV: place(im,sp,x,y,t,a,b,an)
     for i,ch in enumerate(subs):
         (t0,t1)=ch[0]
         if t0<=t<t1:
             act=max([k for k,w in enumerate(ch[1:]) if w[0]<=t+0.02] or [0])
-            sp=sub_sprite(i,act); p=ease((t-t0)/0.12); s=0.88+0.12*p
-            if s<0.999: sp=sp.resize((int(sp.width*s),int(sp.height*s)),Image.BILINEAR)
-            im.alpha_composite(sp,((W-sp.width)//2,1300+int((140-sp.height)/2)))
+            big=t0<HOOK_END
+            sp=sub_sprite(i,act,big); p=ease((t-t0)/(0.16 if big else 0.12)); s=(0.75+0.25*back((t-t0)/0.2)) if big else 0.88+0.12*p
+            if abs(s-1)>0.001: sp=sp.resize((max(1,int(sp.width*s)),max(1,int(sp.height*s))),Image.BILINEAR)
+            if big: im.alpha_composite(sp,((W-sp.width)//2,520+int((300-sp.height)/2)))
+            else: im.alpha_composite(sp,((W-sp.width)//2,1300+int((140-sp.height)/2)))
     return np.array(im.convert('RGB'))
 last=None; n=0; outframes=[]
 for c in tl:
@@ -209,7 +236,9 @@ for c in tl:
             continue
         assert any(tr[0]==c['vsrc'] and tr[1]-1e-6<=st<tr[2] for tr in P.tr), ('no plate track for',c['name'],st)
         f=blur_apply(f.copy(),P.boxes(c['vsrc'],st))
-        f=zoom(f,*c['zoom'])
+        z,zx,zy=c['zoom']
+        if c['name']=='HOOK': z=z+0.07*k/max(1,nfr-1)
+        f=zoom(f,z,zx,zy)
         if c['name']=='X': last=f.copy()
         fr=composite(f,t)
         if PREVIEW: outframes.append((t,fr))
