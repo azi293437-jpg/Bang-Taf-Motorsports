@@ -9,3 +9,5 @@ rendered video are not stored in this public repo).
 4. `edl.py` – cut list (only genuine statements, pauses removed)
 5. `gfx.py` / `render.py` – plate blur, punch-ins, animated subtitles, graphics, CTA
 6. `music.py` / `audio.py` – original synthesized music bed, voice clean-up, ducking, -14 LUFS
+7. `songbed.py` / `audio2.py` – Bang Taf song: vocals separated (UVR MDX-Net), instrumental under the
+   interview, sung "Lulus ke lulus, konfomer lulus" gated in at the CTA; voice -16 LUFS, bed -31 LUFS, final -14 LUFS
