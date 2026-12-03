@@ -170,15 +170,17 @@ def make_stamp(text):
     return shadowed(im, 16, (0, 10), 140)[0]
 
 def make_hook():
-    im = Image.new("RGBA", (W, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    p = pill("TESTIMONI PELANGGAN", font("xb", 34), DARK + (255,), GOLD + (255,), ic="chat")
-    im.alpha_composite(p, ((W - p.width) // 2, 0))
-    f = font("black", 92)
-    for i, l in enumerate(["KERETA PERTAMA", "USTAZAH FARIDAH"]):
-        tw, th, b = text_size(f, l)
-        x = (W - tw) // 2 - b[0]; y = 100 + i * 112 - b[1]
-        d.text((x, y), l, font=f, fill=WHITE if i == 0 else GOLD, stroke_width=0)
-    return shadowed(im, 12, (0, 6), 170)[0]
+    """Hook: returns list of (layer, y, t_in) pieces that pop in one after another."""
+    parts = []
+    p = pill("KISAH BENAR PELANGGAN", font("xb", 36), DARK + (255,), GOLD + (255,), ic="chat")
+    parts.append((shadowed(p, 10, (0, 5), 150)[0], 215, 0.0))
+    for txt, size, col, y, t_in in [("RISAU TAK", 128, WHITE, 295, 0.08), ("LULUS LOAN", 128, WHITE, 430, 0.30),
+                                    ("KERETA?", 150, GOLD, 570, 0.55)]:
+        f = font("black", size); tw, th, b = text_size(f, txt)
+        im = Image.new("RGBA", (tw + 40, th + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((20 - b[0], 20 - b[1]), txt, font=f, fill=col, stroke_width=4, stroke_fill=(10, 10, 12))
+        parts.append((shadowed(im, 16, (0, 8), 200)[0], y, t_in))
+    return parts
 
 def make_vehicle_chip():
     f1, f2 = font("sb", 28), font("black", 46)
@@ -332,7 +334,9 @@ for si, (a, n, sg) in enumerate(timeline):
         tl = a + i / FPS                      # output time
         ts = sg["src"][0] + i / FPS           # source time
         p = i / max(1, n - 1)
-        fr = frame_xform(frames[i], z0 + (z1 - z0) * p, x0 + (x1 - x0) * p, y0 + (y1 - y0) * p)
+        zz = z0 + (z1 - z0) * p
+        if sg.get("hook"): zz += 0.35 * (1 - ease(i / FPS / 0.4))
+        fr = frame_xform(frames[i], zz, x0 + (x1 - x0) * p, y0 + (y1 - y0) * p)
         fr = (fr.astype(np.float32) * VIGN * TOPGRAD).astype(np.uint8)
         overlay_common(fr, tl)
         # chapter tag (top-left under logo); animates in when it starts
@@ -342,8 +346,14 @@ for si, (a, n, sg) in enumerate(timeline):
             blend(fr, ch[0], 40 - (1 - e) * 60, 330, alpha=e)
         # hook title
         if sg.get("hook"):
-            dt = tl - a; e = ease_back(dt / 0.45)
-            blend(fr, HOOK, (W - HOOK.width) // 2, 300 - 30, alpha=ease(dt / 0.3), scale=0.85 + 0.15 * e)
+            dt = tl - a
+            for lay, y, t_in in HOOK:
+                d_ = dt - t_in
+                if d_ < 0: continue
+                blend(fr, lay, (W - lay.width) // 2, y - lay.height // 2 + 60, alpha=ease(d_ / 0.12),
+                      scale=1.35 - 0.35 * ease_back(d_ / 0.3))
+            if i < 4:   # flash on the very first frames
+                fr[:] = (fr.astype(np.float32) * (i / 4) + 255 * (1 - i / 4)).astype(np.uint8)
         # vehicle chip + lower thirds
         if sg.get("vehicle_chip"):
             dt = tl - a
@@ -440,8 +450,8 @@ CTA_GRAD = np.ones((H, 1, 1), np.float32)
 yv = np.linspace(0, 1, H)
 CTA_GRAD[:, 0, 0] = np.interp(yv, [0, 0.55, 0.64, 0.74, 0.8, 0.9, 1], [0.3, 0.32, 0.85, 0.9, 0.55, 0.35, 0.3])
 els = [  # (layer, y, t_in)
-    (LOGO_B, 105, 0.15), (C_H1, 440, 0.55), (C_H2, 650, 1.0), (C_H3, 745, 1.35),
-    (BUL[0], 835, 1.7), (BUL[1], 945, 1.95), (BUL[2], 1055, 2.2), (BAN, 1525, 2.9), (BTN, 1665, 3.5)]
+    (LOGO_B, 105, 0.15), (C_H1, 440, 0.5), (C_H2, 650, 0.85), (C_H3, 745, 1.1),
+    (BUL[0], 835, 1.35), (BUL[1], 945, 1.55), (BUL[2], 1055, 1.75), (BAN, 1525, 2.3), (BTN, 1665, 3.2)]
 for i in range(NCTA):
     tl = T_CTA + i / FPS
     if PREVIEW and not any(abs(p - tl) < 0.5 / FPS for p in previews): continue

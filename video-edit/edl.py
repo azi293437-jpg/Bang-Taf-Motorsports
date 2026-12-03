@@ -27,14 +27,6 @@ SEGMENTS = [
          subs=[("C", 61.95, 65.25, "Lepas tu bila jumpa dengan Abang Taf ni,")]),
     dict(src=(67.20, 69.95), frame="L",
          subs=[("C", 67.20, 69.95, "tiba-tiba macam mungkinlah dah boleh beli kot.")]),
-    # --- LOAN
-    dict(src=(72.00, 75.35), frame="wide", chapter=("doc", "PINJAMAN"),
-         subs=[("B", 72.00, 74.30, "Dia ada banyak kan, ada drama sikit."),
-               ("C", 74.30, 75.35, "Ada lah drama-drama.")]),
-    dict(src=(77.42, 80.40), frame="C",
-         subs=[("B", 77.45, 79.40, "Deal ke deal, lulus ke lulus?"),
-               ("C", 79.80, 80.40, "Lulus.")],
-         stamp=(79.86, "LULUS!")),
     # --- EXPERIENCE
     dict(src=(86.05, 90.45), frame="wide", chapter=("bolt", "PENGALAMAN"),
          subs=[("B", 86.08, 88.34, "Pengalaman daripada A sampai Z?"),
