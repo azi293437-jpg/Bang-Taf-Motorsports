@@ -24,8 +24,9 @@ SPLICE = dict(orig=(34.80, 35.72), fix=(1.04, 2.24), gain_db=-3.0)
 
 # earlier takes that were recorded again (orig seconds, removed entirely)
 CUTS = [
-    (21.92, 29.61),  # tayar: first take + false start of "Tekanan angin ikut stiker pintu"
-    (58.03, 76.71),  # brek: first take of the whole brek section
+    (21.92, 29.61),  # tayar: first take of "Tekanan angin ikut stiker pintu" + false start
+    (51.70, 54.70),  # minyak: false starts "check... check dip-" before the full "check dipstick"
+    (75.30, 92.85),  # bateri: first take of the whole bateri section (re-recorded at 93s)
 ]
 
 # caption lines: (orig start time, text).  *word* = highlighted
@@ -35,9 +36,9 @@ LINES = {
     "item0": [(15.83, "Satu, *tayar.*"), (18.47, "Bunga tayar jangan bawah *1.6mm.*"),
               (29.91, "Tekanan angin ikut stiker pintu."), (33.32, "Jangan lupa check *tayar spare* sekali.")],
     "item1": [(39.20, "Dua, *minyak hitam.*"), (42.21, "Tukar setiap *5 hingga 10 ribu km.*"),
-              (47.31, "Dah hitam pekat? *Tukar.*"), (49.86, "Buka bonet, check *dipstick.*")],
-    "item2": [(77.01, "Tiga, *brek.*"), (82.08, "Bunyi *berdecit?*"),
-              (84.89, "Pedal rasa dalam? Pad dah nipis tu."), (89.38, "Check *pad* dan *minyak brek* sekali.")],
+              (47.31, "Dah hitam pekat? *Tukar.*"), (50.73, "Buka bonet, check *dipstick.*")],
+    "item2": [(60.36, "Tiga, *brek.*"), (63.22, "Bunyi *berdecit?*"),
+              (68.97, "Pedal rasa dalam? Pad dah nipis tu."), (73.05, "Check *pad* dan *minyak brek* sekali.")],
     "item3": [(93.12, "Empat, *bateri.*"), (95.23, "Umur dah *2 ke 3 tahun?*"),
               (97.88, "Jangan tunggu mati tepi highway."), (100.55, "Bawa *kabel jumper* dalam boot.")],
     "item4": [(104.14, "Lima, *wiper* dan *lampu.*"), (107.66, "Sekarang musim *tengkujuh.*"),
@@ -111,6 +112,19 @@ def main():
     nf = len(y) // hop
     e = 10 * np.log10((y[:nf * hop].reshape(nf, hop) ** 2).mean(1) + 1e-12)
     silent = e < -40
+    # short, quiet bursts (breaths, clicks) are treated as silence
+    k = 0
+    while k < nf:
+        if silent[k]:
+            k += 1
+            continue
+        k2 = k
+        while k2 < nf and not silent[k2]:
+            k2 += 1
+        if k2 - k < 20 and e[k:k2].max() < -28:
+            silent[k:k2] = True
+        k = k2
+    scene_starts = [v[0][0] for v in LINES.values()]
     segs_a, segs_m = [], []
     pos = 0
     i = 0
@@ -128,8 +142,12 @@ def main():
         elif j >= nf:
             new_g = min(g, 0.4)
             head, tail = new_g, 0.0
-        elif g >= 0.35:
-            new_g = min(g, 0.36 + 0.09 * min(g - 0.36, 2.5))
+        elif g >= 0.25:
+            t_next = m[min(len(m) - 1, j * hop)]
+            if any(-0.05 <= ss - t_next <= 0.6 for ss in scene_starts):
+                new_g = min(g, 0.5)  # breath before a new scene
+            else:
+                new_g = min(g, 0.24 + 0.05 * min(g - 0.24, 2.0))  # 0.24-0.34s between phrases
             head = tail = new_g / 2
         else:
             i = j
