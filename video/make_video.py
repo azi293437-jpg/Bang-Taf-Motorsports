@@ -550,6 +550,15 @@ ITEMS = [
                "Getah wiper dah keras? *Tukar.*")),
 ]
 
+# on-screen text that is not part of ITEMS (override for other videos)
+TEXT = dict(header="TIPS CUTI SEKOLAH", hook1="NAK BALIK", hook2="KAMPUNG?", hook_pill="CHECK 5 BENDA NI DULU",
+            save_p1="NANTI TAK LUPA", save_p2="SHARE DENGAN GENG BALIK KAMPUNG", ready_title="SIAP BALIK KAMPUNG!",
+            ready_pill="SELAMAT SAMPAI!", cta_pill="NAK CHECK SEBELUM BALIK?",
+            cta_note="Komen kereta apa kau bawa balik kampung")
+SCENE_DURS = dict(hook=3.3, save=2.5, ready=7.0, cta=7.0)
+CRF = "19"  # x264 quality (higher = smaller file)
+OVERLAY = None  # optional fn(canvas, t) drawn over the background, under the content
+
 ITEM_DUR = 6.3
 ITEM_TIMES = (0.0, 1.3, 2.6, 4.0)  # default (no voiceover) line starts: title, pill1, pill2, tip
 
@@ -600,13 +609,15 @@ def build_timeline():
     t = 0.0
     SCENES.append(("intro", t, 1.8, None, ()))
     t += 1.8
-    for name, dur in (("hook", 3.3), ("save", 2.5)):
+    for name in ("hook", "save"):
+        dur = SCENE_DURS[name]
         SCENES.append((name, t, dur, None, _lines(DEFAULT_LINES[name], dur)))
         t += dur
     for i, it in enumerate(ITEMS):
         SCENES.append(("item", t, ITEM_DUR, (i, it), _lines(tuple(zip(ITEM_TIMES, it["caps"])), ITEM_DUR)))
         t += ITEM_DUR
-    for name, dur in (("ready", 7.0), ("cta", 7.0)):
+    for name in ("ready", "cta"):
+        dur = SCENE_DURS[name]
         SCENES.append((name, t, dur, None, _lines(DEFAULT_LINES[name], dur)))
         t += dur
     SCENES.append(("outro", t, 2.6, None, ()))
@@ -653,7 +664,7 @@ def draw_header(c, item_idx=None):
     c.alpha_composite(s["logo_hdr"], (28, 52))
     d = ImageDraw.Draw(c)
     if item_idx is None:
-        tag = text_sprite("TIPS CUTI SEKOLAH", "xboldit", 30, GOLD, shadow=False)
+        tag = text_sprite(TEXT["header"], "xboldit", 30, GOLD, shadow=False)
         c.alpha_composite(tag, (W - tag.width - 30, 112 - tag.height // 2))
     else:
         for i in range(5):
@@ -678,14 +689,20 @@ def scene_intro(c, t, dur):
         paste(c, tag, W / 2 + (1 - ease_out_cubic(q)) * 200, 1140, alpha=clamp(q))
 
 
+def fit_text(text, kind, size, color, glow=None, maxw=980):
+    while size > 60 and font(kind, size).getlength(text) > maxw:
+        size -= 6
+    return text_sprite(text, kind, size, color, glow=glow)
+
+
 def scene_hook(c, t, dur, L):
     s = SPR
-    pop(c, text_sprite("NAK BALIK", "blackit", 150, WHITE), W / 2, 380, t, 0.0)
-    pop(c, text_sprite("KAMPUNG?", "blackit", 170, GOLD, glow=GOLD), W / 2, 545, t, 0.15)
+    pop(c, fit_text(TEXT["hook1"], "blackit", 150, WHITE), W / 2, 380, t, 0.0)
+    pop(c, fit_text(TEXT["hook2"], "blackit", 170, GOLD, glow=GOLD), W / 2, 545, t, 0.15)
     q = ease_out_cubic((t - 0.3) / 0.55)
     zoom = 1.0 + 0.04 * clamp((t - 0.85) / 2.5)
     paste(c, s["car_card"], -520 + q * (W / 2 + 520), 925, scale=zoom, alpha=clamp(q * 3))
-    pop(c, pill("CHECK 5 BENDA NI DULU", RED, filled=True, size=50), W / 2, 1235, t, mark(L, 1, 1.6))
+    pop(c, pill(TEXT["hook_pill"], RED, filled=True, size=50), W / 2, 1235, t, mark(L, 1, 1.6))
 
 
 def scene_save(c, t, dur, L):
@@ -693,8 +710,8 @@ def scene_save(c, t, dur, L):
     pop(c, text_sprite("SAVE DULU!", "blackit", 160, GOLD, glow=GOLD), W / 2, 400, t, 0.0)
     bob = math.sin(t * 5) * 10
     pop(c, s["bookmark"], W / 2, 740 + bob, t, 0.2)
-    pop(c, pill("NANTI TAK LUPA", WHITE), W / 2, 1040, t, mark(L, 1, 1.0))
-    pop(c, pill("SHARE DENGAN GENG BALIK KAMPUNG", GOLD), W / 2, 1140, t, mark(L, 1, 1.0) + 0.5)
+    pop(c, pill(TEXT["save_p1"], WHITE), W / 2, 1040, t, mark(L, 1, 1.0))
+    pop(c, pill(TEXT["save_p2"], GOLD), W / 2, 1140, t, mark(L, 1, 1.0) + 0.5)
 
 
 def scene_item(c, t, dur, L, idx, it):
@@ -733,18 +750,19 @@ def tip_panel(text):
     lab = font("blackit", 34)
     d.text((m + 60, m + 26), "TIP BANG TAF", font=lab, fill=GOLD + (255,))
     # wrap tip text into max 2 lines
-    f = font("black", 46)
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        nxt = (cur + " " + w).strip()
-        if f.getlength(nxt) > pw - 110 and cur:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = nxt
-    lines.append(cur)
-    if len(lines) > 2:
-        f = font("black", 38)
+    for fs in (46, 40, 34):
+        f = font("black", fs)
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            nxt = (cur + " " + w).strip()
+            if f.getlength(nxt) > pw - 110 and cur:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = nxt
+        lines.append(cur)
+        if len(lines) <= 2:
+            break
     y = m + 78 if len(lines) == 1 else m + 72
     for ln in lines[:2]:
         d.text((m + 60, y), ln, font=f, fill=WHITE + (255,))
@@ -763,23 +781,26 @@ def ready_marks(L):
 
 
 @lru_cache(maxsize=None)
-def check_row(text):
-    img = Image.new("RGBA", (640, 90), (0, 0, 0, 0))
+def check_row(text, size=46):
+    f = font("xbold", size)
+    img = Image.new("RGBA", (int(110 + f.getlength(text) + 10), 90), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.ellipse((6, 9, 78, 81), fill=GREEN + (255,))
     d.line([(24, 46), (38, 60), (62, 32)], fill=WHITE + (255,), width=9, joint="curve")
-    d.text((104, 45), text, font=font("xbold", 46), fill=WHITE + (255,), anchor="lm")
+    d.text((104, 45), text, font=f, fill=WHITE + (255,), anchor="lm")
     return img
 
 
 def scene_ready(c, t, dur, L):
     s = SPR
-    pop(c, text_sprite("SIAP BALIK KAMPUNG!", "blackit", 86, GOLD, glow=GOLD), W / 2, 320, t, 0.0)
+    pop(c, text_sprite(TEXT["ready_title"], "blackit", 86, GOLD, glow=GOLD), W / 2, 320, t, 0.0)
     q = ease_out_cubic((t - 0.1) / 0.5)
     paste(c, s["car_card_s"], W / 2 + (1 - q) * 700, 600, alpha=clamp(q * 2))
+    size = 46 if max(len(x) for x in CHECKLIST) <= 16 else 38
+    x0 = (W - max(check_row(x, size).width for x in CHECKLIST)) / 2
     for i, (txt, tm) in enumerate(zip(CHECKLIST, ready_marks(L))):
-        pop(c, check_row(txt), 300, 880 + i * 76, t, tm, anchor="l")
-    pop(c, pill("SELAMAT SAMPAI!", GOLD, filled=True, size=52), W / 2, 1290, t, mark(L, 2, 4.0))
+        pop(c, check_row(txt, size), x0, 880 + i * 76, t, tm, anchor="l")
+    pop(c, pill(TEXT["ready_pill"], GOLD, filled=True, size=52), W / 2, 1290, t, mark(L, 2, 4.0))
 
 
 def cta_marks(L):
@@ -790,7 +811,7 @@ def cta_marks(L):
 def scene_cta(c, t, dur, L):
     s = SPR
     pop(c, s["logo_mid"], W / 2, 520, t, 0.0, dur=0.45)
-    pop(c, pill("NAK CHECK SEBELUM BALIK?", GOLD, filled=True, size=46), W / 2, 830, t, 0.4)
+    pop(c, pill(TEXT["cta_pill"], GOLD, filled=True, size=46), W / 2, 830, t, 0.4)
     cm = cta_marks(L)
     for i, (key, lab) in enumerate((("heart", "LIKE"), ("comment", "KOMEN"), ("plus", "FOLLOW"))):
         x = W / 2 + (i - 1) * 250
@@ -798,7 +819,7 @@ def scene_cta(c, t, dur, L):
         bob = math.sin((t - st) * 6) * 6 if t > st + 0.4 else 0
         pop(c, s[key], x, 1010 + bob, t, st)
         pop(c, text_sprite(lab, "xbold", 36, WHITE, shadow=False), x, 1125, t, st + 0.1)
-    pop(c, text_sprite("Komen kereta apa kau bawa balik kampung", "bold", 34, GREY, shadow=False),
+    pop(c, text_sprite(TEXT["cta_note"], "bold", 34, GREY, shadow=False),
         W / 2, 1215, t, cm[2] + 0.6)
 
 
@@ -816,6 +837,8 @@ def render_frame(fi):
     # moving speed lines
     off = int((t * 900) % W)
     c.alpha_composite(s["speed"].crop((off, 0, off + W, H)))
+    if OVERLAY:
+        OVERLAY(c, t)
     for name, st, dur, payload, L in SCENES:
         if st <= t < st + dur or (name == "outro" and t >= st):
             lt = t - st
@@ -1039,7 +1062,7 @@ def main():
     print("audio done", flush=True)
     nframes = int(TOTAL * FPS)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", CRF,
                            "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
     with Pool(os.cpu_count(), initializer=init_worker, initargs=(logo_path, car_path)) as pool:
         for i, fr in enumerate(pool.imap(render_frame, range(nframes), chunksize=8)):
@@ -1060,7 +1083,7 @@ def main():
         audio_args = ["-i", wav_m, "-i", wav_s, "-i", os.path.join(VO_DIR, "vo.wav"),
                       "-filter_complex", fc, "-map", "0:v", "-map", "[a]"]
     else:
-        audio_args = ["-i", wav_m, "-i", wav_s, "-filter_complex", "[1:a][2:a]amix=inputs=2:normalize=0[a]",
+        audio_args = ["-i", wav_m, "-i", wav_s, "-filter_complex", "[1:a][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
                       "-map", "0:v", "-map", "[a]"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, *audio_args, "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "192k", "-movflags", "+faststart", out], check=True)
