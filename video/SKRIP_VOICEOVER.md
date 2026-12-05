@@ -23,3 +23,14 @@ Render semula:
 ```
 python3 video/make_video.py video/logo_bangtaf.jpg video/kereta_x50.jpg video/BangTaf_Check5Benda.mp4
 ```
+
+## Versi dengan suara (`BangTaf_Check5Benda_VO.mp4`)
+
+Rakaman: `vo_src/rakaman_utama.m4a` + klip pembetulan `vo_src/pembetulan_tayar_spare.m4a`.
+`voiceover.py` sambung klip "tayar spare", buang take lama (tayar "Tekanan angin…" take 1, brek take 1),
+pendekkan jeda, dan keluarkan masa setiap ayat. Masa ayat/potongan boleh diubah dalam `LINES` / `CUTS`.
+
+```
+python3 video/voiceover.py video/vo_src/rakaman_utama.m4a video/vo_src/pembetulan_tayar_spare.m4a /tmp/vo_out
+VO_DIR=/tmp/vo_out python3 video/make_video.py video/logo_bangtaf.jpg video/kereta_x50.jpg video/BangTaf_Check5Benda_VO.mp4
+```

@@ -551,26 +551,74 @@ ITEMS = [
 ]
 
 ITEM_DUR = 6.3
-ITEM_TIMES = (0.0, 1.3, 2.6, 4.0)  # title, pill1, pill2, tip
+ITEM_TIMES = (0.0, 1.3, 2.6, 4.0)  # default (no voiceover) line starts: title, pill1, pill2, tip
 
-SCENES = []  # (name, start, dur, payload)
+# Voiceover timeline (from voiceover.py).  Set VO_DIR to a folder holding vo.wav + timeline.json.
+VO_DIR = os.environ.get("VO_DIR")
+VO_OFFSET = 1.85  # VO starts here (just after the logo intro)
+
+SCENES = []  # (name, start, dur, payload, lines) ; lines = ((rel_start, rel_end, text), ...)
+
+DEFAULT_LINES = {
+    "hook": ((0.0, "Nak balik kampung cuti sekolah ni?"), (1.6, "Check *5 benda* ni dulu.")),
+    "save": ((0.0, "*Save* video ni,"), (1.2, "nanti tak lupa.")),
+    "ready": ((0.0, "Semua dah check?"), (1.0, "Tayar, minyak, brek, bateri, *lampu.*"),
+              (4.0, "Baru balik kampung dengan *tenang.*")),
+    "cta": ((0.0, "Nak check kereta sebelum balik?"), (2.6, "Singgah *Bang Taf Motorsport.*"),
+            (4.3, "*Like,* komen, *follow!*")),
+}
+
+
+def _lines(rel, dur):
+    """[(start, text)] -> ((start, end, text)) with each line held until the next one."""
+    out = []
+    for k, (t0, txt) in enumerate(rel):
+        t1 = rel[k + 1][0] if k + 1 < len(rel) else dur
+        out.append((t0, t1, txt))
+    return tuple(out)
 
 
 def build_timeline():
+    if VO_DIR:
+        import json
+        with open(os.path.join(VO_DIR, "timeline.json")) as f:
+            tl = json.load(f)
+        order = ["hook", "save"] + [f"item{i}" for i in range(5)] + ["ready", "cta"]
+        lead = 0.3
+        starts = [VO_OFFSET - 0.05] + [VO_OFFSET + tl["scenes"][k][0][0] - lead for k in order[1:]]
+        cta_end = VO_OFFSET + tl["speech_end"] + 1.0
+        SCENES.append(("intro", 0.0, starts[0], None, ()))
+        for i, key in enumerate(order):
+            st = starts[i]
+            en = starts[i + 1] if i + 1 < len(order) else cta_end
+            rel = [(VO_OFFSET + t - st, txt) for t, txt in tl["scenes"][key]]
+            name = "item" if key.startswith("item") else key
+            payload = (int(key[4:]), ITEMS[int(key[4:])]) if name == "item" else None
+            SCENES.append((name, st, en - st, payload, _lines(rel, en - st)))
+        SCENES.append(("outro", cta_end, 2.6, None, ()))
+        return cta_end + 2.6
     t = 0.0
-    for name, dur, payload in (("intro", 1.8, None), ("hook", 3.3, None), ("save", 2.5, None)):
-        SCENES.append((name, t, dur, payload))
+    SCENES.append(("intro", t, 1.8, None, ()))
+    t += 1.8
+    for name, dur in (("hook", 3.3), ("save", 2.5)):
+        SCENES.append((name, t, dur, None, _lines(DEFAULT_LINES[name], dur)))
         t += dur
     for i, it in enumerate(ITEMS):
-        SCENES.append(("item", t, ITEM_DUR, (i, it)))
+        SCENES.append(("item", t, ITEM_DUR, (i, it), _lines(tuple(zip(ITEM_TIMES, it["caps"])), ITEM_DUR)))
         t += ITEM_DUR
-    for name, dur in (("ready", 7.0), ("cta", 7.0), ("outro", 2.6)):
-        SCENES.append((name, t, dur, None))
+    for name, dur in (("ready", 7.0), ("cta", 7.0)):
+        SCENES.append((name, t, dur, None, _lines(DEFAULT_LINES[name], dur)))
         t += dur
-    return t
+    SCENES.append(("outro", t, 2.6, None, ()))
+    return t + 2.6
 
 
 TOTAL = build_timeline()
+
+
+def mark(lines, k, default=0.0):
+    return lines[k][0] if k < len(lines) else default
+
 
 # global sprite holders (built lazily per worker)
 SPR = {}
@@ -630,26 +678,26 @@ def scene_intro(c, t, dur):
         paste(c, tag, W / 2 + (1 - ease_out_cubic(q)) * 200, 1140, alpha=clamp(q))
 
 
-def scene_hook(c, t, dur, caps):
+def scene_hook(c, t, dur, L):
     s = SPR
     pop(c, text_sprite("NAK BALIK", "blackit", 150, WHITE), W / 2, 380, t, 0.0)
     pop(c, text_sprite("KAMPUNG?", "blackit", 170, GOLD, glow=GOLD), W / 2, 545, t, 0.15)
     q = ease_out_cubic((t - 0.3) / 0.55)
     zoom = 1.0 + 0.04 * clamp((t - 0.85) / 2.5)
     paste(c, s["car_card"], -520 + q * (W / 2 + 520), 925, scale=zoom, alpha=clamp(q * 3))
-    pop(c, pill("CHECK 5 BENDA NI DULU", RED, filled=True, size=50), W / 2, 1235, t, 1.6)
+    pop(c, pill("CHECK 5 BENDA NI DULU", RED, filled=True, size=50), W / 2, 1235, t, mark(L, 1, 1.6))
 
 
-def scene_save(c, t, dur):
+def scene_save(c, t, dur, L):
     s = SPR
     pop(c, text_sprite("SAVE DULU!", "blackit", 160, GOLD, glow=GOLD), W / 2, 400, t, 0.0)
     bob = math.sin(t * 5) * 10
     pop(c, s["bookmark"], W / 2, 740 + bob, t, 0.2)
-    pop(c, pill("NANTI TAK LUPA", WHITE), W / 2, 1040, t, 1.0)
-    pop(c, pill("SHARE DENGAN GENG BALIK KAMPUNG", GOLD), W / 2, 1140, t, 1.5)
+    pop(c, pill("NANTI TAK LUPA", WHITE), W / 2, 1040, t, mark(L, 1, 1.0))
+    pop(c, pill("SHARE DENGAN GENG BALIK KAMPUNG", GOLD), W / 2, 1140, t, mark(L, 1, 1.0) + 0.5)
 
 
-def scene_item(c, t, dur, idx, it):
+def scene_item(c, t, dur, L, idx, it):
     s = SPR
     title = runs(((it["num"] + " ", GOLD), (it["name"], WHITE)), "blackit", 112 if len(it["name"]) < 10 else 88)
     pop(c, title, W / 2, 330, t, 0.0, dur=0.3)
@@ -663,9 +711,9 @@ def scene_item(c, t, dur, idx, it):
         else:
             bob = math.sin(t * 4) * 10
             paste(c, ic, W / 2, 680 + bob, scale=sc, alpha=clamp(p * 2.5))
-    pop(c, pill(it["pills"][0][0], it["pills"][0][1]), W / 2, 960, t, ITEM_TIMES[1])
-    pop(c, pill(it["pills"][1][0], it["pills"][1][1]), W / 2, 1060, t, ITEM_TIMES[2])
-    tp = t - ITEM_TIMES[3]
+    pop(c, pill(it["pills"][0][0], it["pills"][0][1]), W / 2, 960, t, mark(L, 1))
+    pop(c, pill(it["pills"][1][0], it["pills"][1][1]), W / 2, 1060, t, mark(L, 2))
+    tp = t - mark(L, 3)
     if tp > 0:
         panel = tip_panel(it["tip"])
         paste(c, panel, W / 2, 1230, scale=0.75 + 0.25 * ease_out_back(tp / 0.35), alpha=clamp(tp * 4))
@@ -705,7 +753,13 @@ def tip_panel(text):
 
 
 CHECKLIST = ("TAYAR", "MINYAK HITAM", "BREK", "BATERI", "WIPER & LAMPU")
-READY_T0, READY_STEP = 1.0, 0.45
+
+
+def ready_marks(L):
+    """Checklist ticks spread across the 'Tayar, minyak, brek, bateri, lampu' line."""
+    t0, t1 = (L[1][0], L[1][1]) if len(L) > 1 else (1.0, 3.5)
+    step = min(0.5, (t1 - t0) / 5.5)
+    return [t0 + i * step for i in range(len(CHECKLIST))]
 
 
 @lru_cache(maxsize=None)
@@ -718,28 +772,34 @@ def check_row(text):
     return img
 
 
-def scene_ready(c, t, dur):
+def scene_ready(c, t, dur, L):
     s = SPR
     pop(c, text_sprite("SIAP BALIK KAMPUNG!", "blackit", 86, GOLD, glow=GOLD), W / 2, 320, t, 0.0)
     q = ease_out_cubic((t - 0.1) / 0.5)
     paste(c, s["car_card_s"], W / 2 + (1 - q) * 700, 600, alpha=clamp(q * 2))
-    for i, txt in enumerate(CHECKLIST):
-        pop(c, check_row(txt), 300, 880 + i * 76, t, READY_T0 + i * READY_STEP, anchor="l")
-    pop(c, pill("SELAMAT SAMPAI!", GOLD, filled=True, size=52), W / 2, 1290, t, 4.0)
+    for i, (txt, tm) in enumerate(zip(CHECKLIST, ready_marks(L))):
+        pop(c, check_row(txt), 300, 880 + i * 76, t, tm, anchor="l")
+    pop(c, pill("SELAMAT SAMPAI!", GOLD, filled=True, size=52), W / 2, 1290, t, mark(L, 2, 4.0))
 
 
-def scene_cta(c, t, dur):
+def cta_marks(L):
+    t0 = mark(L, 2, 2.6)
+    return [t0 + i * 0.3 for i in range(3)]
+
+
+def scene_cta(c, t, dur, L):
     s = SPR
     pop(c, s["logo_mid"], W / 2, 520, t, 0.0, dur=0.45)
     pop(c, pill("NAK CHECK SEBELUM BALIK?", GOLD, filled=True, size=46), W / 2, 830, t, 0.4)
+    cm = cta_marks(L)
     for i, (key, lab) in enumerate((("heart", "LIKE"), ("comment", "KOMEN"), ("plus", "FOLLOW"))):
         x = W / 2 + (i - 1) * 250
-        st = 2.6 + i * 0.45
+        st = cm[i]
         bob = math.sin((t - st) * 6) * 6 if t > st + 0.4 else 0
         pop(c, s[key], x, 1010 + bob, t, st)
         pop(c, text_sprite(lab, "xbold", 36, WHITE, shadow=False), x, 1125, t, st + 0.1)
     pop(c, text_sprite("Komen kereta apa kau bawa balik kampung", "bold", 34, GREY, shadow=False),
-        W / 2, 1215, t, 4.3)
+        W / 2, 1215, t, cm[2] + 0.6)
 
 
 def scene_outro(c, t, dur):
@@ -749,29 +809,6 @@ def scene_outro(c, t, dur):
     pop(c, text_sprite("FOLLOW UNTUK TIPS LAGI", "xboldit", 46, GOLD, shadow=False), W / 2, 1180, t, 0.5)
 
 
-SCENE_CAPS = {}
-
-
-def captions_for(name, payload, dur):
-    if name == "intro":
-        return ()
-    if name == "hook":
-        return ((0.0, 1.6, "Nak balik kampung cuti sekolah ni?"), (1.6, dur, "Check *5 benda* ni dulu."))
-    if name == "save":
-        return ((0.0, 1.2, "*Save* video ni,"), (1.2, dur, "nanti tak lupa."))
-    if name == "item":
-        caps = payload[1]["caps"]
-        ts = ITEM_TIMES + (dur,)
-        return tuple((ts[i], ts[i + 1], caps[i]) for i in range(4))
-    if name == "ready":
-        return ((0.0, 1.0, "Semua dah check?"), (1.0, 4.0, "Tayar, minyak, brek, bateri, *lampu.*"),
-                (4.0, dur, "Baru balik kampung dengan *tenang.*"))
-    if name == "cta":
-        return ((0.0, 2.6, "Nak check kereta sebelum balik?"), (2.6, 4.3, "Singgah *Bang Taf Motorsport.*"),
-                (4.3, dur, "*Like,* komen, *follow!*"))
-    return ()
-
-
 def render_frame(fi):
     s = sprites()
     t = fi / FPS
@@ -779,7 +816,7 @@ def render_frame(fi):
     # moving speed lines
     off = int((t * 900) % W)
     c.alpha_composite(s["speed"].crop((off, 0, off + W, H)))
-    for name, st, dur, payload in SCENES:
+    for name, st, dur, payload, L in SCENES:
         if st <= t < st + dur or (name == "outro" and t >= st):
             lt = t - st
             break
@@ -788,18 +825,18 @@ def render_frame(fi):
     if name == "intro":
         scene_intro(c, lt, dur)
     elif name == "hook":
-        scene_hook(c, lt, dur, None)
+        scene_hook(c, lt, dur, L)
     elif name == "save":
-        scene_save(c, lt, dur)
+        scene_save(c, lt, dur, L)
     elif name == "item":
-        scene_item(c, lt, dur, *payload)
+        scene_item(c, lt, dur, L, *payload)
     elif name == "ready":
-        scene_ready(c, lt, dur)
+        scene_ready(c, lt, dur, L)
     elif name == "cta":
-        scene_cta(c, lt, dur)
+        scene_cta(c, lt, dur, L)
     elif name == "outro":
         scene_outro(c, lt, dur)
-    draw_captions(c, captions_for(name, payload, dur), lt)
+    draw_captions(c, L, lt)
     # cut flash
     if lt < 0.12 and st > 0:
         fl = Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - lt / 0.12))))
@@ -862,7 +899,7 @@ def lowpass(x, a):
     return y
 
 
-def make_audio(path):
+def make_audio(path_music, path_sfx):
     rng = np.random.default_rng(3)
     n = int((TOTAL + 0.5) * SR)
     mix = np.zeros(n, np.float64)
@@ -953,51 +990,52 @@ def make_audio(path):
         return boom * 1.1 + lowpass(nz, 0.08) * env_exp(ln, 6) * 0.8
 
     add(impact(), 0.12, 0.9)
-    for name, st, dur, payload in SCENES[1:]:
+    for name, st, dur, payload, L in SCENES[1:]:
         add(whoosh(), max(0, st - 0.12), 0.9)
         if name == "hook":
             add(whoosh(0.6), st + 0.35, 0.6)
-            add(blip(500, 900), st + 1.6)
+            add(blip(500, 900), st + mark(L, 1, 1.6))
         elif name == "save":
             add(blip(), st + 0.2)
-            add(blip(), st + 1.0)
-            add(blip(), st + 1.5)
+            add(blip(), st + mark(L, 1, 1.0))
+            add(blip(), st + mark(L, 1, 1.0) + 0.5)
         elif name == "item":
             add(blip(600, 1100), st + 0.15)
-            add(blip(), st + ITEM_TIMES[1])
-            add(blip(), st + ITEM_TIMES[2])
-            add(ding(), st + ITEM_TIMES[3])
+            add(blip(), st + mark(L, 1))
+            add(blip(), st + mark(L, 2))
+            add(ding(), st + mark(L, 3))
         elif name == "ready":
-            for i in range(len(CHECKLIST)):
-                add(blip(700 + i * 120, 1300 + i * 120), st + READY_T0 + i * READY_STEP)
-            add(ding(), st + 4.0)
+            for i, tm in enumerate(ready_marks(L)):
+                add(blip(700 + i * 120, 1300 + i * 120), st + tm)
+            add(ding(), st + mark(L, 2, 4.0))
         elif name == "cta":
             add(blip(), st + 0.4)
-            for i in range(3):
-                add(blip(800 + i * 200, 1500 + i * 200), st + 2.6 + i * 0.45)
+            for i, tm in enumerate(cta_marks(L)):
+                add(blip(800 + i * 200, 1500 + i * 200), st + tm)
         elif name == "outro":
             add(impact()[: int(0.9 * SR)], st, 0.5)
     sfx = mix
 
-    out = music * 0.42 + sfx * 0.8
-    out /= max(1e-6, np.max(np.abs(out))) / 0.89
-    st = np.stack([out, out], 1)
-    data = (st * 32767).astype(np.int16)
-    with wave.open(path, "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(data.tobytes())
+    peak = max(1e-6, np.max(np.abs(music * 0.42 + sfx * 0.8))) / 0.89
+    for sig, path in ((music * 0.42 / peak, path_music), (sfx * 0.8 / peak, path_sfx)):
+        st = np.stack([sig, sig], 1)
+        data = (np.clip(st, -1, 1) * 32767).astype(np.int16)
+        with wave.open(path, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(SR)
+            wf.writeframes(data.tobytes())
 
 
 # ---------------------------------------------------------------- main
 def main():
     logo_path, car_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
     tmpdir = os.path.dirname(os.path.abspath(out))
-    wav = os.path.join(tmpdir, "_audio.wav")
+    wav_m = os.path.join(tmpdir, "_music.wav")
+    wav_s = os.path.join(tmpdir, "_sfx.wav")
     silent = os.path.join(tmpdir, "_video.mp4")
     print(f"duration {TOTAL:.1f}s, frames {int(TOTAL * FPS)}", flush=True)
-    make_audio(wav)
+    make_audio(wav_m, wav_s)
     print("audio done", flush=True)
     nframes = int(TOTAL * FPS)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -1010,9 +1048,24 @@ def main():
                 print(f"frame {i}/{nframes}", flush=True)
     ff.stdin.close()
     ff.wait()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a",
-                    "192k", "-shortest", "-movflags", "+faststart", out], check=True)
-    os.remove(wav)
+    if VO_DIR:
+        ms = int(VO_OFFSET * 1000)
+        fc = (f"[3:a]aresample=48000,highpass=f=80,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:"
+              f"makeup=2,adelay={ms},apad,pan=stereo|c0=c0|c1=c0,asplit=2[vo][sc];"
+              f"[1:a]aresample=48000,volume=0.42[mu];"
+              f"[mu][sc]sidechaincompress=threshold=0.02:ratio=4:attack=20:release=500[duck];"
+              f"[2:a]aresample=48000,volume=0.5[fx];"
+              f"[duck][fx][vo]amix=inputs=3:duration=first:normalize=0,"
+              f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+        audio_args = ["-i", wav_m, "-i", wav_s, "-i", os.path.join(VO_DIR, "vo.wav"),
+                      "-filter_complex", fc, "-map", "0:v", "-map", "[a]"]
+    else:
+        audio_args = ["-i", wav_m, "-i", wav_s, "-filter_complex", "[1:a][2:a]amix=inputs=2:normalize=0[a]",
+                      "-map", "0:v", "-map", "[a]"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, *audio_args, "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    os.remove(wav_m)
+    os.remove(wav_s)
     os.remove(silent)
     print("done", out)
 
