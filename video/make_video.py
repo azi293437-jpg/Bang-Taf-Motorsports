@@ -4,7 +4,7 @@
 Renders a 1080x1920 vertical video (30 fps) with PIL + numpy, generates a
 music bed and sound effects with numpy, then muxes everything with ffmpeg.
 
-Usage:  python3 make_video.py <logo-image> <output.mp4>
+Usage:  python3 make_video.py <logo-image> <car-photo> <output.mp4>
 """
 import math
 import os
@@ -415,6 +415,7 @@ def icon_warning(sz=300):
 
 # ---------------------------------------------------------------- logo & background
 LOGO = None
+CAR = None
 
 
 def load_logo(path):
@@ -524,33 +525,33 @@ def draw_captions(canvas, caps, t):
 ITEMS = [
     dict(num="01", name="TAYAR", icon="tyre",
          pills=(("BUNGA TAYAR > 1.6 MM", GOLD), ("TEKANAN IKUT STIKER PINTU", WHITE)),
-         price=150, unit="SEBIJI",
+         tip="JANGAN LUPA CHECK TAYAR SPARE SEKALI",
          caps=("Satu, *tayar.*", "Bunga tayar jangan bawah *1.6mm.*", "Tekanan angin ikut stiker pintu.",
-               "Tayar baru dari *RM150* sebiji.")),
+               "Jangan lupa check *tayar spare* sekali.")),
     dict(num="02", name="MINYAK HITAM", icon="oil",
          pills=(("SETIAP 5,000–10,000 KM", GOLD), ("HITAM PEKAT = TUKAR", WHITE)),
-         price=120, unit="SERVIS",
+         tip="BUKA BONET, CHECK PARAS DIPSTICK",
          caps=("Dua, *minyak hitam.*", "Tukar setiap *5 hingga 10 ribu km.*", "Dah hitam pekat? Tukar.",
-               "Servis dari *RM120.*")),
+               "Buka bonet, check *dipstick.*")),
     dict(num="03", name="BREK", icon="brake",
          pills=(("BUNYI BERDECIT?", RED), ("PEDAL RASA DALAM?", WHITE)),
-         price=100, unit="PAD BREK",
+         tip="CHECK PAD BREK & MINYAK BREK",
          caps=("Tiga, *brek.*", "Bunyi *berdecit?*", "Pedal rasa dalam? Pad dah nipis tu.",
-               "Pad baru dari *RM100.*")),
+               "Check *pad* dan *minyak brek* sekali.")),
     dict(num="04", name="BATERI", icon="battery",
          pills=(("UMUR 2–3 TAHUN", GOLD), ("PAGI START LAMBAT", WHITE)),
-         price=200, unit="BATERI",
+         tip="BAWA KABEL JUMPER DALAM BOOT",
          caps=("Empat, *bateri.*", "Umur dah *2 ke 3 tahun?*", "Jangan tunggu mati tepi highway.",
-               "Bateri dari *RM200.*")),
+               "Bawa *kabel jumper* dalam boot.")),
     dict(num="05", name="WIPER & LAMPU", icon="light",
          pills=(("MUSIM TENGKUJUH", GOLD), ("SEMUA LAMPU MENYALA?", WHITE)),
-         price=30, unit="WIPER",
+         tip="GETAH WIPER DAH KERAS? TUKAR",
          caps=("Lima, *wiper* dan *lampu.*", "Sekarang musim *tengkujuh.*", "Pastikan semua lampu menyala.",
-               "Wiper dari *RM30* je.")),
+               "Getah wiper dah keras? *Tukar.*")),
 ]
 
 ITEM_DUR = 6.3
-ITEM_TIMES = (0.0, 1.3, 2.6, 4.0)  # title, pill1, pill2, price
+ITEM_TIMES = (0.0, 1.3, 2.6, 4.0)  # title, pill1, pill2, tip
 
 SCENES = []  # (name, start, dur, payload)
 
@@ -563,7 +564,7 @@ def build_timeline():
     for i, it in enumerate(ITEMS):
         SCENES.append(("item", t, ITEM_DUR, (i, it)))
         t += ITEM_DUR
-    for name, dur in (("compare", 7.2), ("cta", 7.0), ("outro", 2.6)):
+    for name, dur in (("ready", 7.0), ("cta", 7.0), ("outro", 2.6)):
         SCENES.append((name, t, dur, None))
         t += dur
     return t
@@ -585,9 +586,8 @@ def sprites():
     SPR["brake"] = icon_brake()
     SPR["battery"] = icon_battery()
     SPR["light"] = icon_light()
-    SPR["car"] = icon_car(860)
-    SPR["car_s"] = icon_car(380)
-    SPR["car_r"] = icon_car(380, body=(70, 70, 76), accent=RED, glow=RED)
+    SPR["car_card"] = photo_card(CAR, 920)
+    SPR["car_card_s"] = photo_card(CAR, 720)
     SPR["bookmark"] = icon_bookmark()
     SPR["heart"] = icon_heart()
     SPR["comment"] = icon_comment()
@@ -634,10 +634,10 @@ def scene_hook(c, t, dur, caps):
     s = SPR
     pop(c, text_sprite("NAK BALIK", "blackit", 150, WHITE), W / 2, 380, t, 0.0)
     pop(c, text_sprite("KAMPUNG?", "blackit", 170, GOLD, glow=GOLD), W / 2, 545, t, 0.15)
-    q = ease_out_cubic((t - 0.35) / 0.6)
-    bob = math.sin(t * 22) * 3
-    paste(c, s["car"], -500 + q * (W / 2 + 500), 840 + bob, alpha=clamp(q * 3))
-    pop(c, pill("CHECK 5 BENDA NI DULU", RED, filled=True, size=50), W / 2, 1110, t, 1.6)
+    q = ease_out_cubic((t - 0.3) / 0.55)
+    zoom = 1.0 + 0.04 * clamp((t - 0.85) / 2.5)
+    paste(c, s["car_card"], -520 + q * (W / 2 + 520), 925, scale=zoom, alpha=clamp(q * 3))
+    pop(c, pill("CHECK 5 BENDA NI DULU", RED, filled=True, size=50), W / 2, 1235, t, 1.6)
 
 
 def scene_save(c, t, dur):
@@ -667,42 +667,65 @@ def scene_item(c, t, dur, idx, it):
     pop(c, pill(it["pills"][1][0], it["pills"][1][1]), W / 2, 1060, t, ITEM_TIMES[2])
     tp = t - ITEM_TIMES[3]
     if tp > 0:
-        v = int(round(it["price"] * ease_out_cubic(tp / 0.6)))
-        big = text_sprite(f"~RM{v}", "blackit", 150, GOLD, glow=(255, 150, 0))
-        punch = 1.0 + 0.12 * math.exp(-max(0, tp - 0.6) * 10) * (tp > 0.6)
-        paste(c, big, W / 2, 1222, scale=punch * (0.7 + 0.3 * ease_out_back(tp / 0.3)), alpha=clamp(tp * 4))
-        sub = text_sprite(f"{it['unit']}  •  ANGGARAN*, IKUT MODEL KERETA", "bold", 28, GREY, shadow=False)
-        paste(c, sub, W / 2, 1320, alpha=clamp((tp - 0.3) * 3))
+        panel = tip_panel(it["tip"])
+        paste(c, panel, W / 2, 1230, scale=0.75 + 0.25 * ease_out_back(tp / 0.35), alpha=clamp(tp * 4))
 
 
-def bar_row(c, t, start, y, label, value, col, frac, car_key):
-    tp = t - start
-    if tp <= 0:
-        return
+@lru_cache(maxsize=None)
+def tip_panel(text):
+    pw, ph = 900, 190
+    m = 30
+    img = Image.new("RGBA", (pw + 2 * m, ph + 2 * m), (0, 0, 0, 0))
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((m, m + 8, m + pw, m + ph + 8), radius=28, fill=(0, 0, 0, 180))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((m, m, m + pw, m + ph), radius=28, fill=(28, 26, 18, 245), outline=GOLD + (255,), width=4)
+    d.rounded_rectangle((m, m, m + 26, m + ph), radius=12, fill=GOLD + (255,))
+    lab = font("blackit", 34)
+    d.text((m + 60, m + 26), "TIP BANG TAF", font=lab, fill=GOLD + (255,))
+    # wrap tip text into max 2 lines
+    f = font("black", 46)
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        nxt = (cur + " " + w).strip()
+        if f.getlength(nxt) > pw - 110 and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = nxt
+    lines.append(cur)
+    if len(lines) > 2:
+        f = font("black", 38)
+    y = m + 78 if len(lines) == 1 else m + 72
+    for ln in lines[:2]:
+        d.text((m + 60, y), ln, font=f, fill=WHITE + (255,))
+        y += 54
+    return img
+
+
+CHECKLIST = ("TAYAR", "MINYAK HITAM", "BREK", "BATERI", "WIPER & LAMPU")
+READY_T0, READY_STEP = 1.0, 0.45
+
+
+@lru_cache(maxsize=None)
+def check_row(text):
+    img = Image.new("RGBA", (640, 90), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((6, 9, 78, 81), fill=GREEN + (255,))
+    d.line([(24, 46), (38, 60), (62, 32)], fill=WHITE + (255,), width=9, joint="curve")
+    d.text((104, 45), text, font=font("xbold", 46), fill=WHITE + (255,), anchor="lm")
+    return img
+
+
+def scene_ready(c, t, dur):
     s = SPR
-    a = clamp(tp * 4)
-    paste(c, s[car_key], 200, y + 10, scale=0.55 * (0.7 + 0.3 * ease_out_back(tp / 0.35)), alpha=a)
-    lab = text_sprite(label, "xbold", 36, WHITE, shadow=False)
-    paste(c, lab, 360, y - 44, alpha=a, anchor="l")
-    d = ImageDraw.Draw(c)
-    x0, x1 = 370, W - 90
-    d.rounded_rectangle((x0, y - 2, x1, y + 30), radius=16, fill=(48, 48, 54))
-    fw = (x1 - x0) * frac * ease_out_cubic(tp / 0.9)
-    if fw > 32:
-        d.rounded_rectangle((x0, y - 2, x0 + fw, y + 30), radius=16, fill=col)
-    val = text_sprite(value, "blackit", 72, col, glow=col)
-    q = (tp - 0.6) / 0.3
-    if q > 0:
-        paste(c, val, W - 70, y + 95, scale=0.7 + 0.3 * ease_out_back(q), alpha=clamp(q * 2), anchor="r")
-
-
-def scene_compare(c, t, dur):
-    s = SPR
-    pop(c, text_sprite("SEBELUM KAU SKIP...", "blackit", 84, WHITE), W / 2, 330, t, 0.0)
-    pop(c, s["warn"], W / 2, 590, t, 0.2)
-    bar_row(c, t, 1.4, 800, "TUKAR PAD BREK AWAL", "~RM100", GREEN, 0.22, "car_s")
-    bar_row(c, t, 3.2, 1020, "TUNGGU DISC ROSAK", "~RM450+", RED, 1.0, "car_r")
-    pop(c, pill("CHECK AWAL = JIMAT", GOLD, filled=True, size=52), W / 2, 1270, t, 5.0)
+    pop(c, text_sprite("SIAP BALIK KAMPUNG!", "blackit", 86, GOLD, glow=GOLD), W / 2, 320, t, 0.0)
+    q = ease_out_cubic((t - 0.1) / 0.5)
+    paste(c, s["car_card_s"], W / 2 + (1 - q) * 700, 600, alpha=clamp(q * 2))
+    for i, txt in enumerate(CHECKLIST):
+        pop(c, check_row(txt), 300, 880 + i * 76, t, READY_T0 + i * READY_STEP, anchor="l")
+    pop(c, pill("SELAMAT SAMPAI!", GOLD, filled=True, size=52), W / 2, 1290, t, 4.0)
 
 
 def scene_cta(c, t, dur):
@@ -740,9 +763,9 @@ def captions_for(name, payload, dur):
         caps = payload[1]["caps"]
         ts = ITEM_TIMES + (dur,)
         return tuple((ts[i], ts[i + 1], caps[i]) for i in range(4))
-    if name == "compare":
-        return ((0.0, 1.4, "Sebelum kau skip..."), (1.4, 3.2, "Tukar pad brek awal, *RM100.*"),
-                (3.2, 5.0, "Tunggu disc rosak, boleh cecah *RM450.*"), (5.0, dur, "Check awal, *jimat.*"))
+    if name == "ready":
+        return ((0.0, 1.0, "Semua dah check?"), (1.0, 4.0, "Tayar, minyak, brek, bateri, *lampu.*"),
+                (4.0, dur, "Baru balik kampung dengan *tenang.*"))
     if name == "cta":
         return ((0.0, 2.6, "Nak check kereta sebelum balik?"), (2.6, 4.3, "Singgah *Bang Taf Motorsport.*"),
                 (4.3, dur, "*Like,* komen, *follow!*"))
@@ -770,8 +793,8 @@ def render_frame(fi):
         scene_save(c, lt, dur)
     elif name == "item":
         scene_item(c, lt, dur, *payload)
-    elif name == "compare":
-        scene_compare(c, lt, dur)
+    elif name == "ready":
+        scene_ready(c, lt, dur)
     elif name == "cta":
         scene_cta(c, lt, dur)
     elif name == "outro":
@@ -789,9 +812,37 @@ def render_frame(fi):
     return c.convert("RGB").tobytes()
 
 
-def init_worker(logo_path):
-    global LOGO
+def photo_card(photo, width):
+    """Car photo in a rounded card with gold border, glow and drop shadow."""
+    h = int(photo.height * width / photo.width)
+    ph = photo.resize((width, h), Image.LANCZOS)
+    m = 50
+    out = Image.new("RGBA", (width + 2 * m, h + 2 * m), (0, 0, 0, 0))
+    mask = Image.new("L", (width, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, h - 1), radius=34, fill=255)
+    g = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).rounded_rectangle((m - 6, m - 6, m + width + 6, m + h + 6), radius=40, fill=GOLD + (120,))
+    out.alpha_composite(g.filter(ImageFilter.GaussianBlur(22)))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((m, m + 14, m + width, m + h + 14), radius=34, fill=(0, 0, 0, 190))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    out.paste(ph, (m, m), mask)
+    ImageDraw.Draw(out).rounded_rectangle((m, m, m + width - 1, m + h - 1), radius=34, outline=GOLD + (255,), width=6)
+    return out
+
+
+def load_car(path):
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    # crop around the car (source framing: car centred, sky above, floor below)
+    box = (int(w * 0.13), int(h * 0.15), int(w * 0.91), int(h * 0.88))
+    return im.crop(box)
+
+
+def init_worker(logo_path, car_path):
+    global LOGO, CAR
     LOGO = load_logo(logo_path)
+    CAR = load_car(car_path)
     sprites()
 
 
@@ -915,12 +966,11 @@ def make_audio(path):
             add(blip(600, 1100), st + 0.15)
             add(blip(), st + ITEM_TIMES[1])
             add(blip(), st + ITEM_TIMES[2])
-            add(ding(), st + ITEM_TIMES[3] + 0.55)
-        elif name == "compare":
-            add(blip(), st + 0.2)
-            add(blip(), st + 1.4)
-            add(blip(400, 300, 0.2), st + 3.2)
-            add(ding(), st + 5.0)
+            add(ding(), st + ITEM_TIMES[3])
+        elif name == "ready":
+            for i in range(len(CHECKLIST)):
+                add(blip(700 + i * 120, 1300 + i * 120), st + READY_T0 + i * READY_STEP)
+            add(ding(), st + 4.0)
         elif name == "cta":
             add(blip(), st + 0.4)
             for i in range(3):
@@ -942,7 +992,7 @@ def make_audio(path):
 
 # ---------------------------------------------------------------- main
 def main():
-    logo_path, out = sys.argv[1], sys.argv[2]
+    logo_path, car_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
     tmpdir = os.path.dirname(os.path.abspath(out))
     wav = os.path.join(tmpdir, "_audio.wav")
     silent = os.path.join(tmpdir, "_video.mp4")
@@ -953,7 +1003,7 @@ def main():
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                            "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-    with Pool(os.cpu_count(), initializer=init_worker, initargs=(logo_path,)) as pool:
+    with Pool(os.cpu_count(), initializer=init_worker, initargs=(logo_path, car_path)) as pool:
         for i, fr in enumerate(pool.imap(render_frame, range(nframes), chunksize=8)):
             ff.stdin.write(fr)
             if i % 150 == 0:
