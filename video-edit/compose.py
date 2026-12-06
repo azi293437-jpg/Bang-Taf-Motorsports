@@ -87,7 +87,7 @@ assert len(plan) == round(SPEECH * FPS), (len(plan), SPEECH * FPS)
 
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
                         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high",
+                        "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high",
                         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
                         "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", OUT],
                        stdin=subprocess.PIPE)

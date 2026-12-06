@@ -82,7 +82,7 @@
   /* ---------- CAPTIONS ---------- */
   #cap{left:70px;width:940px;top:1250px;text-align:center}
   #cap .line{display:inline;font-weight:900;font-size:68px;line-height:1.18;letter-spacing:-.5px}
-  .w{display:inline-block;margin:0 13px;transform-origin:center 70%;
+  .w{display:inline-block;margin:0 15px;transform-origin:center 70%;
     text-shadow:
       -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 4px 4px 0 #000,
       0 -5px 0 #000, 0 5px 0 #000, -5px 0 0 #000, 5px 0 0 #000, 0 10px 22px rgba(0,0,0,.55)}
@@ -424,8 +424,9 @@ function captions(t) {
     const wt = +s.dataset.t; const nt = c.words[k + 1] ? c.words[k + 1].t : c.e;
     const active = t >= wt && t < nt;
     const pw = P(t, wt, .12);
-    const sc = active ? lerp(1.0, 1.1, E.back(pw)) : 1;
-    s.style.transform = `scale(${sc})`;
+    // lift the active word (no scaling, so long words never eat the word gap)
+    const lift = active ? lerp(0, -7, E.back(pw)) : 0;
+    s.style.transform = `translateY(${lift}px)`;
     s.style.opacity = t >= wt - .02 ? 1 : .78;
     if (!s.classList.contains('hl')) s.style.color = active && c.style !== 'q' ? '#ffffff' : '';
   });
