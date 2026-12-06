@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Overlay – Proton Ready Stock Disember</title>
+<style>
+  :root{
+    --navy:#0a1a44; --navy2:#13307e; --blue:#1d4ed8; --yellow:#ffd60a; --red:#ef4444;
+    --green:#22c55e; --teal:#14b8a6; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;
+    font-family:'Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+  body.preview{background:#555 url('preview_bg.jpg') center/cover}
+  .abs{position:absolute}
+  .hidden{opacity:0}
+  svg{display:block}
+
+  /* ---------- HOOK ---------- */
+  #hookShade{left:0;top:0;width:1080px;height:1920px;
+    background:linear-gradient(180deg,rgba(6,14,40,0) 25%,rgba(6,14,40,.72) 42%,rgba(6,14,40,.72) 70%,rgba(6,14,40,0) 86%)}
+  #hook{left:0;width:1080px;top:820px;text-align:center}
+  #hook .l{display:block;font-weight:900;letter-spacing:-1px;line-height:1.02;
+    text-shadow:0 6px 24px rgba(0,0,0,.55)}
+  #h1{font-size:96px}
+  #h2{font-size:58px;font-weight:800;opacity:.92;margin-top:18px}
+  #h3{font-size:138px;color:var(--yellow);font-style:italic;margin-top:4px}
+  #h4{font-size:96px;margin-top:10px}
+  #h4 span{background:var(--red);padding:2px 26px 8px;border-radius:18px;display:inline-block}
+
+  /* ---------- HEADER PILL ---------- */
+  #header{left:60px;top:168px;display:flex;align-items:stretch;border-radius:18px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:left center}
+  #header .a{background:var(--yellow);color:var(--navy);font-weight:900;font-size:34px;padding:12px 20px 12px 16px;
+    display:flex;align-items:center;gap:10px;letter-spacing:.5px}
+  #header .b{background:var(--navy);color:#fff;font-weight:800;font-size:34px;padding:12px 22px;letter-spacing:1px}
+
+  /* ---------- MODEL CARD ---------- */
+  .card{left:60px;top:252px;width:960px;min-height:176px;border-radius:30px;
+    background:linear-gradient(135deg,rgba(10,26,68,.94),rgba(19,48,126,.92));
+    box-shadow:0 18px 50px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.12);
+    display:flex;align-items:center;padding:22px 34px;gap:30px;overflow:hidden}
+  .card .name{min-width:250px}
+  .card .kick{font-size:24px;font-weight:800;letter-spacing:6px;color:var(--yellow)}
+  .card .model{font-size:104px;font-weight:900;font-style:italic;letter-spacing:-3px;line-height:.95}
+  .card .rows{display:flex;flex-direction:column;gap:14px;flex:1}
+  .row{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:800;line-height:1.1}
+  .ico{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+  .ico.ok{background:var(--green)} .ico.no{background:var(--red)} .ico.star{background:var(--yellow)}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--navy);
+    font-weight:900;font-size:36px;padding:8px 20px;border-radius:14px;letter-spacing:1px}
+  .sheen{position:absolute;top:0;left:-300px;width:160px;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+
+  /* ---------- CHIPS ---------- */
+  #chips{left:60px;top:250px;width:960px}
+  #chipTitle{display:flex;align-items:baseline;gap:16px;margin-bottom:16px;height:60px}
+  #chipTitle .big{font-size:54px;font-weight:900;font-style:italic;text-shadow:0 4px 16px rgba(0,0,0,.6)}
+  #chipTitle .small{font-size:32px;font-weight:700;opacity:.95;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+  #chipRow{display:flex;gap:20px}
+  .chip{width:225px;height:112px;border-radius:24px;background:rgba(10,26,68,.93);
+    box-shadow:0 12px 30px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;font-style:italic;
+    letter-spacing:-1px;position:relative}
+  .chip .tag{position:absolute;left:50%;top:100%;margin-top:12px;transform:translateX(-50%);white-space:nowrap;
+    font-size:34px;font-style:normal;font-weight:900;padding:8px 18px;border-radius:12px;display:flex;align-items:center;gap:8px}
+
+  /* ---------- STEPS ---------- */
+  #steps{left:40px;top:252px;width:1000px;display:flex;align-items:center;gap:0}
+  .step{width:290px;height:172px;border-radius:26px;background:linear-gradient(160deg,rgba(10,26,68,.95),rgba(19,48,126,.93));
+    box-shadow:0 14px 36px rgba(0,0,0,.38), inset 0 0 0 2px rgba(255,255,255,.12);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+  .step .num{position:absolute;left:-10px;top:-14px;width:52px;height:52px;border-radius:50%;background:var(--yellow);
+    color:var(--navy);font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px rgba(0,0,0,.35)}
+  .step .t{font-size:44px;font-weight:900;letter-spacing:.5px}
+  .step .s{font-size:28px;font-weight:700;opacity:.9}
+  .arrow{width:65px;display:flex;justify-content:center}
+  .stamp{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%) rotate(-8deg);border:5px solid var(--green);color:var(--green);
+    background:rgba(255,255,255,.96);font-weight:900;font-size:40px;padding:2px 16px;border-radius:12px;letter-spacing:2px}
+
+  /* ---------- CAPTIONS ---------- */
+  #cap{left:70px;width:940px;top:1250px;text-align:center}
+  #cap .line{display:inline;font-weight:900;font-size:68px;line-height:1.18;letter-spacing:-.5px}
+  .w{display:inline-block;margin:0 13px;transform-origin:center 70%;
+    text-shadow:
+      -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 4px 4px 0 #000,
+      0 -5px 0 #000, 0 5px 0 #000, -5px 0 0 #000, 5px 0 0 #000, 0 10px 22px rgba(0,0,0,.55)}
+  .w.hl{color:var(--yellow)}
+  #cap.q .w{font-style:italic;color:#e8fbff}
+  #cap.q .w.hl{color:var(--yellow)}
+  #cap.big .w{font-size:84px}
+  #qtag{left:0;width:1080px;top:1172px;text-align:center}
+  #qtag span{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-weight:900;font-size:30px;
+    letter-spacing:3px;padding:8px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+  /* ---------- CTA ---------- */
+  #cta{left:0;width:1080px;top:1430px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  #cta .pill{background:var(--yellow);color:var(--navy);font-weight:900;font-size:40px;padding:12px 30px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);letter-spacing:1px}
+  #ctaCard{left:60px;top:252px;width:960px;height:150px;border-radius:30px;display:flex;align-items:center;gap:26px;padding:0 34px;
+    background:linear-gradient(135deg,rgba(10,26,68,.94),rgba(19,48,126,.92));box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  #ctaCard .phone{width:96px;height:96px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+  #ctaCard .tx1{font-size:54px;font-weight:900;font-style:italic}
+  #ctaCard .tx2{font-size:30px;font-weight:700;opacity:.92}
+
+  /* ---------- END CARD ---------- */
+  #end{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(7,17,48,.70),rgba(7,17,48,.90));
+    display:flex;flex-direction:column;align-items:center;padding-top:300px}
+  #end .k{font-size:34px;font-weight:800;letter-spacing:8px;color:var(--yellow)}
+  #end .h{font-size:112px;font-weight:900;font-style:italic;letter-spacing:-3px;line-height:1;text-align:center;margin-top:10px}
+  #end .models{display:flex;gap:16px;margin-top:34px}
+  #end .models div{font-size:46px;font-weight:900;font-style:italic;padding:10px 24px;border-radius:16px;background:rgba(255,255,255,.12);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+  #end .list{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+  #end .li{display:flex;align-items:center;gap:20px;font-size:46px;font-weight:800}
+  #end .quote{margin-top:54px;font-size:44px;font-weight:700;font-style:italic;opacity:.95;text-align:center;max-width:860px}
+  #end .quote b{color:var(--yellow);font-weight:900}
+  #end .btn{margin-top:54px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:44px;padding:20px 40px;border-radius:999px;
+    display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  #end .brand{margin-top:40px;font-size:34px;font-weight:900;letter-spacing:6px;opacity:.95}
+  #end .note{margin-top:10px;font-size:24px;opacity:.7}
+</style>
+</head>
+<body>
+<!-- ============ ICONS (inline SVG symbols) ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2L4 13.5h6.5L9.5 22 20 10h-6.6z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 01-4 4h-.4A5 5 0 0113 14.9V18h3v3H8v-3h3v-3.1A5 5 0 018.4 12H8a4 4 0 01-4-4V5h3zm0 4H6v1a2 2 0 001 1.7zm10 0v2.7A2 2 0 0018 8V7z" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 6v12" stroke="currentColor" stroke-width="2.2" stroke-dasharray="2 2.4"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="11" r="2.3" fill="currentColor"/><path d="M5 16.3c.8-1.8 2-2.5 3.5-2.5s2.7.7 3.5 2.5M14 10h5M14 13.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5l3 .4 1.3 4-2 1.6a12 12 0 005.6 5.6l1.6-2 4 1.3.4 3A2 2 0 0118.6 20 15.6 15.6 0 014 5.4a2 2 0 012.6-1.9z" fill="#fff"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrowr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ HOOK ============ -->
+<div id="hookShade" class="abs"></div>
+<div id="hook" class="abs">
+  <span class="l" id="h1">KERETA PROTON</span>
+  <span class="l" id="h2">APA YANG</span>
+  <span class="l" id="h3">READY STOCK</span>
+  <span class="l" id="h4"><span>SEKARANG?</span></span>
+</div>
+
+<!-- ============ HEADER ============ -->
+<div id="header" class="abs"><div class="a"><svg width="34" height="34" style="color:#0a1a44"><use href="#i-cal"/></svg><span id="hA">READY STOCK</span></div><div class="b" id="hB">DISEMBER</div></div>
+
+<!-- ============ MODEL CARDS ============ -->
+<div id="cSaga" class="abs card">
+  <div class="sheen"></div>
+  <div class="name"><div class="kick">PROTON</div><div class="model">SAGA</div></div>
+  <div class="rows">
+    <div class="row" id="cSaga1"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Semua varian</div>
+    <div class="row" id="cSaga2"><div class="ico no"><svg width="34" height="34"><use href="#i-x"/></svg></div>Kecuali Saga Standard</div>
+  </div>
+</div>
+<div id="cX50" class="abs card">
+  <div class="sheen"></div>
+  <div class="name"><div class="kick">PROTON</div><div class="model">X50</div></div>
+  <div class="rows">
+    <div class="row" id="cX501"><div class="ico no"><svg width="34" height="34"><use href="#i-x"/></svg></div>Kecuali varian<br>Sport Edition</div>
+  </div>
+</div>
+<div id="cX70" class="abs card">
+  <div class="sheen"></div>
+  <div class="name"><div class="kick">PROTON</div><div class="model">X70</div></div>
+  <div class="rows">
+    <div class="row" id="cX701"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Semua varian</div>
+  </div>
+</div>
+<div id="cS70" class="abs card">
+  <div class="sheen"></div>
+  <div class="name"><div class="kick">PROTON</div><div class="model">S70</div></div>
+  <div class="rows">
+    <div id="cS701"><span class="badge"><svg width="34" height="34" style="color:#0a1a44"><use href="#i-star"/></svg>TERBARU</span></div>
+    <div class="row" id="cS702"><div class="ico no"><svg width="34" height="34"><use href="#i-x"/></svg></div>Jangan ambil yang Premium</div>
+  </div>
+</div>
+
+<!-- ============ CHIPS ============ -->
+<div id="chips" class="abs">
+  <div id="chipTitle"><span class="big" id="ctBig">3 MODEL</span><span class="small" id="ctSmall"></span></div>
+  <div id="chipRow">
+    <div class="chip" id="chSaga">SAGA<div class="tag" id="chTag"></div></div>
+    <div class="chip" id="chX50">X50</div>
+    <div class="chip" id="chX70">X70</div>
+    <div class="chip" id="chS70">S70</div>
+  </div>
+</div>
+
+<!-- ============ STEPS ============ -->
+<div id="steps" class="abs">
+  <div class="step" id="st1"><div class="num">1</div><svg width="58" height="58" style="color:#ffd60a"><use href="#i-ticket"/></svg><div class="t">BOOKING</div><div style="height:30px"></div>
+    <div class="stamp" id="stamp">PERCUMA</div></div>
+  <div class="arrow" id="ar1"><svg width="50" height="50" style="color:#ffd60a"><use href="#i-arrowr"/></svg></div>
+  <div class="step" id="st2"><div class="num">2</div><svg width="58" height="58" style="color:#ffd60a"><use href="#i-id"/></svg><div class="t">IC</div><div class="s" id="st2s">+ detail sikit</div></div>
+  <div class="arrow" id="ar2"><svg width="50" height="50" style="color:#ffd60a"><use href="#i-arrowr"/></svg></div>
+  <div class="step" id="st3"><div class="num">3</div><svg width="58" height="58" style="color:#ffd60a"><use href="#i-bank"/></svg><div class="t">LOAN</div><div class="s">terus komit</div></div>
+</div>
+<div id="result" class="abs" style="left:0;width:1080px;top:452px;text-align:center">
+  <span class="badge" style="font-size:40px;padding:12px 26px"><svg width="40" height="40" style="color:#0a1a44"><use href="#i-cal"/></svg>BULAN YANG SAMA DAPAT KERETA*</span>
+  <div style="font-size:24px;font-weight:700;margin-top:8px;text-shadow:0 2px 8px #000">*InsyaAllah</div>
+</div>
+
+<!-- ============ CTA ============ -->
+<div id="ctaCard" class="abs">
+  <div class="phone" id="phone"><svg width="56" height="56"><use href="#i-phone"/></svg></div>
+  <div><div class="tx1">NAK CONTACT?</div><div class="tx2">Detail ada di bawah video ini</div></div>
+</div>
+<div id="cta" class="abs">
+  <svg id="ctaArrow" width="96" height="96" style="color:#ffd60a;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><use href="#i-down"/></svg>
+  <div class="pill" id="ctaPill">DETAIL DI BAWAH</div>
+</div>
+
+<!-- ============ CAPTIONS ============ -->
+<div id="qtag" class="abs"><span>PELANGGAN</span></div>
+<div id="cap" class="abs"></div>
+
+<!-- ============ END CARD ============ -->
+<div id="end" class="abs">
+  <div class="k" id="e0">PROTON • DISEMBER</div>
+  <div class="h" id="e1">READY<br>STOCK</div>
+  <div class="models" id="e2"><div>SAGA</div><div>X50</div><div>X70</div><div>S70</div></div>
+  <div class="list">
+    <div class="li" id="e3"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Booking PERCUMA</div>
+    <div class="li" id="e4"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>IC dah cukup + detail sikit</div>
+    <div class="li" id="e5"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Bulan yang sama dapat kereta*</div>
+  </div>
+  <div class="btn" id="e6"><svg width="44" height="44" style="color:#0a1a44"><use href="#i-down"/></svg>HUBUNGI — DETAIL DI BAWAH</div>
+  <div class="brand" id="e7">BANG TAF MOTORSPORT</div>
+  <div class="note" id="e8">*InsyaAllah</div>
+</div>
+
+<script src="overlay_data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  inn: p => p * p * p,
+  back: p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+  io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+};
+const P = (t, t0, d) => clamp((t - t0) / d);
+
+// generic show/hide with an entrance & exit style
+function show(el, t, tin, tout, kind = 'up', din = .32, dout = .22) {
+  if (t < tin || t > tout + dout) { el.style.opacity = 0; el.style.visibility = 'hidden'; return 0; }
+  el.style.visibility = 'visible';
+  const pi = P(t, tin, din), po = P(t, tout, dout);
+  let o = clamp(pi * 2.5) * (1 - po), tr = '';
+  if (kind === 'up')    tr = `translateY(${lerp(60, 0, E.back(pi)) + lerp(0, -30, E.inn(po))}px)`;
+  if (kind === 'left')  tr = `translateX(${lerp(-1100, 0, E.out(pi)) + lerp(0, 1100, E.inn(po))}px)`;
+  if (kind === 'pop')   tr = `scale(${lerp(.4, 1, E.back(pi)) * lerp(1, .85, po)})`;
+  if (kind === 'slam')  tr = `scale(${lerp(1.9, 1, E.back(pi)) * lerp(1, 1.15, po)})`;
+  if (kind === 'fade')  tr = '';
+  el.style.opacity = o; el.style.transform = tr;
+  return pi;
+}
+
+// ---------------- HOOK ----------------
+function hook(t) {
+  const end = 2.42;
+  $('hookShade').style.opacity = t < end + .2 ? clamp(t / .15) * (1 - P(t, end, .18)) : 0;
+  show($('h1'), t, 0.00, end, 'up', .28, .16);
+  show($('h2'), t, 1.10, end, 'up', .22, .16);
+  const p3 = show($('h3'), t, 1.46, end, 'slam', .30, .16);
+  // small shake on slam
+  if (p3 > 0 && p3 < 1) $('h3').style.transform += ` translateX(${Math.sin(t * 90) * 8 * (1 - p3)}px)`;
+  show($('h4'), t, 2.00, end, 'pop', .24, .16);
+}
+
+// ---------------- HEADER ----------------
+const HEADERS = [
+  [3.94, 37.80, 'READY STOCK', 'DISEMBER'],
+  [39.54, 49.90, 'CARA BELI', 'BOOKING'],
+];
+function header(t) {
+  const el = $('header'); let any = false;
+  for (const [a, b, x, y] of HEADERS) {
+    if (t >= a && t <= b + .3) {
+      $('hA').textContent = x; $('hB').textContent = y; any = true;
+      const pi = P(t, a, .35), po = P(t, b, .25);
+      el.style.visibility = 'visible';
+      el.style.opacity = clamp(pi * 3) * (1 - po);
+      el.style.transform = `scaleX(${lerp(.2, 1, E.back(pi))}) translateX(${lerp(0, -40, po)}px)`;
+    }
+  }
+  if (!any) { el.style.visibility = 'hidden'; }
+}
+
+// ---------------- MODEL CARDS ----------------
+function card(id, t, tin, tout, rows) {
+  const el = $(id);
+  const pi = show(el, t, tin, tout, 'left', .38, .25);
+  const sh = el.querySelector('.sheen');
+  sh.style.transform = `translateX(${lerp(0, 1500, E.io(P(t, tin + .3, .8)))}px)`;
+  for (const [rid, rt] of rows) {
+    const r = $(rid), p = P(t, rt, .3);
+    r.style.opacity = clamp(p * 2);
+    r.style.transform = `translateX(${lerp(40, 0, E.out(p))}px) scale(${lerp(.9, 1, E.back(p))})`;
+  }
+}
+
+// ---------------- CHIPS ----------------
+function chips(t) {
+  const el = $('chips');
+  const A = [20.20, 23.70], B = [31.70, 37.80];
+  const inA = t >= A[0] && t <= A[1] + .25, inB = t >= B[0] && t <= B[1] + .25;
+  if (!inA && !inB) { el.style.visibility = 'hidden'; return; }
+  el.style.visibility = 'visible';
+  const [a, b] = inA ? A : B;
+  const po = P(t, b, .25);
+  el.style.opacity = 1 - po;
+  el.style.transform = `translateY(${lerp(0, -30, E.inn(po))}px)`;
+  const ids = inA ? ['chSaga', 'chX50', 'chX70'] : ['chSaga', 'chX50', 'chX70', 'chS70'];
+  $('chS70').style.display = inA ? 'none' : 'flex';
+  ids.forEach((id, k) => {
+    const c = $(id), p = P(t, a + k * .12, .3);
+    c.style.opacity = clamp(p * 2);
+    c.style.transform = `translateY(${lerp(50, 0, E.back(p))}px) scale(${lerp(.7, 1, E.back(p))})`;
+    c.style.background = 'rgba(10,26,68,.93)'; c.style.color = '#fff';
+  });
+  const tb = $('ctBig'), ts = $('ctSmall'), tag = $('chTag');
+  const pT = P(t, a, .3);
+  $('chipTitle').style.opacity = clamp(pT * 2);
+  $('chipTitle').style.transform = `translateX(${lerp(-40, 0, E.out(pT))}px)`;
+  let hl = -1, tagTxt = '', tagIcon = '', tagStyle = '';
+  if (inA) {
+    tb.textContent = '3 MODEL'; ts.textContent = 'ready stock Disember';
+    if (t >= 22.20) { hl = 22.20; tagTxt = 'PALING CEPAT'; tagIcon = 'i-bolt'; }
+  } else {
+    tb.textContent = '4 MODEL'; ts.textContent = 'boleh pertimbangkan';
+    if (t >= 33.84) { tb.textContent = 'BEST SELLING?'; ts.textContent = ''; }
+    if (t >= 37.16) { hl = 37.16; tagTxt = 'BEST SELLING'; tagIcon = 'i-trophy'; tb.textContent = 'BEST SELLING'; }
+  }
+  if (hl > 0) {
+    const p = P(t, hl, .35);
+    const s = $('chSaga');
+    s.style.background = '#ffd60a'; s.style.color = '#0a1a44';
+    s.style.transform = `scale(${lerp(1, 1.12, E.back(p))})`;
+    s.style.boxShadow = `0 0 ${lerp(0, 60, p)}px rgba(255,214,10,.85), 0 12px 30px rgba(0,0,0,.35)`;
+    ids.slice(1).forEach(id => $(id).style.opacity = lerp(1, .45, p));
+    tag.innerHTML = `<svg width="30" height="30"><use href="#${tagIcon}"/></svg>${tagTxt}`;
+    tag.style.background = inA ? '#ef4444' : '#0a1a44'; tag.style.color = '#fff';
+    tag.style.opacity = clamp(p * 2);
+    tag.style.transform = `translateX(-50%) translateY(${lerp(-20, 0, E.back(p))}px) scale(${1 / lerp(1, 1.12, E.back(p))})`;
+  } else {
+    $('chSaga').style.boxShadow = ''; tag.style.opacity = 0;
+  }
+}
+
+// ---------------- STEPS ----------------
+function steps(t) {
+  const el = $('steps'), a = 40.45, b = 49.92;
+  if (t < a || t > b + .3) { el.style.visibility = 'hidden'; $('result').style.visibility = 'hidden'; return; }
+  el.style.visibility = 'visible';
+  const po = P(t, b, .25);
+  el.style.opacity = 1 - po;
+  const items = [['st1', 40.45], ['ar1', 41.45], ['st2', 41.55], ['ar2', 45.30], ['st3', 45.40]];
+  for (const [id, ts] of items) {
+    const p = P(t, ts, .32), e = $(id);
+    e.style.opacity = clamp(p * 2.5);
+    e.style.transform = id.startsWith('ar') ? `translateX(${lerp(-20, 0, E.out(p))}px)` : `translateY(${lerp(50, 0, E.back(p))}px) scale(${lerp(.75, 1, E.back(p))})`;
+  }
+  const ps = P(t, 41.04, .28), st = $('stamp');
+  st.style.opacity = clamp(ps * 3);
+  st.style.transform = `translateX(-50%) rotate(-8deg) scale(${lerp(2.2, 1, E.back(ps))})`;
+  const p2 = P(t, 42.96, .3); $('st2s').style.opacity = clamp(p2 * 2);
+  const r = $('result');
+  const pr = P(t, 48.10, .35);
+  r.style.visibility = t >= 48.10 ? 'visible' : 'hidden';
+  r.style.opacity = clamp(pr * 2.5) * (1 - po);
+  r.style.transform = `scale(${lerp(.6, 1, E.back(pr))})`;
+}
+
+// ---------------- CTA ----------------
+function cta(t) {
+  const a = 51.24, b = 54.40;
+  show($('ctaCard'), t, a, b, 'left', .38, .2);
+  $('phone').style.transform = `rotate(${Math.sin(t * 28) * 14 * (Math.sin(t * 3.2) > 0 ? 1 : 0)}deg)`;
+  const p = show($('cta'), t, 53.05, b, 'up', .3, .2);
+  if (p > 0) $('ctaArrow').style.transform = `translateY(${Math.abs(Math.sin((t - 53.05) * 5.5)) * 22}px)`;
+}
+
+// ---------------- CAPTIONS ----------------
+let lastChunk = -1;
+function captions(t) {
+  const cap = $('cap'), qt = $('qtag');
+  let idx = -1;
+  for (let i = 0; i < CAPS.length; i++) {
+    const c = CAPS[i], next = CAPS[i + 1];
+    const until = Math.min(next ? next.t : 1e9, c.e + .35);
+    if (t >= c.t && t < until) { idx = i; break; }
+  }
+  if (idx !== lastChunk) {
+    cap.innerHTML = '';
+    if (idx >= 0) {
+      const c = CAPS[idx];
+      cap.className = 'abs ' + c.style;
+      const line = document.createElement('div'); line.className = 'line';
+      c.words.forEach((w, k) => {
+        const s = document.createElement('span'); s.className = 'w' + (w.hl ? ' hl' : ''); s.textContent = w.w;
+        s.dataset.t = w.t; line.appendChild(s);
+      });
+      cap.appendChild(line);
+    }
+    lastChunk = idx;
+  }
+  if (idx < 0) { cap.style.opacity = 0; qt.style.opacity = 0; return; }
+  const c = CAPS[idx];
+  const pin = P(t, c.t, .14);
+  cap.style.opacity = 1;
+  cap.style.transform = `scale(${lerp(.86, 1, E.back(pin))})`;
+  // current word pop
+  cap.querySelectorAll('.w').forEach((s, k) => {
+    const wt = +s.dataset.t; const nt = c.words[k + 1] ? c.words[k + 1].t : c.e;
+    const active = t >= wt && t < nt;
+    const pw = P(t, wt, .12);
+    const sc = active ? lerp(1.0, 1.1, E.back(pw)) : 1;
+    s.style.transform = `scale(${sc})`;
+    s.style.opacity = t >= wt - .02 ? 1 : .78;
+    if (!s.classList.contains('hl')) s.style.color = active && c.style !== 'q' ? '#ffffff' : '';
+  });
+  qt.style.opacity = c.style === 'q' ? clamp(P(t, c.t, .15) * 2) : 0;
+}
+
+// ---------------- END CARD ----------------
+function endcard(t) {
+  const a = 54.40, el = $('end');
+  if (t < a) { el.style.visibility = 'hidden'; return; }
+  el.style.visibility = 'visible';
+  el.style.opacity = clamp(P(t, a, .3) * 1.5);
+  const seq = [['e0', 0.05], ['e1', 0.12], ['e2', 0.35], ['e3', 0.6], ['e4', 0.78], ['e5', 0.96], ['e6', 1.2], ['e7', 1.35], ['e8', 1.4]];
+  for (const [id, d] of seq) {
+    const p = P(t, a + d, .35), e = $(id);
+    e.style.opacity = clamp(p * 2);
+    e.style.transform = id === 'e6' ? `scale(${lerp(.5, 1, E.back(p)) * (1 + .04 * Math.sin((t - a) * 6) * (p >= 1 ? 1 : 0))})`
+                                     : `translateY(${lerp(40, 0, E.back(p))}px)`;
+  }
+}
+
+window.render = function (t) {
+  hook(t); header(t);
+  card('cSaga', t, 6.60, 10.00, [['cSaga1', 7.26], ['cSaga2', 8.40]]);
+  card('cX50', t, 11.74, 15.55, [['cX501', 12.68]]);
+  card('cX70', t, 16.52, 18.70, [['cX701', 17.76]]);
+  card('cS70', t, 25.98, 30.55, [['cS701', 26.05], ['cS702', 29.46]]);
+  chips(t); steps(t); cta(t); captions(t); endcard(t);
+};
+const q = new URLSearchParams(location.search);
+if (q.has('t')) { document.body.classList.add('preview'); window.render(+q.get('t')); }
+else window.render(0);
+</script>
+</body>
+</html>
