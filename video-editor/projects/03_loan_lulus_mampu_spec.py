@@ -3,6 +3,7 @@ OUTRO = ("FOLLOW *Bang Taf*", "Semakan kelayakan PERCUMA • Link di bio")
 OUTRO_BG = ('x50', 60)
 P = [
  # ---------------- HOOK
+ ('A',   0.52,   2.45, "Aku nak tanya *satu soalan*.", dict(z=1.0, z2=1.05, nocap=True)),
  ('A',   4.33,   9.62, "Kalau bank dah *luluskan* loan kereta kau, maksudnya kau dah *mampu* beli kereta tu ke?", dict(z=1.0, z2=1.08, nocap=True)),
  ('A',  11.73,  13.00, "{Tak semestinya.}", dict(z=1.25, nocap=True, shake=8, musicstop=0.9)),
  # ---------------- PENGALAMAN
@@ -29,7 +30,7 @@ P = [
 
 O = [
  # hook
- ('title', ('A', 4.33), ('A', 9.62), dict(lines=["Bank *LULUS* loan,", "maksudnya kau", "*MAMPU* beli kereta?"], sfx='whoosh')),
+ ('title', ('A', 0.52), ('A', 9.62), dict(lines=["Bank *LULUS* loan,", "maksudnya kau", "*MAMPU* beli kereta?"], sfx='whoosh')),
  ('banner', ('A', 11.73), ('A', 13.00), dict(text="❌ TAK SEMESTINYA", y=1380, sfx='boom')),
  # pengalaman (B-roll: urusan & pelanggan Bang Taf)
  ('broll', ('A', 22.55), ('A', 24.38), dict(name='deal', maxf=46, sfx='whoosh')),  # source has a white transition after frame ~50
@@ -40,7 +41,7 @@ O = [
      ("😎", "*Layak* mahal, pilih lebih rendah", ('A', 44.4))])),
  # point
  ('sticker', ('A', 57.17), ('A', 59.50), dict(emoji="🤔", x=850, y=480, size=170, sfx='pop')),
- ('strike', ('A', 63.40), ('A', 65.60), dict(emoji="💰", text="Mampu beli kereta {paling mahal}", fs=46, y=1560, strike_at=('A', 64.9), sfx='pop')),
+ ('strike', ('A', 62.90), ('A', 65.60), dict(emoji="💰", text="Mampu beli kereta {paling mahal}", fs=46, y=1560, strike_at=('A', 64.9), sfx='pop')),
  ('broll', ('A', 68.60), ('A', 73.50), dict(name='s70', sfx='whoosh')),
  ('chip', ('A', 70.90), ('A', 73.50), dict(emoji="💡", text="Tahu berapa *patut keluarkan*", y=1560, sfx='ding')),
  ('chip', ('A', 73.55), ('A', 75.95), dict(emoji="⚖️", text="Tanpa *korbankan* hidup sendiri", y=1560, sfx='pop')),

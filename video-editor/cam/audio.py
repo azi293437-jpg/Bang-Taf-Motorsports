@@ -12,10 +12,10 @@ fl = []; K = 0
 for p in pieces:
     for g in p['segs']:
         d = g['n'] / FPS * SPEED
-        fl.append(f"[{ins[p['clip']]}:a]atrim=start={g['s']:.4f}:duration={d:.4f},asetpts=PTS-STARTPTS,"
-                  f"afade=t=in:d=0.012,afade=t=out:st={d - 0.02:.4f}:d=0.02,atempo={SPEED}[a{K}]")
+        fl.append(f"[{ins[p['clip']]}:a]atrim=start={g['s'] + R.AOFF[p['clip']]:.4f}:duration={d:.4f},asetpts=PTS-STARTPTS,"
+                  f"afade=t=in:d=0.012,afade=t=out:st={d - 0.02:.4f}:d=0.02[a{K}]")
         K += 1
-fl.append(''.join(f'[a{k}]' for k in range(K)) + f'concat=n={K}:v=0:a=1,'
+fl.append(''.join(f'[a{k}]' for k in range(K)) + f'concat=n={K}:v=0:a=1,atempo={SPEED},'
           'pan=mono|c0=0.5*c0+0.5*c1,highpass=f=85,afftdn=nf=-30,'
           'equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3500:t=q:w=1:g=2.5,'
           'acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=2,'

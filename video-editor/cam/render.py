@@ -11,6 +11,11 @@ FPS = 30; W, H = 1080, 1920; SPEED = 1.1
 import glob as _g
 CLIPS = {os.path.basename(f)[0].upper(): f for f in sorted(_g.glob(S + '/raw/*.mov'))}
 ISL = {k: os.path.splitext(os.path.basename(f))[0] for k, f in CLIPS.items()}
+def _aoff(f):
+    o = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,start_time', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split()
+    st = {l.split(',')[0]: float(l.split(',')[1]) for l in o if ',' in l and l.split(',')[1] not in ('N/A', '')}
+    return st.get('audio', 0.0) - st.get('video', 0.0)
+AOFF = {k: _aoff(f) for k, f in CLIPS.items()}   # wav time T == container time T + AOFF
 FD = '/usr/share/fonts/opentype/inter/'
 GOLD = (255, 201, 40); RED = (255, 72, 72); GREEN = (80, 230, 120); NAVY = (12, 22, 52); WHITE = (255, 255, 255)
 CMAP = {'*': GOLD, '{': RED, '[': GREEN}
@@ -34,9 +39,10 @@ def emoji(ch, size):
 
 # ------------------------------------------------------------------ timeline
 # auto-tighten: collapse pauses inside/around each piece (silence -33dB, >=0.2s, after 100Hz highpass)
-TIGHT = dict(head=0.07, tail=0.10, gap_keep_after=0.08, gap_keep_before=0.07, min_gap=0.30)
+TIGHT = dict(head=0.08, tail=0.12, gap_keep_after=0.09, gap_keep_before=0.07, min_gap=0.25)
 def _sil(c):
-    f = f'{S}/work/sil33_{ISL[c]}.txt'
+    f = f'{S}/work/silE_{ISL[c]}.txt'          # energy-based (10ms RMS after 100Hz highpass, < -31dB for >= 0.18s)
+    if not os.path.exists(f): f = f'{S}/work/sil33_{ISL[c]}.txt'
     if not os.path.exists(f): return []
     return [tuple(map(float, l.split())) for l in open(f) if len(l.split()) == 2]
 SIL = {c: _sil(c) for c in CLIPS}
@@ -44,7 +50,7 @@ def tighten(c, s, e, op):
     if op.get('notighten') or not SIL.get(c): return [(s, e)]
     sp = [[s, e]]
     for a, b in SIL[c]:
-        if b - a < 0.2 or b <= s or a >= e: continue
+        if b - a < 0.18 or b <= s or a >= e: continue
         nsp = []
         for x, y in sp:
             if b <= x or a >= y: nsp.append([x, y]); continue
@@ -107,6 +113,11 @@ def parse_markup(txt):
     return [(w.replace(' ', ' '), c) for w, c in toks]
 
 isl = {c: json.load(open(f'{S}/work/isl_{ISL[c]}.json')) for c in ISL}
+for c in isl:
+    for I in isl[c]:
+        for w in I['words']:
+            for a, b in SIL.get(c, []):
+                if a <= w['s'] < b - 0.02: w['s'] = b; w['e'] = max(w['e'], b + 0.05)
 def piece_words(p):
     ws = []
     for I in isl[p['clip']]:
@@ -269,8 +280,34 @@ def bg_frame(name, t):
     return im.crop((int(x), int(y), int(x) + W, int(y) + H))
 
 # ------------------------------------------------------------------ camera
-GRADE = 'eq=contrast=1.07:brightness=-0.015:saturation=1.13:gamma=0.97,unsharp=5:5:0.55:5:5:0'
+GRADE = 'eq=contrast=1.05:saturation=1.08,unsharp=5:5:0.3:5:5:0'
 FACE = (360, 555)
+import cv2
+def enhance(fr, face=FACE):
+    f = fr.astype(np.float32) / 255
+    H, W = f.shape[:2]
+    if not hasattr(enhance, 'm'):
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = ((xx - face[0]) / 330) ** 2 + ((yy - face[1] - 60) / 430) ** 2
+        enhance.m = (np.clip(1.2 - d, 0, 1) ** 1.5)
+    L = f @ np.array([0.299, 0.587, 0.114], np.float32)
+    # luminance-only: soft "key light" on the face + gentle shadow lift, highlights protected
+    L2 = L + 0.085 * enhance.m * np.clip(1 - L, 0, 1) ** 1.5 + 0.035 * np.sin(np.pi * np.clip(L, 0, 0.5) * 2) * (L < 0.5)
+    L2 = np.where(L2 > 0.8, 0.8 + (L2 - 0.8) * 0.85, L2)
+    f = f * (L2 / np.maximum(L, 1e-3))[..., None]
+    out = np.clip(f * 255, 0, 255).astype(np.uint8)
+    # skin smoothing (subtle): bilateral on face ROI, blended through a skin mask
+    x0, x1, y0, y1 = 90, 630, 180, 1000
+    roi = out[y0:y1, x0:x1]
+    sm = cv2.bilateralFilter(roi, 9, 28, 7)
+    ycc = cv2.cvtColor(roi, cv2.COLOR_RGB2YCrCb)
+    sk = ((ycc[..., 1] > 133) & (ycc[..., 1] < 175) & (ycc[..., 2] > 77) & (ycc[..., 2] < 130)).astype(np.float32)
+    sk = cv2.GaussianBlur(sk, (0, 0), 6) * 0.55
+    # keep fine texture: add back part of high-frequency detail
+    det = roi.astype(np.float32) - cv2.GaussianBlur(roi, (0, 0), 1.0).astype(np.float32)
+    res = sm.astype(np.float32) * sk[..., None] + roi.astype(np.float32) * (1 - sk[..., None]) + det * 0.25 * sk[..., None]
+    out[y0:y1, x0:x1] = np.clip(res, 0, 255).astype(np.uint8)
+    return out
 def cam_full(fr, z, dx=0, dy=0):
     im = Image.fromarray(fr)
     w, h = 720 / z, 1280 / z
@@ -472,7 +509,7 @@ class Ov:
             if t > p['strike_at']:
                 v = ease_out((t - p['strike_at']) / 0.2)
                 L = int((im.width - 60) * v)
-                ln = Image.new('RGBA', (max(1, L), 16), (235, 30, 30, 255))
+                ln = Image.new('RGBA', (max(1, L), 16), (235, 30, 30, int(255 * al)))
                 cv.alpha_composite(ln, (int(540 - im.width / 2 + 30), int(p['y'] - 8)))
         elif k == 'pricetag':
             def mk():
@@ -680,6 +717,7 @@ def compose(fr_raw, p, fi):
     """fi = global frame index"""
     t = fi / FPS; u = (fi - p['f0']) / FPS; dur = p['n'] / FPS
     op = p['op']
+    fr_raw = enhance(fr_raw)
     layout = op.get('layout', 'full')
     if layout == 'full':
         z = op.get('z', 1.0); z2 = op.get('z2')
@@ -750,7 +788,7 @@ def render_range(a, b, out):
         lo = max(a, G0); hi = min(b, G0 + g['n'])
         if lo >= hi: continue
         st = g['s'] + (lo - G0) / FPS * SPEED
-        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{st:.4f}', '-i', CLIPS[p['clip']], '-vf', f'setpts=(PTS-STARTPTS)/{SPEED},fps={FPS},{GRADE}', '-frames:v', str(hi - lo),
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{st + AOFF[p["clip"]]:.4f}', '-i', CLIPS[p['clip']], '-vf', f'setpts=(PTS-STARTPTS)/{SPEED},fps={FPS},{GRADE}', '-frames:v', str(hi - lo),
                                 '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
         last = None
         for fi in range(lo, hi):
@@ -774,7 +812,7 @@ if __name__ == '__main__':
         p = [q for q in pieces if q['f0'] <= fi < q['f0'] + q['n']][0]
         g = [x for x in p['segs'] if x['f0'] <= fi - p['f0'] < x['f0'] + x['n']][0]
         st = g['s'] + (fi - p['f0'] - g['f0']) / FPS * SPEED
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{st:.4f}', '-i', CLIPS[p['clip']], '-vf', GRADE, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{st + AOFF[p["clip"]]:.4f}', '-i', CLIPS[p['clip']], '-vf', GRADE, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
         im = compose(np.frombuffer(raw, np.uint8).reshape(1280, 720, 3), p, fi)
         # warm previous overlays' state not needed
         im.save(sys.argv[3])

@@ -84,3 +84,10 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - **Hanya fakta yang disebut** – angka & maklumat dalam grafik diambil terus daripada transkrip.
 - Muzik latar lebih rendah (~-25dB bawah suara) dan SFX lebih halus.
 - Spec: `projects/03_loan_lulus_mampu_spec.py`.
+
+### Pembetulan video #3 v2 (wajib untuk semua video seterusnya)
+- **Offset audio/video**: fail .mov telefon boleh ada audio bermula lewat (video #3: 0.71s). Masa transkrip/senyap diukur pada wav, jadi enjin kini tambah `AOFF` (ffprobe audio start − video start) pada setiap potongan video & audio. Tanpa ini hujung ayat terpotong, ada senyap di awal potongan dan subtitle lewat.
+- **Tiada drift audio**: `atempo` dibuat sekali selepas semua potongan digabung (bukan setiap potongan).
+- **Pengesan senyap berasaskan tenaga** (`work/silE_<klip>.txt`: RMS 10ms selepas highpass 100Hz, < -31dB ≥ 0.18s). Jeda > 0.25s dipendekkan ke ~0.16s. Masa perkataan Whisper yang jatuh dalam senyap diselaraskan ke permulaan suara sebenar (subtitle tepat).
+- **Semakan akhir**: audio akhir ditranskrip semula dengan Whisper dan dibandingkan dengan skrip untuk pastikan tiada perkataan hilang, dan jeda ≥0.3s diimbas.
+- **Kosmetik muka (natural)**: cahaya lembut pada muka (luminance sahaja, highlight dilindungi) untuk rakaman backlit, dan kulit dilicinkan sedikit (bilateral filter melalui mask kulit, tekstur halus dikekalkan).
