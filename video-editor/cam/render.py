@@ -317,8 +317,10 @@ _brc = {}
 def brclip(n):
     if n not in _brc: _brc[n] = BRClip(n)
     return _brc[n]
-def br_frame(name, u, dur, off=0, kb=0.06):
-    c = brclip(name); fr = Image.fromarray(c.get(int(u * FPS) + off))
+def br_frame(name, u, dur, off=0, kb=0.06, maxf=None):
+    c = brclip(name); j = int(u * FPS) + off
+    if maxf is not None: j = min(j, maxf)
+    fr = Image.fromarray(c.get(j))
     f = 1 + kb * (1 - min(1, u / max(dur, 0.1)))
     if f > 1.001:
         w, h = c.w / f, c.h / f; x0 = (c.w - w) / 2; y0 = (c.h - h) / 2
@@ -609,7 +611,7 @@ class Ov:
                 im = s.c(('q', j), lambda em=em, lab=lab: pill(em, lab, 54, NAVY, (255, 255, 255, 248), GOLD, maxw=940))
                 paste(cv, im, 540, p['y'] + j * 260 + 100, ease_back((t - tt) / 0.25), al)
         elif k == 'broll':
-            fr = br_frame(p['name'], u, s.t1 - s.t0, p.get('off', 0), p.get('kb', 0.06))
+            fr = br_frame(p['name'], u, s.t1 - s.t0, p.get('off', 0), p.get('kb', 0.06), p.get('maxf'))
             a = min(1, u / 0.12) * (min(1, (s.t1 - t) / 0.1) if p.get('fadeout') else 1)
             im = fr.convert('RGBA')
             if a < 0.999: im.putalpha(int(255 * a))
