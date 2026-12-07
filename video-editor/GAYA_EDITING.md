@@ -70,3 +70,17 @@ Langkah:
 - Semak ulangan ayat: angka/fakta yang sama disebut > 2 kali tanpa maklumat baru → buang.
 - Matikan untuk potongan tertentu dengan `notighten=True` dalam spec.
 - Prasyarat: `work/sil33_<klip>.txt` (ffmpeg `highpass=f=100,silencedetect=n=-33dB:d=0.2`).
+
+## 6. Mod kamera biasa + B-roll marketing (sejak video #3) — folder `cam/`
+
+Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
+
+- **Tiada chroma key** – rakaman asal digred (contrast, saturation, gamma, sedikit sharpen) dan di-zoom ke muka. Layout: `full` (kamera), `pip` (muka dalam bulatan atas latar kamera yang dikaburkan), `blur` (latar kabur sahaja, untuk kolaj).
+- **B-roll cutaway** (`broll`) – suara terus berjalan, video bertukar ke klip pelanggan/penghantaran kereta. Klip dipra-render oleh `prep_broll.py` (crop untuk elak teks lama yang sudah dibakar dalam video, gred ringan).
+- **Blur plat nombor automatik** – setiap frame B-roll dikesan dengan model YOLO plat kenderaan (`open-image-models`), dijejak & diinterpolasi antara frame, kemudian dikaburkan (pad + feather). Semak dengan contact sheet; klip yang disahkan tiada plat diletak dalam `NODET`, kotak manual boleh ditambah dalam `work/br/manual.json`.
+- **Kolaj pelanggan** (`collage`) – 4 testimoni kecil 2×2 bila sebut "macam-macam pelanggan".
+- **Infografik baharu**: `bills` (grid kos bulanan), `cmp2` (dua kad perbandingan), `list` dengan markup & saiz fon (`fs`).
+- **Logo asal sahaja** – fail logo dipapar tanpa ubah suai (tiada border, tiada warna baru), watermark **kanan atas** dengan animasi slide/fade halus, dan end card berjenama dengan logo besar di atas latar B-roll kabur.
+- **Hanya fakta yang disebut** – angka & maklumat dalam grafik diambil terus daripada transkrip.
+- Muzik latar lebih rendah (~-25dB bawah suara) dan SFX lebih halus.
+- Spec: `projects/03_loan_lulus_mampu_spec.py`.
