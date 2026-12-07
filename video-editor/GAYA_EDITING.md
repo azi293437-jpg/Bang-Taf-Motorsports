@@ -91,3 +91,8 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - **Pengesan senyap berasaskan tenaga** (`work/silE_<klip>.txt`: RMS 10ms selepas highpass 100Hz, < -31dB ≥ 0.18s). Jeda > 0.25s dipendekkan ke ~0.16s. Masa perkataan Whisper yang jatuh dalam senyap diselaraskan ke permulaan suara sebenar (subtitle tepat).
 - **Semakan akhir**: audio akhir ditranskrip semula dengan Whisper dan dibandingkan dengan skrip untuk pastikan tiada perkataan hilang, dan jeda ≥0.3s diimbas.
 - **Kosmetik muka (natural)**: cahaya lembut pada muka (luminance sahaja, highlight dilindungi) untuk rakaman backlit, dan kulit dilicinkan sedikit (bilateral filter melalui mask kulit, tekstur halus dikekalkan).
+
+### Video #3 v3 — B-roll kereta sahaja
+- **Tiada muka customer dalam B-roll** (permintaan Bang Taf). Gunakan klip kereta/showroom sahaja; klip yang ada orang di latar dibuang.
+- Plat dekat kamera (besar & condong) kadang-kadang terlepas walaupun dengan 3 model YOLO. Peraturan: jika plat besar kelihatan, pilih bahagian klip tanpa plat (lampu, sisi, rim, interior) atau semak setiap frame. Jangan hantar jika ada huruf plat yang masih boleh dibaca.
+- Orang lalu di latar rakaman utama: zoom sedikit (z≈1.2) untuk keluarkan dari frame.

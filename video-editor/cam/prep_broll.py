@@ -12,15 +12,27 @@ CUTS = {
  's70':   ('b4', 0.00, 5.4, (0, 0, 1080, 1920), (1080, 1920)),
  'x50':   ('b5', 0.30, 5.0, (0, 0, 1080, 1920), (1080, 1920)),
  'drive': ('b4', 12.8, 5.6, (0, 0, 1080, 1920), (1080, 1920)),
+ # v3: car-only footage (no customer faces)
+ 'n4':  ('n4', 0.00, 1.45, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n3a': ('n3', 1.90, 3.20, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n6f': ('n6', 0.00, 5.20, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n7':  ('n7', 0.00, 1.13, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n2':  ('n2', 0.00, 3.80, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n6r': ('n6', 18.0, 5.00, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n8':  ('n8', 1.50, 5.00, (0, 0, 1080, 1920), (1080, 1920)),
+ 'n6s': ('n6', 6.00, 4.80, (0, 0, 1080, 1920), (1080, 1920)),   # headlight / side / door: no plate in frame
+ 'n6t': ('n6', 13.0, 4.40, (0, 0, 1080, 1920), (1080, 1920)),   # tail-light close-ups: no plate in frame
 }
-NODET = {'sale', 'cust1', 'cust2', 'cust3', 'cust4'}   # verified: no plates in frame
+NODET = {'sale', 'cust1', 'cust2', 'cust3', 'cust4', 'n2', 'n6s', 'n6t'}   # verified: no plates in frame
 MANUAL = json.load(open(S + '/work/br/manual.json')) if os.path.exists(S + '/work/br/manual.json') else {}
 det = LicensePlateDetector(detection_model='yolo-v9-t-640-license-plate-end2end', conf_thresh=0.12)
+# extra models for big close-up plates (the 640-tiny model misses them)
+DETS2 = [LicensePlateDetector(detection_model=m, conf_thresh=0.15) for m in ('yolo-v9-s-608-license-plate-end2end', 'yolo-v9-t-512-license-plate-end2end')]
 
 def frames(name):
     c, st, du, (x, y, w, h), (ow, oh) = CUTS[name]
     vf = f'fps=30,crop={w}:{h}:{x}:{y},scale={ow}:{oh}:flags=lanczos,eq=contrast=1.04:saturation=1.08'
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(st), '-i', f'{S}/broll/{c}.mov', '-t', str(du), '-vf', vf,
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(st), '-i', f'{S}/' + ('broll2' if c.startswith('n') else 'broll') + f'/{c}.mov', '-t', str(du), '-vf', vf,
                           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     n = ow * oh * 3
     while True:
@@ -34,10 +46,19 @@ def detect(fr):
     tiles = [(0, 0, W, H)]
     if H > 1000:
         tiles += [(0, y0, W, min(H, y0 + W)) for y0 in range(0, H - W + 1, (H - W) // 2 or 1)]
+    # big-plate passes: full frame and frame padded 2x (plate appears smaller), with the extra models
+    pad = np.full((H * 2, W * 2, 3), 114, np.uint8); pad[:H, :W] = bgr
+    for dd in DETS2:
+        for inp in (bgr, pad):
+            for o in dd.predict(inp):
+                b = o.bounding_box; x1, y1, x2, y2 = max(0, b.x1), max(0, b.y1), min(W, b.x2), min(H, b.y2)
+                bw, bh = x2 - x1, y2 - y1
+                if bw <= 0 or bh <= 0 or bw / bh < 1.2 or bw / bh > 7: continue
+                out.append([x1, y1, x2, y2, float(o.confidence)])
     for (x0, y0, x1, y1) in tiles:
         for o in det.predict(bgr[y0:y1, x0:x1]):
             b = o.bounding_box; bw, bh = b.x2 - b.x1, b.y2 - b.y1
-            if bw <= 0 or bh <= 0 or bw > 0.6 * W or bw / bh < 1.2 or bw / bh > 7: continue
+            if bw <= 0 or bh <= 0 or bw > 0.98 * W or bw / bh < 1.2 or bw / bh > 7: continue
             out.append([b.x1 + x0, b.y1 + y0, b.x2 + x0, b.y2 + y0, float(o.confidence)])
     # nms
     out.sort(key=lambda r: -r[4]); keep = []
@@ -77,7 +98,7 @@ def track(D, n):
 def blur(fr, boxes):
     im = fr.copy(); H, W = im.shape[:2]
     for x1, y1, x2, y2 in boxes:
-        w, h = x2 - x1, y2 - y1; px, py = 0.22 * w + 6, 0.45 * h + 6
+        w, h = x2 - x1, y2 - y1; px, py = 0.35 * w + 12, 0.55 * h + 12
         a, b, c, d = int(max(0, x1 - px)), int(max(0, y1 - py)), int(min(W, x2 + px)), int(min(H, y2 + py))
         if c - a < 4 or d - b < 4: continue
         roi = im[b:d, a:c]
@@ -94,8 +115,12 @@ def run(name):
     fs = list(frames(name)) if CUTS[name][4][0] < 1080 else None
     D = []
     src = fs if fs is not None else frames(name)
-    for fr in src: D.append([] if name in NODET else detect(fr))
-    n = len(D); boxes = track(D, n)
+    if os.environ.get('REUSE') and os.path.exists(f'{S}/work/br/{name}.raw.json'):
+        boxes = json.load(open(f'{S}/work/br/{name}.raw.json')); n = len(boxes)
+    else:
+        for fr in src: D.append([] if name in NODET else detect(fr))
+        n = len(D); boxes = track(D, n)
+        json.dump(boxes, open(f'{S}/work/br/{name}.raw.json', 'w'))
     for m in MANUAL.get(name, []):   # [f0, f1, x1, y1, x2, y2, (x1b,y1b,x2b,y2b)]  linear between first and second box
         f0, f1 = m[0], m[1]; a = m[2:6]; b = m[6:10] if len(m) >= 10 else a
         for f in range(f0, min(n, f1 + 1)):
