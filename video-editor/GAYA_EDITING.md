@@ -96,3 +96,8 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - **Tiada muka customer dalam B-roll** (permintaan Bang Taf). Gunakan klip kereta/showroom sahaja; klip yang ada orang di latar dibuang.
 - Plat dekat kamera (besar & condong) kadang-kadang terlepas walaupun dengan 3 model YOLO. Peraturan: jika plat besar kelihatan, pilih bahagian klip tanpa plat (lampu, sisi, rim, interior) atau semak setiap frame. Jangan hantar jika ada huruf plat yang masih boleh dibaca.
 - Orang lalu di latar rakaman utama: zoom sedikit (z≈1.2) untuk keluarkan dari frame.
+
+## 7. Edit ringkas (video #4): potong gap + logo sahaja
+- Bila Bang Taf minta "masukkan logo, buang gap/senyap" sahaja: tiada subtitle/B-roll/muzik; hanya potong senyap (tenaga < -31dB, jeda ≥0.30s → ~0.20s), punch-in 1.08x bergilir pada setiap jump cut, logo asal kanan atas, audio dibersihkan & -14 LUFS.
+- Rakaman iPhone **HLG HDR** (bt2020/arib-std-b67) mesti di-tonemap ke SDR dahulu (zscale npl=203 + tonemap mobius), jika tidak video nampak pudar/terlalu terang. Tonemap dibuat sekali ke fail perantaraan (`work/sdr.mov`) — memproses banyak potongan HDR serentak kehabisan memori.
+- Skrip: `projects/04_tak_lulus_3_sebab_build.py`.
