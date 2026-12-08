@@ -283,12 +283,15 @@ def bg_frame(name, t):
 GRADE = 'eq=contrast=1.05:saturation=1.08,unsharp=5:5:0.3:5:5:0'
 FACE = (360, 555)
 import cv2
-_ft = json.load(open(S + '/work/face.json'))
-_ft_t = np.array([r[0] for r in _ft]); _ft_v = np.array([r[1:] for r in _ft])
 _k = np.exp(-0.5 * (np.arange(-12, 13) / 6.0) ** 2); _k /= _k.sum()
-_ft_s = np.stack([np.convolve(np.pad(_ft_v[:, i], 12, mode='edge'), _k, 'valid') for i in range(3)], 1)
-def face_at(t):
-    return tuple(float(np.interp(t, _ft_t, _ft_s[:, i])) for i in range(3))
+FT = {}
+for _c in CLIPS:
+    _ft = json.load(open(f'{S}/work/face_{_c}.json'))
+    _ft_v = np.array([r[1:] for r in _ft])
+    FT[_c] = (np.array([r[0] for r in _ft]), np.stack([np.convolve(np.pad(_ft_v[:, i], 12, mode='edge'), _k, 'valid') for i in range(3)], 1))
+def face_at(c, t):
+    tt, vv = FT[c]
+    return tuple(float(np.interp(t, tt, vv[:, i])) for i in range(3))
 CF = [360.0, 500.0, 100.0]
 def enhance(fr, face=None):
     out = fr.copy(); fx, fy, fw = CF
@@ -691,11 +694,16 @@ class Ov:
             for j, (_n, tt) in enumerate(p['items']):
                 if t < tt: continue
                 def mk(j=j, gold=False):
-                    b = rbox(270, 300, 30, (255, 201, 40, 255) if gold else (255, 255, 255, 245), (230, 30, 40, 255) if gold else GOLD, 6)
-                    l = rich([('SEBAB', (70, 80, 110) if not gold else NAVY)], font('Inter-ExtraBold.otf', 38)); b.alpha_composite(l, ((270 - l.width) // 2, 26))
-                    n = rich([(str(j + 1), NAVY)], font('Inter-Black.otf', 170)); b.alpha_composite(n, ((270 - n.width) // 2, 70))
+                    lab = p.get('labels')
+                    ch = 300 if not lab else 400
+                    b = rbox(290, ch, 30, (255, 201, 40, 255) if gold else (255, 255, 255, 245), (230, 30, 40, 255) if gold else GOLD, 6)
+                    l = rich([('SEBAB', (70, 80, 110) if not gold else NAVY)], font('Inter-ExtraBold.otf', 38)); b.alpha_composite(l, ((290 - l.width) // 2, 26))
+                    n = rich([(str(j + 1), NAVY)], font('Inter-Black.otf', 170)); b.alpha_composite(n, ((290 - n.width) // 2, 70))
+                    if lab:
+                        lt = rich([(w, (200, 30, 40) if c == GOLD else c) for w, c in toks(lab[j], NAVY)], font('Inter-ExtraBold.otf', 36), maxw=260, lh=1.05)
+                        b.alpha_composite(lt, ((290 - lt.width) // 2, 285 + (100 - lt.height) // 2))
                     return shadowed(b, 12, 6, 130)
-                x = 540 + (j - 1) * 310; y = p['y']
+                x = 540 + (j - 1) * 315; y = p['y']
                 if j == 1 and hv > 0:
                     im = s.c(('g', j), lambda: mk(1, True)); scl = ease_back((t - hl) / 0.3) * (1.12 + 0.03 * math.sin((t - hl) * 7)); scl = max(scl, 1.0)
                     paste(cv, im, x, y, scl, al)
@@ -739,7 +747,7 @@ def compose(fr_raw, p, fi):
     t = fi / FPS; u = (fi - p['f0']) / FPS; dur = p['n'] / FPS
     op = p['op']
     lf_ = fi - p['f0']; g_ = [x for x in p['segs'] if x['f0'] <= lf_][-1]
-    CF[:] = face_at(g_['s'] + (lf_ - g_['f0']) / FPS * SPEED)
+    CF[:] = face_at(p['clip'], g_['s'] + (lf_ - g_['f0']) / FPS * SPEED)
     fr_raw = enhance(fr_raw)
     layout = op.get('layout', 'full')
     if layout == 'full':

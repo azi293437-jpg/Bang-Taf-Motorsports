@@ -110,3 +110,6 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - Markup warna: tanda baca mesti DI DALAM markup (`*BESAR,*`, `{tak tahu,}`) — warna perkataan ikut aksara terakhir.
 - Grafik tidak boleh menutup muka: semak still; guna layout `pip` bila infografik besar.
 - Spec: `projects/04_tak_lulus_3_sebab_spec.py`.
+- **Video bersiri dalam satu folder**: sentiasa senarai semula folder Drive sebelum edit — Bang Taf mungkin upload klip sambungan (IMG_1474/75/76 = sebab 1, 2, 3 + CTA). Video #4 akhir menggabungkan 4 klip (A hook, B sebab 1, C sebab 2, D sebab 3 + CTA); `face_<klip>.json` per klip.
+- Ayat "Yang kedua" di hujung klip sebab 1 dibuang kerana diulang di awal klip sebab 2.
+- Recap kad 3 sebab (dengan label) dipapar semula pada "Itulah puncanya".
