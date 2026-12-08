@@ -101,3 +101,12 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - Bila Bang Taf minta "masukkan logo, buang gap/senyap" sahaja: tiada subtitle/B-roll/muzik; hanya potong senyap (tenaga < -31dB, jeda ≥0.30s → ~0.20s), punch-in 1.08x bergilir pada setiap jump cut, logo asal kanan atas, audio dibersihkan & -14 LUFS.
 - Rakaman iPhone **HLG HDR** (bt2020/arib-std-b67) mesti di-tonemap ke SDR dahulu (zscale npl=203 + tonemap mobius), jika tidak video nampak pudar/terlalu terang. Tonemap dibuat sekali ke fail perantaraan (`work/sdr.mov`) — memproses banyak potongan HDR serentak kehabisan memori.
 - Skrip: `projects/04_tak_lulus_3_sebab_build.py`.
+
+## 8. Edit penuh video tips (video #4 FULL) — folder `cam_tips/`
+- Berasaskan enjin `cam/` + **penjejakan muka** (YuNet ONNX, `work/face.json`, dilicinkan ~0.6s): zoom, PiP dan kosmetik kulit ikut kedudukan muka walaupun Bang Taf berjalan. Muka diletak ~40% dari atas supaya ada ruang grafik di bahagian siling.
+- Rakaman HLG HDR di-tonemap dahulu ke `raw/A.mov` SDR 720×1280.
+- Overlay baharu `three`: kad "SEBAB 1/2/3" + bulatan merah & kad emas pada nombor yang ditekankan; `sfxs=[(anchor, 'pop'), ...]` untuk SFX tepat pada masa.
+- Struktur hook: kad tajuk (soalan) → chips cerita (gaji besar → apply SA → apply bank) → cop "TAK LULUS" + 😭 + wah-wah → "KENAPA?" (muzik berhenti + record scratch, zoom 1.6) → PiP + infografik 3 sebab.
+- Markup warna: tanda baca mesti DI DALAM markup (`*BESAR,*`, `{tak tahu,}`) — warna perkataan ikut aksara terakhir.
+- Grafik tidak boleh menutup muka: semak still; guna layout `pip` bila infografik besar.
+- Spec: `projects/04_tak_lulus_3_sebab_spec.py`.
