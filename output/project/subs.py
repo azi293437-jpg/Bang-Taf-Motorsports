@@ -44,8 +44,12 @@ pro=s6+LEAD+[s for w,s,e in A['6'] if w.lower().startswith('proton')][0]
 ev.append(f"Dialogue: 2,{ts(s4+0.5)},{ts(s4+4.9)},Name,,0,0,0,,{{\\fad(250,200)\\move(-300,1180,60,1180,0,350)}}BANG TAF")
 ev.append(f"Dialogue: 2,{ts(s4+0.6)},{ts(s4+4.9)},NameSub,,0,0,0,,{{\\fad(250,200)\\move(-300,1262,62,1262,0,380)}}PENYELESAI MASALAH KERETA ANDA")
 pop='{\\fscx40\\fscy40\\t(0,180,\\fscx110\\fscy110)\\t(180,280,\\fscx100\\fscy100)}'
-ev.append(f"Dialogue: 3,{ts(kom-0.05)},{ts(TOTAL)},CTA1,,0,0,0,,{pop}KOMEN \"SAGA\"")
-ev.append(f"Dialogue: 3,{ts(hub-0.05)},{ts(TOTAL)},CTA2,,0,0,0,,{pop}HUBUNGI BANG TAF")
+H=s6+T['H6']
+ev.append(f"Dialogue: 3,{ts(kom-0.05)},{ts(H)},CTA1,,0,0,0,,{pop}KOMEN \"SAGA\"")
+ev.append(f"Dialogue: 3,{ts(hub-0.05)},{ts(H)},CTA2,,0,0,0,,{pop}HUBUNGI BANG TAF")
+# on the final MC3 hero shot the CTA moves below the car so the car stays clear
+ev.append(f"Dialogue: 3,{ts(H+0.15)},{ts(TOTAL)},CTA3,,0,0,0,,{{\\fad(200,0)}}KOMEN \"SAGA\"")
+ev.append(f"Dialogue: 3,{ts(H+0.3)},{ts(TOTAL)},CTA4,,0,0,0,,{{\\fad(200,0)}}HUBUNGI BANG TAF")
 ev.append(f"Dialogue: 2,{ts(pro-0.3)},{ts(TOTAL)},Box,,0,0,0,,{{\\fad(300,0)\\pos(0,0)\\c&H2A1406&\\1a&H38&\\p1}}m 0 0 l 1080 0 l 1080 430 l 0 430{{\\p0}}")
 ev.append(f"Dialogue: 3,{ts(pro-0.2)},{ts(TOTAL)},EndBrand,,0,0,0,,{{\\fad(300,0)}}BANG TAF")
 ev.append(f"Dialogue: 3,{ts(pro-0.05)},{ts(TOTAL)},EndSub,,0,0,0,,{{\\fad(300,0)}}PENYELESAI MASALAH KERETA ANDA")
@@ -63,6 +67,8 @@ Style: Name,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00B5520F,&H00000000,0,0,0,0,1
 Style: NameSub,Inter ExtraBold,36,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,100,100,1,0,3,12,0,7,0,0,0,1
 Style: CTA1,Inter Black,96,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,0,0,1010,1
 Style: CTA2,Inter Black,70,&H00FFFFFF,&H00FFFFFF,&H00D35A1E,&H00000000,0,0,0,0,100,100,2,0,3,18,0,8,0,0,1170,1
+Style: CTA3,Inter Black,64,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,100,100,2,0,3,16,0,8,0,0,1600,1
+Style: CTA4,Inter Black,50,&H00FFFFFF,&H00FFFFFF,&H00D35A1E,&H00000000,0,0,0,0,100,100,2,0,3,14,0,8,0,0,1715,1
 Style: EndBrand,Inter Black,110,&H00FFFFFF,&H00FFFFFF,&H00B5520F,&H80000000,0,0,0,0,100,100,4,0,1,8,4,8,0,0,190,1
 Style: Box,Inter,20,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: EndSub,Inter ExtraBold,44,&H0000D7FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,5,3,8,0,0,330,1
