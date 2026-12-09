@@ -2,7 +2,7 @@
 All sounds are generated here from scratch (no third-party samples) -> safe for social platforms."""
 import json, os, subprocess, numpy as np
 from scipy.signal import butter, sosfilt
-import os; P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 SR = 48000
 T = json.load(open(P + 'timing.json'))
 CUES = json.load(open(P + 'work/cues.json'))
@@ -226,13 +226,13 @@ def load(path):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
     return np.frombuffer(raw, np.float32).astype(np.float64)
 for v in T.get('vo', []):
-    x = load(v['file']); o = int(v['start'] * SR); vo[o:o + len(x)] += x[:N - o]
+    x = load(P + v['file']); o = int(v['start'] * SR); vo[o:o + len(x)] += x[:N - o]
 has_vo = np.abs(vo).max() > 0
 
 # speech activity (real VO or estimated line windows) -> ducking
 act = np.zeros(N)
 if has_vo:
-    e = np.sqrt(lp(vo ** 2, 15)); act = np.clip(e / (e.max() * .25 + 1e-9), 0, 1)
+    e = np.sqrt(np.maximum(lp(vo ** 2, 15), 0)); act = np.clip(e / (e.max() * .25 + 1e-9), 0, 1)
 else:
     for l in T['lines'].values(): act[int(l['start'] * SR):int(l['end'] * SR)] = 1
 act = lp(act, 6)

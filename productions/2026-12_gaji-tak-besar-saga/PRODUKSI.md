@@ -15,8 +15,8 @@
 | Sound effects | ✅ Siap – **original** | 147 cue (whoosh, stamp, ding, hujan, heartbeat, dll.) diselaraskan automatik dengan animasi. |
 | Logo BT Motorsport | ✅ Siap | Diambil dari folder *Logo Btm*. Bentuk asal tidak diubah – hanya latar karbon dibuang. Watermark sepanjang video + outro. |
 | TikTok cover | ✅ Siap | `BangTaf_GajiTakBesar_Cover.jpg` |
-| **Voice-over ElevenLabs** | ❌ **BELUM dijana** | Kunci API yang disimpan ditolak oleh ElevenLabs (*"Invalid API key"*). Video semasa **tiada suara** – hanya muzik + SFX + subtitle. Lihat §6. |
-| Lip-sync | ⚠️ Tidak digunakan | Bang Taf digunakan sebagai **narator** (dibenarkan oleh master prompt §8). Bila VO ElevenLabs dijana, kepala/badan watak bergerak mengikut tenaga suara sebenar. Lip-sync 3D penuh perlukan alat lain – lihat §8. |
+| **Voice-over ElevenLabs** | ✅ **Siap** | 28 baris dijana dengan suara klon **anda sendiri** – *"Altaf ai"* (`dukLOADjMd21FpJtWJn8`), model `eleven_multilingual_v2`, melalui connector ElevenLabs (1 take setiap baris, ~1,640 kredit). Skrip **verbatim**. Fail: `vo/l1.mp3 … l28.mp3` + timestamp perkataan `vo/l*.json`. Lihat §6. |
+| Lip-sync | ⚠️ Tidak digunakan | Bang Taf digunakan sebagai **narator** (dibenarkan oleh master prompt §8). Kepala/badan watak bergerak (bob/talk) mengikut tenaga suara VO sebenar, dan subtitle diselaraskan dengan timestamp perkataan ElevenLabs. Lip-sync mulut penuh perlukan alat lain – lihat §8. |
 | Animasi 3D penuh (berjalan, rig badan) | ⚠️ Had sistem | Persekitaran ini tiada model video generatif. Yang dihasilkan ialah animasi 2.5D (cut-out puppet + motion graphics). Laluan naik taraf ke 3D ada di §8. |
 
 ---
@@ -32,34 +32,34 @@
 
 ---
 
-## 3. Shot list (masa ikut render semasa – akan auto-selaras bila VO sebenar dijana)
+## 3. Shot list (masa ikut VO sebenar – suara Altaf ai)
 
 | # | Masa | Babak | Visual | Watak | SFX |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:03 | HOOK | Tajuk "GAJI TAK BESAR, TAPI NAK ADA KERETA SENDIRI?" pop-in, ikon orang ramai, cop "BUKAN TAK MAMPU" dengan garis potong | Hero, *push-in* | Impact, riser, stamp |
-| 2 | 0:03–0:09 | HOOK | "TERSALAH PILIH?" · bar **BAKI DUIT** susut hijau→merah · kalendar 1→30 · duit terbang keluar dompet | Serious → Surprised | Hit, flip, tick, cash-out |
-| 3 | 0:09–0:14 | RE-OWN | Bandar waktu pagi (parallax 3 lapis), berjalan keluar rumah, jam "SETIAP HARI" berputar. "PANAS" (matahari membesar, peluh) → "HUJAN" (awan, hujan, payung) | Berjalan 45° → Front | Burung, sizzle, guruh, hujan |
-| 4 | 0:14–0:17 | RE-OWN | Peta Rumah → Pejabat (laluan dilukis), bas/motor/e-hailing dipangkah, kereta masuk ✓ "PENGANGKUTAN SENDIRI" | Present | Draw, buzz, ding |
-| 5 | 0:17–0:21 | RE-OWN | Senja, kedai, beg barang jatuh, rumah bertingkap terang + siluet keluarga | Front → 45° | Pop, warm chime |
-| 6 | 0:21–0:24 | RE-OWN | *Thought bubble* kereta + kunci, partikel hangat | Think → Smile | Dream, sparkle |
-| 7 | 0:24–0:29 | EMOTION | Gelap, 14 tanda soal terapung "MACAM-MACAM PERSOALAN" | Neutral → Think | Transisi gelap, heartbeat |
-| 8 | 0:29–0:32 | EMOTION | Slip gaji (tiada angka) "GAJI CUKUP KE?" → kalendar 12 bulan dicop "ANSURAN" | Think → Serious | Paper, stamp ×12 |
-| 9 | 0:32–0:35 | EMOTION | Kad MINYAK / SERVIS / INSURANS muncul ikut perkataan, kemudian mengepung watak | Serious → Surprised | Pop-hit, tension |
-| 10 | 0:35–0:38 | EMOTION | Close-up, warna pudar "BUKAN TAKUT BERHUTANG…" | Hero (desaturated) | Boom lembut |
-| 11 | 0:38–0:43 | EMOTION | Dokumen ditandatangan → jalan perspektif "HARI INI → TAHUN 1, 2, 3…" + rantai "BEBAN" | Belakang (360° back) | Pen, rantai, tick |
-| 12 | 0:43–0:51 | NEGATIVE | Spotlight, neon "NAMPAK BERGAYA", SUV generik membesar: BESAR / MAHAL (tag) / BERJAYA? (hati & like) | Cross Arms | Sparkle, bass drop, cash, sorakan |
-| 13 | 0:51–0:52 | NEGATIVE | *Record scratch*, semua berhenti "TAPI TERLUPA SATU PERKARA…" | Point (ke penonton) | Scratch, boom |
-| 14 | 0:52–0:58 | NEGATIVE | Skrin terbelah: atas hijau "MEMUDAHKAN HIDUP" (kereta→rumah, pejabat, keluarga ✓) / bawah merah "PUNCA TERTEKAN" (bil bertimbun, tolok tekanan ke merah) | Ekspresi dalam bulatan | Positive, neg-hit, alarm |
-| 15 | 0:58–1:04 | RESOLUTION | Cahaya pagi, sinar berputar, "KERETA PERTAMA", tag "PALING MAHAL" dipangkah | Open Hands | Transisi terang, ding |
-| 16 | 1:04–1:07 | RESOLUTION | Neraca KEPERLUAN ⚖ KEMAMPUAN → "✓ SEIMBANG" | Think → Smile | Thud, positive |
-| 17 | 1:07–1:11 | RESOLUTION | **Reveal Proton Saga** (gambar rasmi), *light sweep*, tajuk "PROTON SAGA", "Salah satu pilihan untuk dipertimbangkan" | Present | Riser, reveal hit, car pass, shine |
-| 18 | 1:11–1:14 | RESOLUTION | Tangga – Saga di "LANGKAH PERTAMA", SUV pudar "NANTI DULU" | Smile | Step, pop |
-| 19 | 1:14–1:21 | RESOLUTION | Latar dalaman Saga (kabur), senarai semak **Bajet Bulanan Yang Sihat**: ansuran ✓ jaga kereta ✓ simpanan ✓ keluarga ✓ (tiada angka) | Smile → Thumbs Up | Check ×4 |
-| 20 | 1:21–1:22 | CTA | Close-up hero "Aku nak tanya kau…" | Hero | Swoosh |
-| 21 | 1:22–1:29 | CTA | Kad undian **A: NAMPAK BERGAYA vs B: TAK MEMBEBANKAN KEWANGAN** | Think ↔ Talk | Pop-hit |
-| 22 | 1:29–1:34 | CTA | Ikon komen → kotak komen menaip **"SAGA"** → hantar → komen terbang | Point | Key clicks, send, notify |
-| 23 | 1:34–1:38 | CTA | Logo BT Motorsport + "BANTU IKUT KEMAMPUAN KAU" | Thumbs Up | Logo hit |
-| 24 | 1:38–1:45 | CTA/Outro | "JANGAN SEKADAR MAMPU BELI ≠ PASTIKAN KAU MAMPU MILIKI" → logo + "FOLLOW BANG TAF • KOMEN 'SAGA'" | Serious → Smile | Impact, logo hit |
+| 1 | 0:00–0:04 | HOOK | Tajuk "GAJI TAK BESAR, TAPI NAK ADA KERETA SENDIRI?" pop-in, ikon orang ramai, cop "BUKAN TAK MAMPU" dengan garis potong | Hero, *push-in* | Impact, riser, stamp |
+| 2 | 0:04–0:11 | HOOK | "TERSALAH PILIH?" · bar **BAKI DUIT** susut hijau→merah · kalendar 1→30 · duit terbang keluar dompet | Serious → Surprised | Hit, flip, tick, cash-out |
+| 3 | 0:11–0:16 | RE-OWN | Bandar waktu pagi (parallax 3 lapis), berjalan keluar rumah, jam "SETIAP HARI" berputar. "PANAS" (matahari membesar, peluh) → "HUJAN" (awan, hujan, payung) | Berjalan 45° → Front | Burung, sizzle, guruh, hujan |
+| 4 | 0:16–0:19 | RE-OWN | Peta Rumah → Pejabat (laluan dilukis), bas/motor/e-hailing dipangkah, kereta masuk ✓ "PENGANGKUTAN SENDIRI" | Present | Draw, buzz, ding |
+| 5 | 0:19–0:22 | RE-OWN | Senja, kedai, beg barang jatuh, rumah bertingkap terang + siluet keluarga | Front → 45° | Pop, warm chime |
+| 6 | 0:22–0:26 | RE-OWN | *Thought bubble* kereta + kunci, partikel hangat | Think → Smile | Dream, sparkle |
+| 7 | 0:26–0:31 | EMOTION | Gelap, 14 tanda soal terapung "MACAM-MACAM PERSOALAN" | Neutral → Think | Transisi gelap, heartbeat |
+| 8 | 0:31–0:34 | EMOTION | Slip gaji (tiada angka) "GAJI CUKUP KE?" → kalendar 12 bulan dicop "ANSURAN" | Think → Serious | Paper, stamp ×12 |
+| 9 | 0:34–0:37 | EMOTION | Kad MINYAK / SERVIS / INSURANS muncul ikut perkataan, kemudian mengepung watak | Serious → Surprised | Pop-hit, tension |
+| 10 | 0:37–0:40 | EMOTION | Close-up, warna pudar "BUKAN TAKUT BERHUTANG…" | Hero (desaturated) | Boom lembut |
+| 11 | 0:40–0:46 | EMOTION | Dokumen ditandatangan → jalan perspektif "HARI INI → TAHUN 1, 2, 3…" + rantai "BEBAN" | Belakang (360° back) | Pen, rantai, tick |
+| 12 | 0:46–0:53 | NEGATIVE | Spotlight, neon "NAMPAK BERGAYA", SUV generik membesar: BESAR / MAHAL (tag) / BERJAYA? (hati & like) | Cross Arms | Sparkle, bass drop, cash, sorakan |
+| 13 | 0:53–0:55 | NEGATIVE | *Record scratch*, semua berhenti "TAPI TERLUPA SATU PERKARA…" | Point (ke penonton) | Scratch, boom |
+| 14 | 0:55–1:01 | NEGATIVE | Skrin terbelah: atas hijau "MEMUDAHKAN HIDUP" (kereta→rumah, pejabat, keluarga ✓) / bawah merah "PUNCA TERTEKAN" (bil bertimbun, tolok tekanan ke merah) | Ekspresi dalam bulatan | Positive, neg-hit, alarm |
+| 15 | 1:01–1:07 | RESOLUTION | Cahaya pagi, sinar berputar, "KERETA PERTAMA", tag "PALING MAHAL" dipangkah | Open Hands | Transisi terang, ding |
+| 16 | 1:07–1:10 | RESOLUTION | Neraca KEPERLUAN ⚖ KEMAMPUAN → "✓ SEIMBANG" | Think → Smile | Thud, positive |
+| 17 | 1:10–1:15 | RESOLUTION | **Reveal Proton Saga** (gambar rasmi), *light sweep*, tajuk "PROTON SAGA", "Salah satu pilihan untuk dipertimbangkan" | Present | Riser, reveal hit, car pass, shine |
+| 18 | 1:15–1:19 | RESOLUTION | Tangga – Saga di "LANGKAH PERTAMA", SUV pudar "NANTI DULU" | Smile | Step, pop |
+| 19 | 1:19–1:26 | RESOLUTION | Latar dalaman Saga (kabur), senarai semak **Bajet Bulanan Yang Sihat**: ansuran ✓ jaga kereta ✓ simpanan ✓ keluarga ✓ (tiada angka) | Smile → Thumbs Up | Check ×4 |
+| 20 | 1:26–1:28 | CTA | Close-up hero "Aku nak tanya kau…" | Hero | Swoosh |
+| 21 | 1:28–1:35 | CTA | Kad undian **A: NAMPAK BERGAYA vs B: TAK MEMBEBANKAN KEWANGAN** | Think ↔ Talk | Pop-hit |
+| 22 | 1:35–1:40 | CTA | Ikon komen → kotak komen menaip **"SAGA"** → hantar → komen terbang | Point | Key clicks, send, notify |
+| 23 | 1:40–1:44 | CTA | Logo BT Motorsport + "BANTU IKUT KEMAMPUAN KAU" | Thumbs Up | Logo hit |
+| 24 | 1:44–1:51 | CTA/Outro | "JANGAN SEKADAR MAMPU BELI ≠ PASTIKAN KAU MAMPU MILIKI" → logo + "FOLLOW BANG TAF • KOMEN 'SAGA'" | Serious → Smile | Impact, logo hit |
 
 **Pematuhan fakta:** Tiada harga, ansuran, rebat, spesifikasi atau statistik dipaparkan. Tiada janji kelulusan pinjaman. Kereta "mewah" dalam babak NEGATIVE ialah siluet generik (bukan jenama sebenar).
 
@@ -102,11 +102,11 @@ Setiap baris dijana berasingan (dengan `previous_text`/`next_text` untuk intonas
 | l28 | Ingat, jangan sekadar mampu beli kereta. Pastikan kau mampu memilikinya. | penutup, berwibawa |
 
 ### ⏱️ Nota durasi
-Skrip asal = **1,663 aksara**. Pada kelajuan TikTok yang laju (~18 aksara/saat) ia mengambil **~100–105 saat**, melebihi sasaran 60–90s. Video semasa dikekalkan **verbatim** (105s). Jika mahu ≤90s, gunakan versi ringkas di bawah (≈1,400 aksara, ~85–88s) – maksud tidak berubah:
+Skrip asal = **1,663 aksara**. Pada kelajuan TikTok yang laju (~18 aksara/saat) ia mengambil **~100–105 saat**, melebihi sasaran 60–90s. Dengan VO sebenar (suara Altaf ai, ~16 aksara/saat), video verbatim jadi **~111 saat** (101.7s suara + jeda + outro). Jika mahu ≤90s, gunakan versi ringkas di bawah (≈1,400 aksara, ~85–88s) – maksud tidak berubah:
 
 > **l2** Mereka cuma takut tersalah pilih, sampai hujung bulan duit tak cukup. · **l4** Pagi keluar rumah, kadang panas, kadang hujan. · **l6** Balik kerja singgah beli barang, urus keluarga. · **l8** Tapi bila fikir nak beli kereta, datang macam-macam persoalan. · **l13** Kita takut satu keputusan hari ini menyusahkan hidup bertahun-tahun. · **l14** Masalahnya, ada orang terlalu fikir nak nampak bergaya. · **l18** Kalau kau cari kereta pertama, jangan terus fikir kereta paling mahal. · **l22** Yang penting, mampu bayar ansuran, jaga kereta, dan masih ada simpanan untuk keluarga. · **l24** Kalau diberi pilihan, kau pilih kereta nampak bergaya, atau kereta yang tak membebankan?
 
-(Edit `script.json` → jalankan `./build.sh <VOICE_ID>` – semua animasi, subtitle dan SFX akan menyesuaikan masa secara automatik.)
+(Edit `script.json` → jana semula VO bagi baris yang berubah sahaja → jalankan langkah build di §6 – semua animasi, subtitle dan SFX akan menyesuaikan masa secara automatik.)
 
 ---
 
@@ -140,17 +140,23 @@ Jangan sekadar mampu beli. Pastikan mampu memiliki. 💛
 
 ---
 
-## 6. ElevenLabs – apa yang berlaku & cara siapkan VO
+## 6. ElevenLabs – cara VO dihasilkan
 
-1. Kunci API disimpan dalam tetapan persekitaran (*network secret* untuk `api.elevenlabs.io`, header `xi-api-key`), tetapi ElevenLabs menolak: **`401 invalid_api_key`**.
-2. Kemungkinan: kunci tersalah salin / sudah dipadam / ditulis di header yang salah. Sila jana kunci baharu di ElevenLabs → *Settings → API Keys* (beri akses *Text to Speech* + *Voices: read*) dan kemas kini *network secret* dalam tetapan environment Claude Code.
-3. Kemudian dalam sesi ini:
+1. Kunci API terus (`api.elevenlabs.io`) ditolak (`401 invalid_api_key`), jadi VO dijana melalui **connector ElevenLabs** (MCP) yang telah anda sambungkan.
+2. Flow ElevenLabs: `oRNAKjJsPMGrfABQW1OU` (boleh dibuka di ElevenLabs → Flows untuk dengar / jana semula baris tertentu).
+3. Suara: **Altaf ai** – klon suara anda sendiri (disahkan oleh anda). Tiada suara orang lain digunakan.
+4. Setiap baris: 1 generasi, `eleven_multilingual_v2`. Timestamp perkataan disimpan → `scripts/vo_words_to_alignment.py` menukar kepada alignment aksara (`vo/<id>.json`).
+5. Build semula selepas VO berubah:
    ```bash
-   python3 scripts/vo_elevenlabs.py list          # cari Voice ID klon suara Bang Taf (kategori "cloned")
-   ./build.sh <VOICE_ID>                            # jana VO → selaras masa → render → mix → MP4 akhir
+   python3 scripts/vo_words_to_alignment.py   # word timestamps -> vo/<id>.json
+   python3 scripts/make_timing.py             # masa baris/subtitle/babak ikut VO sebenar
+   python3 scripts/vo_env.py                  # envelope suara -> gerakan watak
+   python3 scripts/make_data.py
+   node scripts/render.js work/video_noaudio.mp4 3 30
+   python3 -I scripts/mix.py                  # muzik + SFX + VO (muzik di-duck bawah suara)
+   python3 scripts/finalize.py                # SRT + MP4 akhir (−14 LUFS)
    ```
-   Hanya klon suara **anda sendiri** akan digunakan.
-4. Alternatif manual: jana 28 baris di ElevenLabs (jadual §4), namakan `l1.mp3 … l28.mp3`, letak dalam folder `vo/` bersama fail alignment, atau hantar satu fail VO penuh – saya akan selaraskan.
+6. Jika mahu tukar satu baris (cth. sebutan kurang tepat), jana semula baris itu sahaja di ElevenLabs, simpan sebagai `vo/lN.mp3` dan kemas kini timestamp-nya.
 
 ---
 
@@ -164,7 +170,8 @@ productions/2026-12_gaji-tak-besar-saga/
 ├── script.json skrip + pecahan subtitle + highlight + emosi (sumber tunggal)
 ├── cut/        aset watak Bang Taf (PNG telus), kereta Saga, logo – boleh guna semula untuk video seterusnya
 ├── assets/     bahan asal dari Drive
-├── scripts/    make_timing · make_data · render · mix (muzik+SFX original) · vo_elevenlabs · finalize · cutouts
+├── vo/         VO ElevenLabs (suara Altaf ai): l1–l28.mp3 + timestamp (l*.json, batch*.json)
+├── scripts/    make_timing · make_data · render · mix (muzik+SFX original) · vo_words_to_alignment · vo_env · vo_elevenlabs · finalize · cutouts
 └── build.sh    satu arahan untuk bina semula
 ```
 

@@ -2,7 +2,7 @@
 Mode A (no VO): estimate durations from character count.
 Mode B (VO): uses vo/<line>.mp3 + vo/<line>.json (ElevenLabs with-timestamps alignment)."""
 import json, os, re, subprocess
-import os; P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 S=json.load(open(P+'script.json'))
 CPS=float(os.environ.get('CPS','18.3'))
 GAP_LINE, GAP_SCENE, START = 0.22, 0.45, 0.3
@@ -19,7 +19,7 @@ for si,sc in enumerate(S['scenes']):
             chars=A['characters']; cst=A['character_start_times_seconds']; cen=A['character_end_times_seconds']
             # speech end = last non-space char end
             d_speech=max(cen) if cen else d
-            out['vo'].append({'id':ln['id'],'file':mp3,'start':t})
+            out['vo'].append({'id':ln['id'],'file':f"vo/{ln['id']}.mp3",'start':round(t,3)})
             def char_time(idx): return cst[min(idx,len(cst)-1)]
             full=''.join(chars)
         else:
