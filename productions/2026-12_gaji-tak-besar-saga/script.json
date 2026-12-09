@@ -1,0 +1,73 @@
+{
+  "title": "GAJI TAK BESAR, TAPI NAK ADA KERETA SENDIRI?",
+  "scenes": [
+    {"id": "s1", "name": "HOOK", "lines": [
+      {"id": "l1", "text": "Ramai orang sebenarnya bukan tak mampu nak beli kereta…", "emotion": "serius, perlahan, menarik perhatian",
+       "subs": ["Ramai orang sebenarnya", "bukan [tak mampu] nak beli kereta…"]},
+      {"id": "l2", "text": "Mereka cuma takut tersalah pilih kereta, sampai hujung bulan duit tak cukup nak hidup.", "emotion": "empati, sedikit tegang",
+       "subs": ["Mereka cuma takut", "[tersalah pilih] kereta,", "sampai [hujung bulan]", "duit [tak cukup] nak hidup."]}
+    ]},
+    {"id": "s2", "name": "RE-OWN", "lines": [
+      {"id": "l3", "text": "Bayangkan kau kerja setiap hari.", "emotion": "santai, bercerita",
+       "subs": ["Bayangkan kau [kerja setiap hari]."]},
+      {"id": "l4", "text": "Pagi keluar rumah, kadang-kadang panas, kadang-kadang hujan.", "emotion": "bercerita, ringan",
+       "subs": ["Pagi keluar rumah,", "kadang-kadang [panas],", "kadang-kadang [hujan]."]},
+      {"id": "l5", "text": "Nak pergi kerja perlukan pengangkutan sendiri.", "emotion": "realistik",
+       "subs": ["Nak pergi kerja perlukan", "[pengangkutan sendiri]."]},
+      {"id": "l6", "text": "Balik kerja pula nak singgah beli barang, nak urus keluarga.", "emotion": "hangat",
+       "subs": ["Balik kerja pula", "nak singgah [beli barang],", "nak urus [keluarga]."]},
+      {"id": "l7", "text": "Dalam hati, memang teringin nak ada kereta sendiri.", "emotion": "lembut, penuh harapan",
+       "subs": ["Dalam hati, memang teringin", "nak ada [kereta sendiri]."]}
+    ]},
+    {"id": "s3", "name": "EMOTION", "lines": [
+      {"id": "l8", "text": "Tapi setiap kali fikir nak beli kereta, mula datang macam-macam persoalan.", "emotion": "berubah risau",
+       "subs": ["Tapi setiap kali fikir", "nak beli kereta,", "mula datang [macam-macam persoalan]."]},
+      {"id": "l9", "text": "Gaji aku cukup ke?", "emotion": "bertanya, risau",
+       "subs": ["[Gaji] aku cukup ke?"]},
+      {"id": "l10", "text": "Ansuran bulanan mampu bayar ke?", "emotion": "bertanya, risau",
+       "subs": ["[Ansuran bulanan] mampu bayar ke?"]},
+      {"id": "l11", "text": "Minyak, servis, insurans… macam mana pula?", "emotion": "semakin tertekan",
+       "subs": ["[Minyak], [servis], [insurans]…", "macam mana pula?"]},
+      {"id": "l12", "text": "Kita bukan takut nak berhutang semata-mata.", "emotion": "perlahan, jujur",
+       "subs": ["Kita bukan takut", "nak [berhutang] semata-mata."]},
+      {"id": "l13", "text": "Kita takut satu keputusan hari ini akan menyusahkan kehidupan kita untuk beberapa tahun akan datang.", "emotion": "dalam, emosional",
+       "subs": ["Kita takut [satu keputusan] hari ini", "akan [menyusahkan kehidupan] kita", "untuk [beberapa tahun] akan datang."]}
+    ]},
+    {"id": "s4", "name": "NEGATIVE", "lines": [
+      {"id": "l14", "text": "Masalahnya, ada orang terlalu fikir tentang nak nampak bergaya.", "emotion": "tegas, sedikit sinis",
+       "subs": ["Masalahnya, ada orang terlalu fikir", "tentang nak [nampak bergaya]."]},
+      {"id": "l15", "text": "Nak kereta besar, nak kereta mahal, nak nampak berjaya.", "emotion": "laju, membina",
+       "subs": ["Nak kereta [besar],", "nak kereta [mahal],", "nak nampak [berjaya]."]},
+      {"id": "l16", "text": "Tapi terlupa satu perkara…", "emotion": "berhenti, dramatik",
+       "subs": ["Tapi [terlupa] satu perkara…"]},
+      {"id": "l17", "text": "Kereta sepatutnya memudahkan kehidupan, bukannya menjadi punca setiap bulan kita tertekan.", "emotion": "tegas, jelas",
+       "subs": ["Kereta sepatutnya", "[memudahkan kehidupan],", "bukannya menjadi punca", "setiap bulan kita [tertekan]."]}
+    ]},
+    {"id": "s5", "name": "RESOLUTION", "lines": [
+      {"id": "l18", "text": "Sebab itulah kalau kau sedang mencari kereta pertama, jangan terus fikir tentang kereta paling mahal.", "emotion": "tenang, membimbing",
+       "subs": ["Sebab itulah kalau kau", "sedang mencari [kereta pertama],", "jangan terus fikir tentang", "kereta [paling mahal]."]},
+      {"id": "l19", "text": "Fikir tentang keperluan dan kemampuan sendiri.", "emotion": "yakin",
+       "subs": ["Fikir tentang [keperluan]", "dan [kemampuan] sendiri."]},
+      {"id": "l20", "text": "Proton Saga boleh menjadi salah satu pilihan untuk kau pertimbangkan.", "emotion": "positif, soft-sell",
+       "subs": ["[Proton Saga] boleh menjadi", "salah satu pilihan", "untuk kau pertimbangkan."]},
+      {"id": "l21", "text": "Tak perlu bermula dengan sesuatu yang terlalu besar.", "emotion": "menenangkan",
+       "subs": ["Tak perlu bermula dengan", "sesuatu yang [terlalu besar]."]},
+      {"id": "l22", "text": "Yang penting, kau mampu bayar ansuran, jaga kereta dan masih ada ruang untuk simpanan serta keperluan keluarga.", "emotion": "hangat, meyakinkan",
+       "subs": ["Yang penting, kau mampu", "[bayar ansuran], [jaga kereta]", "dan masih ada ruang untuk", "[simpanan] serta [keperluan keluarga]."]}
+    ]},
+    {"id": "s6", "name": "CTA", "lines": [
+      {"id": "l23", "text": "Aku nak tanya kau…", "emotion": "dekat, peribadi",
+       "subs": ["Aku nak [tanya kau]…"]},
+      {"id": "l24", "text": "Kalau diberi pilihan, kau lebih pentingkan kereta yang nampak bergaya atau kereta yang tak membebankan kewangan?", "emotion": "mencabar, mesra",
+       "subs": ["Kalau diberi pilihan,", "kau lebih pentingkan kereta", "yang [nampak bergaya]", "atau kereta yang", "[tak membebankan kewangan]?"]},
+      {"id": "l25", "text": "Tulis pendapat kau dekat komen.", "emotion": "mesra",
+       "subs": ["Tulis [pendapat kau] dekat komen."]},
+      {"id": "l26", "text": "Kalau kau tengah mencari kereta pertama, komen SAGA.", "emotion": "jelas, bertenaga",
+       "subs": ["Kalau kau tengah mencari", "kereta pertama, komen [SAGA]."]},
+      {"id": "l27", "text": "Bang Taf bantu kau tengok pilihan yang sesuai dengan kemampuan kau.", "emotion": "mesra, ikhlas",
+       "subs": ["[Bang Taf] bantu kau tengok pilihan", "yang sesuai dengan [kemampuan kau]."]},
+      {"id": "l28", "text": "Ingat, jangan sekadar mampu beli kereta. Pastikan kau mampu memilikinya.", "emotion": "penutup, berwibawa",
+       "subs": ["Ingat, jangan sekadar", "[mampu beli] kereta.", "Pastikan kau", "[mampu memilikinya]."]}
+    ]}
+  ]
+}
