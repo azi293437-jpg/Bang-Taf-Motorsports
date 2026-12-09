@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter Black,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,60,60,470,1
+Style: Name,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00B5520F,&H00000000,0,0,0,0,100,100,2,0,3,16,0,7,0,0,0,1
+Style: NameSub,Inter ExtraBold,36,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,100,100,1,0,3,12,0,7,0,0,0,1
+Style: CTA1,Inter Black,96,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,100,100,2,0,3,22,0,8,0,0,1010,1
+Style: CTA2,Inter Black,70,&H00FFFFFF,&H00FFFFFF,&H00D35A1E,&H00000000,0,0,0,0,100,100,2,0,3,18,0,8,0,0,1170,1
+Style: EndBrand,Inter Black,110,&H00FFFFFF,&H00FFFFFF,&H00B5520F,&H80000000,0,0,0,0,100,100,4,0,1,8,4,8,0,0,190,1
+Style: Box,Inter,20,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: EndSub,Inter ExtraBold,44,&H0000D7FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,5,3,8,0,0,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.10,0:00:00.94,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Kereta kau dah mula
+Dialogue: 1,0:00:00.94,0:00:01.70,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}buat hal?
+Dialogue: 1,0:00:01.70,0:00:02.34,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Pagi-pagi nak pergi
+Dialogue: 1,0:00:02.34,0:00:03.36,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kerja, tiba-tiba enjin
+Dialogue: 1,0:00:03.36,0:00:04.30,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}susah hidup.
+Dialogue: 1,0:00:04.30,0:00:04.92,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Aircond pula
+Dialogue: 1,0:00:04.92,0:00:06.12,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kadang-kadang sejuk,
+Dialogue: 1,0:00:06.12,0:00:06.98,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kadang-kadang panas.
+Dialogue: 1,0:00:06.98,0:00:08.26,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Belum masuk bab kereta
+Dialogue: 1,0:00:08.26,0:00:09.34,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}rosak tengah jalan!
+Dialogue: 1,0:00:09.83,0:00:11.39,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Bulan ini tukar bateri.
+Dialogue: 1,0:00:11.39,0:00:12.23,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Bulan depan masuk
+Dialogue: 1,0:00:12.23,0:00:13.01,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bengkel lagi.
+Dialogue: 1,0:00:13.01,0:00:14.09,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sekali repair,
+Dialogue: 1,0:00:14.09,0:00:15.45,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00D7FF&}ratus-ratus{\c&HFFFFFF&} {\c&H00D7FF&}ringgit{\c&HFFFFFF&}
+Dialogue: 1,0:00:15.45,0:00:16.23,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}boleh melayang.
+Dialogue: 1,0:00:16.23,0:00:17.07,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Paling sakit,
+Dialogue: 1,0:00:17.07,0:00:18.09,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bila kereta buat hal,
+Dialogue: 1,0:00:18.09,0:00:18.95,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kerja terganggu,
+Dialogue: 1,0:00:18.95,0:00:20.07,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}masa terbuang dan duit
+Dialogue: 1,0:00:20.07,0:00:21.05,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}simpanan pun makin
+Dialogue: 1,0:00:21.05,0:00:21.69,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}berkurang.
+Dialogue: 1,0:00:22.07,0:00:23.11,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Kau sebenarnya bukan
+Dialogue: 1,0:00:23.11,0:00:24.05,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sekadar ada masalah
+Dialogue: 1,0:00:24.05,0:00:25.51,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kereta. Bila kereta
+Dialogue: 1,0:00:25.51,0:00:26.41,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}selalu buat hal,
+Dialogue: 1,0:00:26.41,0:00:27.59,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kerja boleh terganggu,
+Dialogue: 1,0:00:27.59,0:00:28.89,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}masa bersama keluarga
+Dialogue: 1,0:00:28.89,0:00:29.71,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pun terjejas.
+Dialogue: 1,0:00:29.71,0:00:31.11,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Duit yang sepatutnya
+Dialogue: 1,0:00:31.11,0:00:32.09,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kau simpan untuk masa
+Dialogue: 1,0:00:32.09,0:00:33.91,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}depan, akhirnya terpaksa
+Dialogue: 1,0:00:33.91,0:00:35.25,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}digunakan untuk baiki
+Dialogue: 1,0:00:35.25,0:00:35.91,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kereta.
+Dialogue: 1,0:00:36.30,0:00:37.26,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Jadi, mungkin dah tiba
+Dialogue: 1,0:00:37.26,0:00:38.12,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}masa kau pertimbangkan
+Dialogue: 1,0:00:38.12,0:00:38.78,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}untuk tukar kepada
+Dialogue: 1,0:00:38.78,0:00:39.96,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kereta yang lebih sesuai
+Dialogue: 1,0:00:39.96,0:00:41.42,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dengan keperluan harian.
+Dialogue: 1,0:00:41.42,0:00:43.68,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Kenalkan, {\c&H00D7FF&}Proton{\c&HFFFFFF&} {\c&H00D7FF&}Saga!{\c&HFFFFFF&}
+Dialogue: 1,0:00:43.68,0:00:44.64,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Kereta sedan yang
+Dialogue: 1,0:00:44.64,0:00:46.14,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}praktikal untuk kegunaan
+Dialogue: 1,0:00:46.14,0:00:47.74,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}harian, pergi kerja,
+Dialogue: 1,0:00:47.74,0:00:49.00,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}urusan keluarga dan
+Dialogue: 1,0:00:49.00,0:00:50.28,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}perjalanan seharian.
+Dialogue: 1,0:00:50.67,0:00:52.21,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00D7FF&}Proton{\c&HFFFFFF&} {\c&H00D7FF&}Saga{\c&HFFFFFF&} boleh jadi
+Dialogue: 1,0:00:52.21,0:00:53.47,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pilihan untuk kau yang
+Dialogue: 1,0:00:53.47,0:00:54.87,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}perlukan kereta sedan
+Dialogue: 1,0:00:54.87,0:00:56.51,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bagi kegunaan harian.
+Dialogue: 1,0:00:56.51,0:00:57.57,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nak pergi kerja,
+Dialogue: 1,0:00:57.57,0:00:58.73,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}uruskan keluarga atau
+Dialogue: 1,0:00:58.73,0:01:00.25,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bergerak ke sana sini.
+Dialogue: 1,0:01:00.25,0:01:01.19,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Yang penting,
+Dialogue: 1,0:01:01.19,0:01:02.55,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pilih kereta berdasarkan
+Dialogue: 1,0:01:02.55,0:01:03.93,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}keperluan dan kemampuan
+Dialogue: 1,0:01:03.93,0:01:04.69,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kewangan kau,
+Dialogue: 1,0:01:04.69,0:01:06.53,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bukan semata-mata ikut
+Dialogue: 1,0:01:06.53,0:01:07.55,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gaya orang lain.
+Dialogue: 1,0:01:08.00,0:01:09.08,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Kalau kau tengah fikir
+Dialogue: 1,0:01:09.08,0:01:10.22,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nak tukar kereta,
+Dialogue: 1,0:01:10.22,0:01:11.38,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}jangan buat keputusan
+Dialogue: 1,0:01:11.38,0:01:12.32,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}seorang diri.
+Dialogue: 1,0:01:12.32,0:01:13.94,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00D7FF&}Komen{\c&HFFFFFF&} {\c&H00D7FF&}SAGA{\c&HFFFFFF&} atau hubungi
+Dialogue: 1,0:01:13.94,0:01:14.84,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00D7FF&}Bang{\c&HFFFFFF&} {\c&H00D7FF&}Taf.{\c&HFFFFFF&}
+Dialogue: 1,0:01:14.84,0:01:15.82,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Aku bantu kau semak
+Dialogue: 1,0:01:15.82,0:01:16.96,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pilihan, anggaran
+Dialogue: 1,0:01:16.96,0:01:18.10,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bayaran bulanan dan
+Dialogue: 1,0:01:18.10,0:01:19.36,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kelayakan pembiayaan
+Dialogue: 1,0:01:19.36,0:01:20.48,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}berdasarkan situasi
+Dialogue: 1,0:01:20.48,0:01:21.60,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}kewangan kau.
+Dialogue: 1,0:01:21.60,0:01:22.50,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Jangan tunggu kereta
+Dialogue: 1,0:01:22.50,0:01:23.36,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}lama betul-betul
+Dialogue: 1,0:01:23.36,0:01:24.52,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tersadai baru nak fikir
+Dialogue: 1,0:01:24.52,0:01:25.80,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}jalan penyelesaian.
+Dialogue: 1,0:01:25.80,0:01:26.84,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00D7FF&}Proton{\c&HFFFFFF&} {\c&H00D7FF&}Saga,{\c&HFFFFFF&}
+Dialogue: 1,0:01:26.84,0:01:27.82,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}masa untuk kau bergerak
+Dialogue: 1,0:01:27.82,0:01:29.00,Sub,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dengan lebih yakin!
+Dialogue: 2,0:00:36.70,0:00:41.10,Name,,0,0,0,,{\fad(250,200)\move(-300,1180,60,1180,0,350)}BANG TAF
+Dialogue: 2,0:00:36.80,0:00:41.10,NameSub,,0,0,0,,{\fad(250,200)\move(-300,1262,62,1262,0,380)}PENYELESAI MASALAH KERETA ANDA
+Dialogue: 3,0:01:12.32,0:01:29.43,CTA1,,0,0,0,,{\fscx40\fscy40\t(0,180,\fscx110\fscy110)\t(180,280,\fscx100\fscy100)}KOMEN "SAGA"
+Dialogue: 3,0:01:13.48,0:01:29.43,CTA2,,0,0,0,,{\fscx40\fscy40\t(0,180,\fscx110\fscy110)\t(180,280,\fscx100\fscy100)}HUBUNGI BANG TAF
+Dialogue: 2,0:01:25.55,0:01:29.43,Box,,0,0,0,,{\fad(300,0)\pos(0,0)\c&H2A1406&\1a&H38&\p1}m 0 0 l 1080 0 l 1080 430 l 0 430{\p0}
+Dialogue: 3,0:01:25.65,0:01:29.43,EndBrand,,0,0,0,,{\fad(300,0)}BANG TAF
+Dialogue: 3,0:01:25.80,0:01:29.43,EndSub,,0,0,0,,{\fad(300,0)}PENYELESAI MASALAH KERETA ANDA
