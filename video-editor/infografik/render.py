@@ -754,6 +754,15 @@ class Ov:
                 paste(cv, top, 540, cy_ - 360, ease_back((u - 0.25) / 0.3), al)
                 lab = s.c('lb', lambda: rich([(p['label'], GOLD)], font('Inter-Black.otf', 104), stroke=7, sc=(5, 8, 22)))
                 paste(cv, lab, 540, cy_ + 360, ease_back((u - 0.32) / 0.3), al)
+        elif k == 'char':
+            def mk():
+                im = Image.open(f"{S}/stk/{p['name']}.png").convert('RGBA'); w = p.get('w', 430)
+                im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+                return shadowed(im, 14, 8, 150)
+            im = s.c('i', mk); a = ease_back(u / 0.3); v = s.t1 - t
+            out_ = min(1, v / 0.12) if v < 0.12 else 1.0
+            bob = 8 * math.sin(u * 3.2); rot = -10 * (1 - ease_out(u / 0.3)) + 1.5 * math.sin(u * 2.1)
+            paste(cv, im, p.get('x', 540), p.get('y', 1220) + bob, a * (0.97 + 0.03 * out_) * (1 + 0.015 * math.sin(u * 4)), al * out_, rot)
         elif k == 'rain':
             rng = np.random.default_rng(7)
             for j in range(18):
@@ -827,7 +836,7 @@ def compose(fr_raw, p, fi):
             if c[0] <= t < c[1]:
                 k = id(c)
                 if k not in _capc: _capc[k] = cap_img(c[2])
-                paste(cv, _capc[k], 540, 1480, 0.85 + 0.15 * ease_back((t - c[0]) / 0.12))
+                paste(cv, _capc[k], 540, 1505, 0.85 + 0.15 * ease_back((t - c[0]) / 0.12))
                 break
         return cv.convert('RGB')
     lf_ = fi - p['f0']; g_ = [x for x in p['segs'] if x['f0'] <= lf_][-1]
@@ -888,6 +897,9 @@ def outro(fi):
     if u > 0.8:
         t2 = pill('✅', OUTRO[1], 38, NAVY, (255, 201, 40, 250), WHITE, maxw=1040)
         paste(cv, t2, 540, 1290, ease_back((u - 0.8) / 0.3))
+    if getattr(SP, 'OUTRO_CHAR', None) and u > 0.9:
+        im = Image.open(f"{S}/stk/{SP.OUTRO_CHAR}.png").convert('RGBA'); im = im.resize((380, int(im.height * 380 / im.width)), Image.LANCZOS)
+        paste(cv, shadowed(im, 14, 8, 150), 540, 1560 + 8 * math.sin(u * 3), ease_back((u - 0.9) / 0.3))
     if u > 2.25:
         cv.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1, (u - 2.25) / 0.35)))))
     return cv.convert('RGB')

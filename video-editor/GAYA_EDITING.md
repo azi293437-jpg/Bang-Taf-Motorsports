@@ -119,3 +119,5 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - Layout `gfx` dalam spec (`dict(layout='gfx')`). Subtitle pada y=1480, kandungan antara y≈450–1150.
 - Overlay baharu: `big` (kinetic typography baris demi baris), `bigsec` (pembuka "SEBAB 1/2/3": wipe emas diagonal + bulatan nombor + sunburst berputar), `icons` dengan saiz `tw`/`tfs`, `chip`/`banner` dengan `fs`, `stamp` dengan `y`, `chips` row dengan `dx`.
 - Spec: `projects/04b_3_sebab_infografik_spec.py`.
+- **Stiker emosi Bang Taf** (`assets/stiker/*.png`, 12 watak kartun dipotong dari sheet asal dengan latar telus): thumbs, think, shock, yes, stress, shrug, car, idea, ok, laptop, phone, check. Overlay `char` (pop-in, bob perlahan) — watak jadi "host" video infografik, ditukar ikut emosi ayat. Kedudukan lalai x=540, y=1220, w=430 (antara kandungan dan subtitle y=1505). `OUTRO_CHAR` untuk stiker di end card.
+- Peta emosi: gembira/gaji besar → yes; berurusan SA → phone; tak lulus/tunggakan → shock; kenapa/tak lepas → shrug; fikir → think; jawapan/recap → idea; cek CCRIS → laptop; tak perasan/sangkut → stress; kereta → car; semakan kelayakan → check; follow/share → thumbs; outro → ok.
