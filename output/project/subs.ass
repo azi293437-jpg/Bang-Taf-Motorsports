@@ -16,7 +16,7 @@ Style: CTA3,Inter Black,64,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,0,0,0,0,1
 Style: CTA4,Inter Black,50,&H00FFFFFF,&H00FFFFFF,&H00D35A1E,&H00000000,0,0,0,0,100,100,2,0,3,14,0,8,0,0,1715,1
 Style: EndBrand,Inter Black,110,&H00FFFFFF,&H00FFFFFF,&H00B5520F,&H80000000,0,0,0,0,100,100,4,0,1,8,4,8,0,0,190,1
 Style: Box,Inter,20,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: EndSub,Inter ExtraBold,44,&H0000D7FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,5,3,8,0,0,330,1
+Style: EndSub,Inter ExtraBold,44,&H0000D7FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,5,3,8,0,0,378,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -103,6 +103,5 @@ Dialogue: 3,0:01:12.32,0:01:24.47,CTA1,,0,0,0,,{\fscx40\fscy40\t(0,180,\fscx110\
 Dialogue: 3,0:01:13.48,0:01:24.47,CTA2,,0,0,0,,{\fscx40\fscy40\t(0,180,\fscx110\fscy110)\t(180,280,\fscx100\fscy100)}HUBUNGI BANG TAF
 Dialogue: 3,0:01:24.62,0:01:29.43,CTA3,,0,0,0,,{\fad(200,0)}KOMEN "SAGA"
 Dialogue: 3,0:01:24.77,0:01:29.43,CTA4,,0,0,0,,{\fad(200,0)}HUBUNGI BANG TAF
-Dialogue: 2,0:01:25.55,0:01:29.43,Box,,0,0,0,,{\fad(300,0)\pos(0,0)\c&H2A1406&\1a&H38&\p1}m 0 0 l 1080 0 l 1080 430 l 0 430{\p0}
-Dialogue: 3,0:01:25.65,0:01:29.43,EndBrand,,0,0,0,,{\fad(300,0)}BANG TAF
+Dialogue: 2,0:01:25.55,0:01:29.43,Box,,0,0,0,,{\fad(300,0)\pos(0,0)\c&H2A1406&\1a&H38&\p1}m 0 0 l 1080 0 l 1080 450 l 0 450{\p0}
 Dialogue: 3,0:01:25.80,0:01:29.43,EndSub,,0,0,0,,{\fad(300,0)}PENYELESAI MASALAH KERETA ANDA

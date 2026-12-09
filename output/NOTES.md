@@ -34,6 +34,12 @@
   - In Scene 6 the shots of Bang Taf are cropped so the older-model car in the background is out of frame.
 - The old grey car in Scenes 1–3 is the customer's old car.
 
+**Logo**
+- The Bang Taf Motorsport logo (from the Drive folder "Logo Btm") is cut out from its carbon background (`project/logo_cut.py`).
+- It appears as a small watermark in the top-right corner for the whole video.
+- On the end card it appears large at the top, replacing the "BANG TAF" text, with "PENYELESAI MASALAH KERETA ANDA" underneath.
+- The original logo is only 365×259 px. For a sharper logo, send a larger version (PNG, at least 1000 px wide) and I'll swap it in.
+
 **Characters**
 - Bang Taf is based on the Scene 4 and Scene 6 posters, not the old 360 sheet.
 
