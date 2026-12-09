@@ -113,3 +113,9 @@ Untuk rakaman **tanpa green screen** (cth. selfie di showroom):
 - **Video bersiri dalam satu folder**: sentiasa senarai semula folder Drive sebelum edit — Bang Taf mungkin upload klip sambungan (IMG_1474/75/76 = sebab 1, 2, 3 + CTA). Video #4 akhir menggabungkan 4 klip (A hook, B sebab 1, C sebab 2, D sebab 3 + CTA); `face_<klip>.json` per klip.
 - Ayat "Yang kedua" di hujung klip sebab 1 dibuang kerana diulang di awal klip sebab 2.
 - Recap kad 3 sebab (dengan label) dipapar semula pada "Itulah puncanya".
+
+## 9. Format infografik voice-over (tiada muka) — folder `infografik/`
+- Bila Bang Taf minta "infografik sahaja, suara jadi voice over": rakaman hanya digunakan untuk audio (potong gap/senyap seperti biasa); visual = latar navy berjenama (grid halus, glow emas/biru, jalur diagonal emas di bucu — ikut gaya poster cover) yang bergerak perlahan.
+- Layout `gfx` dalam spec (`dict(layout='gfx')`). Subtitle pada y=1480, kandungan antara y≈450–1150.
+- Overlay baharu: `big` (kinetic typography baris demi baris), `bigsec` (pembuka "SEBAB 1/2/3": wipe emas diagonal + bulatan nombor + sunburst berputar), `icons` dengan saiz `tw`/`tfs`, `chip`/`banner` dengan `fs`, `stamp` dengan `y`, `chips` row dengan `dx`.
+- Spec: `projects/04b_3_sebab_infografik_spec.py`.
