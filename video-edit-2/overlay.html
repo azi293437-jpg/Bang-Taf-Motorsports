@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Overlay – Proton Saga gaji RM2,000</title>
+<style>
+  :root{ --navy:#0a1a44; --navy2:#13307e; --yellow:#ffd60a; --red:#ef4444; --green:#22c55e; --teal:#14b8a6; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+  .abs{position:absolute}
+  svg{display:block}
+  .glass{background:linear-gradient(135deg,rgba(10,26,68,.94),rgba(19,48,126,.92));
+    box-shadow:0 18px 50px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.12);border-radius:30px}
+  .sheen{position:absolute;top:0;left:-300px;width:160px;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+  .ico{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+  .ico.ok{background:var(--green)}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:36px;padding:8px 20px;border-radius:14px;letter-spacing:1px}
+
+  /* HOOK */
+  #hookShade{left:0;top:0;width:1080px;height:1920px;
+    background:linear-gradient(180deg,rgba(6,14,40,0) 40%,rgba(6,14,40,.78) 56%,rgba(6,14,40,.78) 80%,rgba(6,14,40,0) 94%)}
+  #hook{left:0;width:1080px;top:1100px;text-align:center}
+  #hook .l{display:block;font-weight:900;line-height:1.02;letter-spacing:-1px;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+  #h1{font-size:72px;font-weight:800;opacity:.95}
+  #h2{font-size:170px;color:var(--yellow);font-style:italic;letter-spacing:-5px}
+  #h3{font-size:96px}
+  #h4{margin-top:26px}
+  #h4 span{display:inline-block;background:var(--red);font-size:60px;font-weight:900;padding:8px 30px 12px;border-radius:18px}
+
+  /* HEADER */
+  #header{left:60px;top:168px;display:flex;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:left center}
+  #header .a{background:var(--yellow);color:var(--navy);font-weight:900;font-size:34px;padding:12px 20px;letter-spacing:.5px}
+  #header .b{background:var(--navy);color:#fff;font-weight:800;font-size:34px;padding:12px 22px;letter-spacing:1px}
+
+  /* TITLE REVEAL */
+  #title{left:0;width:1080px;top:150px;padding:100px 0 120px;text-align:center;background:linear-gradient(180deg,rgba(6,14,40,.0),rgba(6,14,40,.62) 30%,rgba(6,14,40,.62) 70%,rgba(6,14,40,0))}
+  #title .k{font-size:44px;font-weight:800;letter-spacing:12px;color:var(--yellow);text-shadow:0 3px 12px rgba(0,0,0,.6)}
+  #title .n{font-size:150px;font-weight:900;font-style:italic;letter-spacing:-5px;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.55)}
+  #title .bar{height:10px;width:520px;margin:10px auto 0;background:var(--yellow);border-radius:6px;transform-origin:center}
+
+  /* STAT */
+  #stat{left:60px;top:252px;width:960px;height:300px;display:flex;align-items:center;gap:30px;padding:0 40px;overflow:hidden}
+  #stat .kick{font-size:34px;font-weight:800;letter-spacing:6px;color:var(--yellow)}
+  #stat .num{font-size:128px;font-weight:900;font-style:italic;letter-spacing:-4px;line-height:1}
+  #stat .unit{font-size:44px;font-weight:900;letter-spacing:2px}
+  #stat .sub{font-size:32px;font-weight:700;opacity:.92;display:flex;align-items:center;gap:8px;margin-top:6px}
+  #stat .car{width:150px;height:150px;border-radius:50%;background:rgba(255,214,10,.14);display:flex;align-items:center;justify-content:center;flex:none}
+
+  /* WHO (checklist) */
+  #who{left:60px;top:252px;width:960px;padding:30px 40px 34px;overflow:hidden}
+  #who .t{font-size:56px;font-weight:900;font-style:italic;letter-spacing:-1px}
+  #who .t b{color:var(--yellow)}
+  #who .rows{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;align-items:center;gap:18px;font-size:44px;font-weight:800}
+
+  /* PRICE */
+  #price{left:60px;top:252px;width:960px;height:290px;text-align:center;padding-top:26px;overflow:hidden}
+  #price .q{font-size:44px;font-weight:900;letter-spacing:2px;color:#fff}
+  #price .p{display:flex;align-items:baseline;justify-content:center;gap:14px;margin-top:4px}
+  #price .rm{font-size:80px;font-weight:900;color:var(--yellow);font-style:italic}
+  #price .v{font-size:170px;font-weight:900;color:var(--yellow);font-style:italic;letter-spacing:-6px;line-height:1}
+  #price .per{font-size:52px;font-weight:900}
+  #stickers{left:0;width:1080px;top:566px;display:flex;justify-content:center;gap:22px}
+  .stk{font-size:46px;font-weight:900;padding:10px 24px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+  /* CTA checklist */
+  #why{left:60px;top:252px;width:960px;padding:28px 40px 32px;overflow:hidden}
+  #why .t{font-size:50px;font-weight:900;font-style:italic}
+  #why .rows{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+
+  #ctaCard{left:60px;top:252px;width:960px;height:150px;display:flex;align-items:center;gap:26px;padding:0 34px}
+  #ctaCard .phone{width:96px;height:96px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+  #ctaCard .tx1{font-size:54px;font-weight:900;font-style:italic}
+  #ctaCard .tx2{font-size:30px;font-weight:700;opacity:.92}
+  #cta{left:0;width:1080px;top:1440px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  #cta .pill{background:var(--yellow);color:var(--navy);font-weight:900;font-size:40px;padding:12px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);letter-spacing:1px}
+
+  /* CAPTIONS */
+  #cap{left:70px;width:940px;top:1250px;text-align:center}
+  #cap .line{display:inline;font-weight:900;font-size:68px;line-height:1.18;letter-spacing:-.5px}
+  .w{display:inline-block;margin:0 15px;
+    text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 -5px 0 #000,0 5px 0 #000,-5px 0 0 #000,5px 0 0 #000,0 10px 22px rgba(0,0,0,.55)}
+  .w.hl{color:var(--yellow)}
+  #cap.big .w{font-size:86px}
+
+  /* END CARD */
+  #end{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(7,17,48,.72),rgba(7,17,48,.92));
+    display:flex;flex-direction:column;align-items:center;padding-top:290px}
+  #end .k{font-size:34px;font-weight:800;letter-spacing:10px;color:var(--yellow)}
+  #end .h{font-size:132px;font-weight:900;font-style:italic;letter-spacing:-4px;line-height:1;margin-top:8px}
+  #end .pr{margin-top:26px;display:flex;align-items:baseline;gap:12px}
+  #end .pr .a{font-size:40px;font-weight:800}
+  #end .pr .b{font-size:96px;font-weight:900;font-style:italic;color:var(--yellow);letter-spacing:-3px}
+  #end .pr .c{font-size:40px;font-weight:800}
+  #end .list{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+  #end .li{display:flex;align-items:center;gap:20px;font-size:46px;font-weight:800}
+  #end .stat{margin-top:44px;font-size:38px;font-weight:700;font-style:italic;opacity:.95}
+  #end .stat b{color:var(--yellow);font-weight:900}
+  #end .btn{margin-top:46px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:44px;padding:20px 40px;border-radius:999px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  #end .brand{margin-top:40px;font-size:34px;font-weight:900;letter-spacing:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#0a1a44"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 11l1.6-4.2A2 2 0 018.5 5.5h7a2 2 0 011.9 1.3L19 11m-14 0h14a2 2 0 012 2v3.5a1 1 0 01-1 1h-1.2M5 11a2 2 0 00-2 2v3.5a1 1 0 001 1h1.2m0 0a2 2 0 104 0m-4 0a2 2 0 114 0m0 0h5.6m0 0a2 2 0 104 0m-4 0a2 2 0 114 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5l3 .4 1.3 4-2 1.6a12 12 0 005.6 5.6l1.6-2 4 1.3.4 3A2 2 0 0118.6 20 15.6 15.6 0 014 5.4a2 2 0 012.6-1.9z" fill="#fff"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- HOOK -->
+<div id="hookShade" class="abs"></div>
+<div id="hook" class="abs">
+  <span class="l" id="h1">UNTUK YANG GAJI</span>
+  <span class="l" id="h2">RM2,000</span>
+  <span class="l" id="h3">KE BAWAH?</span>
+  <span class="l" id="h4"><span>MESTI TONTON VIDEO NI!</span></span>
+</div>
+
+<!-- HEADER -->
+<div id="header" class="abs"><div class="a" id="hA">PROTON</div><div class="b" id="hB">SAGA</div></div>
+
+<!-- TITLE REVEAL -->
+<div id="title" class="abs"><div class="k" id="tk">PERKENALKAN</div><div class="n" id="tn">PROTON SAGA</div><div class="bar" id="tb"></div></div>
+
+<!-- STAT -->
+<div id="stat" class="abs glass">
+  <div class="sheen"></div>
+  <div class="car"><svg width="100" height="100" style="color:#ffd60a"><use href="#i-car"/></svg></div>
+  <div>
+    <div class="kick">HAMPIR</div>
+    <div class="num" id="statNum">0</div>
+    <div class="unit" id="statUnit">UNIT TERJUAL</div>
+    <div class="sub" id="statSub"><svg width="32" height="32" style="color:#ef4444"><use href="#i-pin"/></svg>di seluruh Malaysia</div>
+  </div>
+</div>
+
+<!-- WHO -->
+<div id="who" class="abs glass">
+  <div class="sheen"></div>
+  <div class="t">SESUAI UNTUK <b>SIAPA?</b></div>
+  <div class="rows">
+    <div class="row" id="w1"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Baru bermula kehidupan</div>
+    <div class="row" id="w2"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Nak kereta pertama</div>
+    <div class="row" id="w3"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Gaji sederhana</div>
+    <div class="row" id="w4"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Nak "lenjan" pun boleh</div>
+  </div>
+</div>
+
+<!-- PRICE -->
+<div id="price" class="abs glass">
+  <div class="sheen"></div>
+  <div class="q" id="pq">BULANAN BERAPA?</div>
+  <div class="p" id="pp"><span class="rm">RM</span><span class="v" id="pv">0</span><span class="per" id="pper">/sebulan</span></div>
+</div>
+<div id="stickers" class="abs">
+  <div class="stk" id="s1" style="background:#ffd60a;color:#0a1a44;transform:rotate(-5deg)">MURAH?</div>
+  <div class="stk" id="s2" style="background:#ef4444;color:#fff">PADU?</div>
+  <div class="stk" id="s3" style="background:#22c55e;color:#fff">CANTIK!</div>
+</div>
+
+<!-- CTA CHECKLIST -->
+<div id="why" class="abs glass">
+  <div class="sheen"></div>
+  <div class="t">PROTON SAGA</div>
+  <div class="rows">
+    <div class="row" id="y1"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Kereta ready stock</div>
+    <div class="row" id="y2"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Pilihan kereta pun banyak</div>
+    <div class="row" id="y3"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Rebate tengah ada</div>
+  </div>
+</div>
+<div id="ctaCard" class="abs glass">
+  <div class="phone" id="phone"><svg width="56" height="56"><use href="#i-phone"/></svg></div>
+  <div><div class="tx1">CARI SAYA!</div><div class="tx2">Butiran saya ada di bawah video ini</div></div>
+</div>
+<div id="cta" class="abs">
+  <svg id="ctaArrow" width="96" height="96" style="color:#ffd60a;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><use href="#i-down"/></svg>
+  <div class="pill">BUTIRAN DI BAWAH</div>
+</div>
+
+<!-- CAPTIONS -->
+<div id="cap" class="abs"></div>
+
+<!-- END -->
+<div id="end" class="abs">
+  <div class="k" id="e0">GAJI RM2,000 KE BAWAH?</div>
+  <div class="h" id="e1">PROTON SAGA</div>
+  <div class="pr" id="e2"><span class="a">Hanya</span><span class="b">RM435</span><span class="c">sebulan</span></div>
+  <div class="list">
+    <div class="li" id="e3"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Kereta ready stock</div>
+    <div class="li" id="e4"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Pilihan kereta banyak</div>
+    <div class="li" id="e5"><div class="ico ok"><svg width="34" height="34"><use href="#i-check"/></svg></div>Rebate tengah ada</div>
+  </div>
+  <div class="stat" id="e6">Hampir <b>80,000 unit</b> terjual di seluruh Malaysia</div>
+  <div class="btn" id="e7"><svg width="44" height="44" style="color:#0a1a44"><use href="#i-down"/></svg>HUBUNGI — BUTIRAN DI BAWAH</div>
+  <div class="brand" id="e8">BANG TAF MOTORSPORT</div>
+</div>
+
+<script src="overlay_data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = { out: p => 1 - Math.pow(1 - p, 3), inn: p => p * p * p,
+  back: p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+  io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2 };
+const P = (t, t0, d) => clamp((t - t0) / d);
+
+function show(el, t, tin, tout, kind = 'up', din = .32, dout = .22) {
+  if (t < tin || t > tout + dout) { el.style.opacity = 0; el.style.visibility = 'hidden'; return 0; }
+  el.style.visibility = 'visible';
+  const pi = P(t, tin, din), po = P(t, tout, dout);
+  let tr = '';
+  if (kind === 'up')   tr = `translateY(${lerp(60, 0, E.back(pi)) + lerp(0, -30, E.inn(po))}px)`;
+  if (kind === 'left') tr = `translateX(${lerp(-1100, 0, E.out(pi)) + lerp(0, 1100, E.inn(po))}px)`;
+  if (kind === 'pop')  tr = `scale(${lerp(.4, 1, E.back(pi)) * lerp(1, .85, po)})`;
+  if (kind === 'slam') tr = `scale(${lerp(1.9, 1, E.back(pi)) * lerp(1, 1.15, po)})`;
+  el.style.opacity = clamp(pi * 2.5) * (1 - po); el.style.transform = tr;
+  return pi;
+}
+function rows(t, list) {
+  for (const [id, rt] of list) {
+    const r = $(id), p = P(t, rt, .3);
+    r.style.opacity = clamp(p * 2);
+    r.style.transform = `translateX(${lerp(40, 0, E.out(p))}px) scale(${lerp(.9, 1, E.back(p))})`;
+  }
+}
+function sheen(id, t, t0) { $(id).querySelector('.sheen').style.transform = `translateX(${lerp(0, 1500, E.io(P(t, t0, .8)))}px)`; }
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+function hook(t) {
+  const end = 3.92;
+  $('hookShade').style.opacity = t < end + .25 ? clamp(t / .12) * (1 - P(t, end, .2)) : 0;
+  show($('h1'), t, 0.00, end, 'up', .26, .18);
+  const p = show($('h2'), t, 1.10, end, 'slam', .30, .18);
+  if (p > 0 && p < 1) $('h2').style.transform += ` translateX(${Math.sin(t * 90) * 8 * (1 - p)}px)`;
+  show($('h3'), t, 1.62, end, 'up', .26, .18);
+  show($('h4'), t, 2.16, end, 'pop', .28, .18);
+}
+const HEADERS = [[10.96, 42.45, 'PROTON', 'SAGA'], [42.54, 56.40, 'BERMINAT?', 'PROTON SAGA']];
+function header(t) {
+  const el = $('header'); let any = false;
+  for (const [a, b, x, y] of HEADERS) if (t >= a && t <= b + .3) {
+    any = true; $('hA').textContent = x; $('hB').textContent = y;
+    const pi = P(t, a, .35), po = P(t, b, .25);
+    el.style.visibility = 'visible'; el.style.opacity = clamp(pi * 3) * (1 - po);
+    el.style.transform = `scaleX(${lerp(.2, 1, E.back(pi))})`;
+  }
+  if (!any) el.style.visibility = 'hidden';
+}
+function title(t) {
+  const a = 8.90, b = 11.10;
+  show($('title'), t, a, b, 'fade', .2, .25);
+  const pk = P(t, a, .3), pn = P(t, a + .05, .4), pb = P(t, a + .25, .4);
+  $('tk').style.opacity = pk; $('tk').style.letterSpacing = lerp(30, 12, E.out(pk)) + 'px';
+  $('tn').style.transform = `scale(${lerp(1.6, 1, E.back(pn))})`; $('tn').style.opacity = clamp(pn * 2);
+  $('tb').style.transform = `scaleX(${E.out(pb)})`;
+}
+function stat(t) {
+  const a = 14.80, b = 19.50;
+  show($('stat'), t, a, b, 'left', .38, .25); sheen('stat', t, a + .3);
+  $('statNum').textContent = fmt(80000 * E.out(P(t, 15.40, 1.0)));
+  const pu = P(t, 16.82, .3), ps = P(t, 17.68, .3);
+  $('statUnit').style.opacity = clamp(pu * 2); $('statUnit').style.transform = `translateX(${lerp(30, 0, E.out(pu))}px)`;
+  $('statSub').style.opacity = clamp(ps * 2); $('statSub').style.transform = `translateX(${lerp(30, 0, E.out(ps))}px)`;
+}
+function who(t) {
+  const a = 19.96, b = 33.05;
+  show($('who'), t, a, b, 'left', .38, .25); sheen('who', t, a + .3);
+  rows(t, [['w1', 24.16], ['w2', 27.30], ['w3', 28.60], ['w4', 32.10]]);
+}
+function price(t) {
+  const a = 34.60, b = 42.45;
+  show($('price'), t, a, b, 'pop', .35, .25); sheen('price', t, a + .3);
+  $('pq').textContent = t < 36.18 ? 'BULANAN BERAPA?' : 'HANYA';
+  const pv = P(t, 36.54, .7);
+  $('pp').style.opacity = t < 36.40 ? .25 : 1;
+  $('pv').textContent = t < 36.40 ? '???' : fmt(435 * E.out(pv));
+  $('pp').style.transform = `scale(${t < 36.40 ? 1 : lerp(1.25, 1, E.back(P(t, 36.40, .35)))})`;
+  const pper = P(t, 38.18, .3); $('pper').style.opacity = clamp(pper * 2);
+  for (const [id, ts] of [['s1', 40.16], ['s2', 40.96], ['s3', 41.84]]) {
+    const e = $(id), p = P(t, ts, .3), rot = id === 's1' ? -5 : id === 's2' ? 3 : -2;
+    e.style.opacity = t > b + .25 ? 0 : clamp(p * 2.5) * (1 - P(t, b, .25));
+    e.style.transform = `rotate(${rot}deg) scale(${lerp(.3, 1, E.back(p))})`;
+  }
+}
+function why(t) {
+  const a = 47.50, b = 51.66;
+  show($('why'), t, a, b, 'left', .38, .25); sheen('why', t, a + .3);
+  rows(t, [['y1', 48.02], ['y2', 48.72], ['y3', 50.24]]);
+}
+function cta(t) {
+  show($('ctaCard'), t, 51.74, 56.40, 'left', .38, .2);
+  $('phone').style.transform = `rotate(${Math.sin(t * 28) * 14 * (Math.sin(t * 3.2) > 0 ? 1 : 0)}deg)`;
+  const p = show($('cta'), t, 54.80, 56.40, 'up', .3, .2);
+  if (p > 0) $('ctaArrow').style.transform = `translateY(${Math.abs(Math.sin((t - 54.8) * 5.5)) * 22}px)`;
+}
+let lastChunk = -1;
+function captions(t) {
+  const cap = $('cap'); let idx = -1;
+  for (let i = 0; i < CAPS.length; i++) {
+    const c = CAPS[i], nx = CAPS[i + 1];
+    if (t >= c.t && t < Math.min(nx ? nx.t : 1e9, c.e + .35)) { idx = i; break; }
+  }
+  if (idx !== lastChunk) {
+    cap.innerHTML = '';
+    if (idx >= 0) {
+      const c = CAPS[idx]; cap.className = 'abs ' + c.style;
+      const line = document.createElement('div'); line.className = 'line';
+      c.words.forEach(w => { const s = document.createElement('span'); s.className = 'w' + (w.hl ? ' hl' : ''); s.textContent = w.w; s.dataset.t = w.t; line.appendChild(s); });
+      cap.appendChild(line);
+    }
+    lastChunk = idx;
+  }
+  if (idx < 0) { cap.style.opacity = 0; return; }
+  const c = CAPS[idx];
+  cap.style.opacity = 1; cap.style.transform = `scale(${lerp(.86, 1, E.back(P(t, c.t, .14)))})`;
+  cap.querySelectorAll('.w').forEach((s, k) => {
+    const wt = +s.dataset.t, nt = c.words[k + 1] ? c.words[k + 1].t : c.e, active = t >= wt && t < nt;
+    s.style.transform = `translateY(${active ? lerp(0, -7, E.back(P(t, wt, .12))) : 0}px)`;
+    s.style.opacity = t >= wt - .02 ? 1 : .78;
+  });
+}
+function endcard(t) {
+  const a = 56.50, el = $('end');
+  if (t < a) { el.style.visibility = 'hidden'; return; }
+  el.style.visibility = 'visible'; el.style.opacity = clamp(P(t, a, .3) * 1.5);
+  const seq = [['e0', .05], ['e1', .12], ['e2', .35], ['e3', .6], ['e4', .75], ['e5', .9], ['e6', 1.1], ['e7', 1.3], ['e8', 1.45]];
+  for (const [id, d] of seq) {
+    const p = P(t, a + d, .35), e = $(id); e.style.opacity = clamp(p * 2);
+    e.style.transform = id === 'e7' ? `scale(${lerp(.5, 1, E.back(p)) * (1 + .04 * Math.sin((t - a) * 6) * (p >= 1 ? 1 : 0))})` : `translateY(${lerp(40, 0, E.back(p))}px)`;
+  }
+}
+window.render = function (t) { hook(t); header(t); title(t); stat(t); who(t); price(t); why(t); cta(t); captions(t); endcard(t); };
+window.render(0);
+</script>
+</body>
+</html>
