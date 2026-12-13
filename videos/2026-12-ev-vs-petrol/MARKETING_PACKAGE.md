@@ -63,6 +63,21 @@ Kalau anda masih keliru nak pilih model Proton yang mana (EV, hibrid atau petrol
 #BangTaf #EVvsPetrol #KeretaElektrik #Proton #TipsBeliKereta #EVMalaysia
 ```
 
+## 4b. Caption Instagram Reels
+```
+EV atau PETROL? ⚡⛽ Jangan beli sebab trend, jangan tolak sebab dah biasa.
+
+Ringkasnya:
+⚡ EV → ada parking sendiri, boleh pasang pengecas, banyak drive dalam bandar
+⛽ Petrol → kerap long-distance, belum ada kemudahan cas, nak fleksibiliti isi minyak
+
+Fakta: 3,798 EV baharu didaftarkan pada Nov 2026, dan lebih 61,000 sepanjang Jan–Nov 2026 (data JPJ).
+
+Korang team mana? Komen 👇 Nak tanya model Proton yang sesuai dengan gaya hidup korang? DM Bang Taf.
+
+#BangTaf #EVvsPetrol #KeretaElektrik #EVMalaysia #Proton #ProtoneMAS #TipsBeliKereta #KeretaMalaysia
+```
+
 ## 5. Hashtag
 **Teras (setiap platform):** #BangTaf #EVvsPetrol #KeretaElektrik #EVMalaysia #Proton #TipsBeliKereta
 
