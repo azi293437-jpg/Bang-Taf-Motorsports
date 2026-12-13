@@ -257,16 +257,10 @@ def S(im):  # add shadow, return (img, pad)
 
 # ---- brand bug (top-left)
 def brand_bug():
-    f1 = anton(46); f2 = mont(17, 700)
-    t1 = 'BANG TAF'; t2 = 'PROTON SALES ADVISOR'
-    w1 = text_size(f1, t1)[0]; w2 = text_size(f2, t2)[0]
-    w = max(w1, w2) + 44; h = 98
-    im = Image.new('RGBA', (w + 14, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w, h - 1], 16, fill=(8, 12, 24, 205), outline=(255, 198, 41, 200), width=2)
-    d.rectangle([0, 14, 7, h - 15], fill=YELLOW)
-    b = f1.getbbox(t1); d.text((22 - b[0], 10 - b[1]), t1, font=f1, fill=YELLOW)
-    b = f2.getbbox(t2); d.text((23 - b[0], 70 - b[1]), t2, font=f2, fill=(225, 230, 240))
-    return im
+    lg = Image.open(f'{A}/logo_bt.png').convert('RGBA')
+    w = 210; lg = lg.resize((w, int(lg.height * w / lg.width)), Image.LANCZOS)
+    im, pad = shadowed(lg, 10, (0, 4), 200)
+    return im.crop((pad - 14, pad - 14, pad + lg.width + 14, pad + lg.height + 14))
 
 
 BUG = brand_bug()
@@ -317,13 +311,18 @@ def lower_third(canvas, t):
 
 
 def make_lower_third():
-    f1 = anton(64); f2 = mont(28, 700)
-    w = 640; h = 150
+    lg = Image.open(f'{A}/logo_bt.png').convert('RGBA')
+    lw = 190; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    f1 = mont(34, 900); f2 = mont(26, 700)
+    w = 680; h = lg.height + 36
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], 18, fill=(8, 12, 24, 225))
-    d.rectangle([0, 0, 12, h], fill=YELLOW)
-    b = f1.getbbox('BANG TAF'); d.text((36 - b[0], 18 - b[1]), 'BANG TAF', font=f1, fill=WHITE)
-    b = f2.getbbox('Proton Sales Advisor  |  Malaysia'); d.text((38 - b[0], 104 - b[1]), 'Proton Sales Advisor  |  Malaysia', font=f2, fill=YELLOW)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], 18, fill=(8, 12, 24, 230))
+    d.rectangle([0, 0, 10, h], fill=YELLOW)
+    im.alpha_composite(lg, (26, 18))
+    x = 26 + lw + 24
+    d.line([(x - 12, 24), (x - 12, h - 24)], fill=(255, 255, 255, 60), width=2)
+    b = f1.getbbox('Proton Sales Advisor'); d.text((x - b[0], h // 2 - 44 - b[1]), 'Proton Sales Advisor', font=f1, fill=WHITE)
+    b = f2.getbbox('Nasihat jujur sebelum beli'); d.text((x - b[0], h // 2 + 10 - b[1]), 'Nasihat jujur sebelum beli', font=f2, fill=YELLOW)
     return im
 
 
@@ -713,14 +712,17 @@ def caption_layer(canvas, t, cy):
 # ---- outro
 def outro_card():
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    bw = text_size(anton(190), 'BANG TAF')[0]
-    d.text(((W - bw) // 2, 620), 'BANG TAF', font=anton(190), fill=YELLOW)
+    lg = Image.open(f'{A}/logo_bt.png').convert('RGBA')
+    lw = 760; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    sh, pad = shadowed(lg, 24, (0, 12), 200)
+    im.alpha_composite(sh, ((W - lg.width) // 2 - pad, 470 - pad))
+    y = 470 + lg.height + 40
     s = 'PROTON SALES ADVISOR'; f = mont(44, 800); b = text_size(f, s)[0]
-    d.text(((W - b) // 2, 880), s, font=f, fill=WHITE)
-    d.rectangle([W // 2 - 120, 960, W // 2 + 120, 966], fill=YELLOW)
+    d.text(((W - b) // 2, y), s, font=f, fill=WHITE)
+    d.rectangle([W // 2 - 120, y + 80, W // 2 + 120, y + 86], fill=YELLOW)
     for i, s in enumerate(['Fahamkan dulu, baru beli.', 'Komen atau DM untuk info lanjut']):
         f = mont(40 if i == 0 else 34, 700 if i == 0 else 600); b = text_size(f, s)[0]
-        d.text(((W - b) // 2, 1010 + i * 70), s, font=f, fill=(230, 234, 242) if i == 0 else EV)
+        d.text(((W - b) // 2, y + 120 + i * 70), s, font=f, fill=(230, 234, 242) if i == 0 else EV)
     return im
 
 
@@ -764,7 +766,7 @@ def frame(t, src_rgb):
     lower_third(cv, t)
     if t < t_end - 0.3:
         if t >= t_story - 0.1:
-            place(cv, BUG, 56, 150, 0.95 * min(1, (t - t_story + 0.1) / 0.3))
+            place(cv, BUG, 40, 100, min(1, (t - t_story + 0.1) / 0.3))
     caption_layer(cv, t, cy)
     outro_layer(cv, t)
     return np.asarray(cv.convert('RGB'))

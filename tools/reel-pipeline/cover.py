@@ -34,7 +34,7 @@ gx = (xe + ev.width - 48 + xp + 48) // 2
 cv.alpha_composite(vs, (gx - vs.width // 2, 250 + ev.height // 2 - vs.height // 2 + 10))
 centered(cv, S(chip('MANA LEBIH BERBALOI?', mont(64, 900), INK, YELLOW, 34, 20, 18))[0], 560)
 centered(cv, S(chip('Siapa patut pilih EV & siapa patut kekal petrol', mont(30, 700), WHITE, (0, 0, 0, 190), 22, 12, 12))[0], 700)
-bug = S(R.BUG)[0]; cv.alpha_composite(bug, (20, 1440))
+bug = R.BUG; cv.alpha_composite(bug, (30, 1430))
 cv.convert('RGB').save(f'{R.ROOT}/out/cover_tiktok_1080x1920.jpg', quality=93)
 
 # ---------- Facebook Reels cover (key content inside centre 4:5 area y 285-1635)
@@ -50,7 +50,7 @@ centered(cv, c, 500)
 tg1 = S(chip('PARKING SENDIRI = EV', mont(32, 900), INK, EV, 18, 10, 12))[0]
 tg2 = S(chip('KERAP JAUH = PETROL', mont(32, 900), WHITE, PET, 18, 10, 12))[0]
 cv.alpha_composite(tg1, (W // 2 - tg1.width - 4 + 24, 610)); cv.alpha_composite(tg2, (W // 2 - 24 - 4, 610))
-cv.alpha_composite(bug, (20, 1500))
+cv.alpha_composite(bug, (30, 1480))
 cv.convert('RGB').save(f'{R.ROOT}/out/cover_facebook_1080x1920.jpg', quality=93)
 # 4:5 crop preview for FB feed
 cv.convert('RGB').crop((0, 285, 1080, 1635)).save(f'{R.ROOT}/out/cover_facebook_feed_crop_1080x1350.jpg', quality=93)
