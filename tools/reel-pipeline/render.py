@@ -12,48 +12,48 @@ SW, SH = 540, 960
 OUTRO = 3.2
 TOTAL = END_SPEECH + 0.35 + OUTRO
 NFR = int(round(TOTAL * FPS))
-SRC_FRAMES = 5068
+SRC_FRAMES = int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',f'{ROOT}/work/cut.mov'],capture_output=True,text=True).stdout.strip())
 A = f'{ROOT}/assets'
 
 # ------------------------------------------------------------------ anchors
 t_story = T('bayangkan')
 t_kawan = T('lepas')
-t_tapi1 = T('tapi', 15)
-t_jadi1 = T('jadi', 22)
+t_tapi1 = T('tapi', t_kawan)
+t_jadi1 = T('jadi', t_tapi1)
 t_sekarang = T('sekarang')
-t_dulu = T('dulu', 28)
-t_harini = T('tapi', 33)
-t_sampai = T('sampai', 39)
-t_ok = T('ok', 46)
-t_pada = T('pada', 47)
-t_dan = T('dan', 56)
+t_dulu = T('dulu', t_sekarang)
+t_harini = T('tapi', t_dulu)
+t_sampai = T('sampai', t_harini)
+t_ok = T('ini', t_sampai) - 0.2
+t_pada = T('pada', t_ok)
+t_dan = T('dan', t_pada)
 t_makna = T('maknanya')
 t_walaupun = T('walaupun')
-t_tapi2 = T('tapi', 71)
-t_evjimat = T('ev', 76.5)
-t_rumah = T('rumah', 80)
+t_tapi2 = T('tapi', t_walaupun)
+t_evjimat = T('ev', T('orang', t_tapi2))
+t_rumah = T('rumah', t_evjimat)
 t_tetapi = T('tetapi')
 t_apart = T('apartmen')
 t_jarak = T('jarak')
 t_awam = T('awam')
-t_jadi2 = T('jadi', 95.5)
-t_kpetrol = T('kereta', 99)
+t_jadi2 = T('jadi', t_awam)
+t_kpetrol = T('kereta', t_jadi2)
 t_stesen = T('stesen')
-t_siapa = T('jadi', 106)
+t_siapa = T('jadi', t_stesen)
 t_parking = T('parking')
 t_pasang = T('pasang')
 t_bandar = T('bandar')
-t_evpatut = T('ev', 118)
-t_tapi3 = T('tapi', 121.5)
-t_jauh = T('jauh', 123)
-t_charging3 = T('charging', 126)
+t_evpatut = T('ev', t_bandar)
+t_tapi3 = T('tapi', t_evpatut)
+t_jauh = T('jauh', t_tapi3)
+t_charging3 = T('charging', t_tapi3)
 t_flex = T('fleksibiliti')
 t_better = T('better')
 t_kesim = T('kesimpulannya')
 t_tolak = T('tolak')
 t_tekno = T('teknologi')
 t_kemampuan = T('kemampuan')
-t_okcta = T('ok', 153)
+t_okcta = T('ok', t_kemampuan)
 t_komen = T('komen')
 t_follow = T('follow')
 t_end = END_SPEECH + 0.35
@@ -588,12 +588,12 @@ def choose_card(title, col, items, n, verdict, show_v):
 
 def choose_layer(canvas, t):
     if t_siapa <= t <= t_tapi3:
-        n = (t >= t_parking - 0.3) + (t >= t_pasang - 0.2) + (t >= T('kebanyakan', 115) - 0.1)
+        n = (t >= t_parking - 0.3) + (t >= t_pasang - 0.2) + (t >= T('kebanyakan', t_pasang) - 0.1)
         v = t >= t_evpatut
         img = cached(('ch1', n, v), lambda: choose_card('SIAPA PATUT PILIH EV?', EV, ['Ada parking sendiri', 'Boleh pasang pengecas', 'Kebanyakan perjalanan dalam bandar'], n, 'EV PATUT DIPERTIMBANGKAN', v))
         card_anim(canvas, img, t, t_siapa, t_tapi3, 200, CARD_X - 48)
     if t_tapi3 <= t <= t_kesim:
-        n = (t >= T('selalu', 122) - 0.1) + (t >= T('belum') - 0.1) + (t >= t_flex - 0.2)
+        n = (t >= T('selalu', t_tapi3) - 0.1) + (t >= T('belum') - 0.1) + (t >= t_flex - 0.2)
         v = t >= t_better
         img = cached(('ch2', n, v), lambda: choose_card('PETROL LEBIH SESUAI JIKA…', PET, ['Kerap perjalanan jauh', 'Belum ada kemudahan cas', 'Mahu fleksibiliti isi minyak'], n, 'BETTER AMBIL PETROL', v))
         card_anim(canvas, img, t, t_tapi3, t_kesim, 200, CARD_X - 48)
@@ -619,7 +619,7 @@ def concl_card(n):
 
 def concl_layer(canvas, t):
     if not (t_kesim <= t <= t_okcta): return
-    n = 1 + (t >= T('dan', 141.5) - 0.1) + (t >= t_kemampuan - 0.3)
+    n = 1 + (t >= T('dan', t_kesim) - 0.1) + (t >= t_kemampuan - 0.3)
     card_anim(canvas, cached(('cc', n), lambda: concl_card(n)), t, t_kesim, t_okcta, 200, CARD_X - 48)
 
 
@@ -675,7 +675,7 @@ def caption_layer(canvas, t, cy):
             ch = c; break
     if not ch: return
     f = mont(66, 900)
-    words = [w['w'].upper() for w in ch['words']]
+    words = [(w['w'][:-1] if w['w'].endswith('.') else w['w']).upper() for w in ch['words']]
     sp = text_size(f, ' ')[0] * 0.55 + 6
     ws = [text_size(f, w)[0] for w in words]
     total = sum(ws) + sp * (len(words) - 1)

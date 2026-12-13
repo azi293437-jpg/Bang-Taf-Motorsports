@@ -21,7 +21,7 @@ def build_words():
             w = dict(w='30 km', s=mid, e=nxt['e']); i += 1
         out.append(w)
         i += 1
-    fix = {'Okay,': 'OK,', 'pasar': 'pasaran', 'charge': 'cas', 'dibeli': 'diberi', 'Bantaf': 'Bang Taf', 'Sampai': 'sampai'}
+    fix = {'Okay,': 'OK,', 'Okey,': 'OK,', 'Okey': 'OK', 'Okay': 'OK', 'pasar': 'pasaran', 'charge': 'cas', 'dibeli': 'diberi', 'Bantaf': 'Bang Taf', 'Sampai': 'sampai', 'session': 'stesen', 'distance': 'distance', 'follow': 'follow,'}
     for w in out:
         w['w'] = fix.get(w['w'], w['w'])
     # tighten word ends (whisper ends can run into next word)
@@ -60,7 +60,7 @@ END_SPEECH = WORDS[-1]['e']
 
 KEYWORDS_EV = {'ev', 'elektrik', 'charging', 'station', 'pengecas', 'cas'}
 KEYWORDS_PET = {'petrol', 'minyak', 'stesen', 'pump'}
-KEYWORDS_Y = {'berbaloi', 'jimat', 'murah', 'betul', 'fakta', 'menarik', 'november', '2026', '3,798', '61,000', 'berkembang',
+KEYWORDS_Y = {'long', 'distance', 'berbaloi', 'jimat', 'murah', 'betul', 'fakta', 'menarik', 'november', '2026', '3,798', '61,000', 'berkembang',
               'utama', 'rumah', 'apartmen', 'awam', 'berbeza', 'parking', 'sendiri', 'bandar', 'pertimbangkan', 'jauh',
               'fleksibiliti', 'trend', 'kemampuan', 'kehidupan', 'komen', 'follow', 'like', 'share', 'kesimpulannya',
               'long-distance', '10', '30', 'semula', 'berubah', 'betul'}

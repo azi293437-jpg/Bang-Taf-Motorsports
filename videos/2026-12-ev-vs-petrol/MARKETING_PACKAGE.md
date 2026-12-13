@@ -1,6 +1,6 @@
 # BANG TAF — "EV vs Petrol: Mana Lebih Berbaloi di Malaysia?"
 
-**Deliverable:** `BANGTAF_EV_vs_Petrol_1080x1920_upload.mp4`: 9:16, 1080×1920, 30 fps, H.264 + AAC, about 2:52, loudness −14 LUFS. Subtitle file: `BANGTAF_EV_vs_Petrol_subtitles_BM.srt`.
+**Deliverable:** `BANGTAF_EV_vs_Petrol_1080x1920_upload.mp4`: 9:16, 1080×1920, 30 fps, H.264 + AAC, about 2:37, loudness −14 LUFS, suara + kesan bunyi sahaja (tiada muzik latar). Subtitle file: `BANGTAF_EV_vs_Petrol_subtitles_BM.srt`.
 
 ---
 
@@ -104,15 +104,17 @@ Bang Taf baca semua komen. Soalan pasal model Proton (EV, hibrid, petrol), komen
 ---
 
 ## 10. Log suntingan (kawalan kualiti)
-- 4:01 rakaman mentah → **2:49 ucapan + 3s outro**. Suara asal dikekalkan sepenuhnya, tiada voice-over baru.
+- 4:01 rakaman mentah → **2:34 ucapan + 3s outro**. Suara asal dikekalkan sepenuhnya, tiada voice-over baru.
 - Bahagian yang dibuang:
   - Ayat "53%" yang salah fakta.
   - Rakaman berulang "sampai satu tahap kita fikir…" + "kereta terbang, awesome 2020". Take pertama yang lebih lancar dikekalkan.
   - "EV memang boleh jimat" yang diulang dua kali.
-  - "lebih kurang dalam 10, 15 meter" (tersasul meter/kilometer). Kekal: "10 km, 30 km dah ada petrol pump".
-  - 45 jeda senyap dipendekkan kepada ~0.2–0.3s supaya masih bunyi semula jadi.
+  - Ayat tergantung "lebih kurang dalam 10, 15 meter… 10 km, 30 km dah ada tempat petrol pump". Sekarang: "atau mahukan fleksibiliti nak isi minyak, better korang ambil petrol."
+  - "Pilih" yang tersasul dua kali dalam "korang pilih… pilih yang mana". Sekarang: "korang pilih yang mana?"
+  - Filler "So," sebelum "jangan lupa follow".
+- Jeda senyap: semua jeda diketatkan dalam dua pusingan (lebih 90 jeda). Baki jeda ~0.12s dalam ayat dan ~0.2s di hujung ayat, supaya padat tapi masih bunyi semula jadi.
 - Watermark TikTok pada rakaman asal dibuang. Latar green screen diganti dengan set berjenama + B-roll daripada bahan marketing.
-- Audio: EQ suara, pengurangan bunyi bising, kompresor, muzik latar asal (tanpa hak cipta pihak ketiga) yang automatik merendah bila bercakap, kesan bunyi pada setiap grafik, loudness −14 LUFS.
-- Sari kata BM disegerakkan per perkataan, dengan ejaan dibetulkan (cth. "stesen minyak", "diberi pilihan", "Bang Taf").
+- Audio: EQ suara, pengurangan bunyi bising, kompresor, kesan bunyi pada setiap grafik, loudness −14 LUFS. **Tiada muzik latar** (ikut permintaan). Muzik trending boleh ditambah terus dalam app TikTok/IG jika mahu.
+- Sari kata BM dijana semula daripada audio akhir dan disegerakkan per perkataan, dengan ejaan dibetulkan (cth. "stesen minyak", "diberi pilihan", "Bang Taf").
 
 **Perhatian hak cipta:** Gambar B-roll (paultan.org, NSTP, PlugShare/siakap keli screenshot) adalah bahan pihak ketiga daripada folder marketing. Watermark sumber dikekalkan. Untuk iklan berbayar, gunakan gambar milik sendiri atau gambar rasmi Proton.
