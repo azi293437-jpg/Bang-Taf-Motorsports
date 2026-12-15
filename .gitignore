@@ -1,0 +1,8 @@
+node_modules/
+out/
+# large / personal media: kept out of the public repo
+*/audio/*.wav
+*/audio/vo/
+*/audio/stems/
+*/assets/stk/
+*/assets/stickers_sheet.png
