@@ -10,8 +10,9 @@
 ## Suara
 | Aset | Butiran |
 |---|---|
-| Voice-over | ElevenLabs, profil suara sedia ada **"Altaf Ai 95"** (cloned, ms-Malaysian), voice ID `yUsWnUaSp4Xrwa6w3M27`, model `eleven_multilingual_v2`. Tiada voice baharu dicipta, tiada voice lain digunakan. 341 kredit. |
-| Suntingan | Tempo ×0.94 (kelajuan sederhana), EQ kejelasan, kompresor ringan, jeda antara tip disusun semula. Kandungan skrip tidak diubah. |
+| Voice-over (versi semasa, beremosi) | ElevenLabs, profil suara sedia ada **"Altaf Ai 95"** (cloned, ms-Malaysian), voice ID `yUsWnUaSp4Xrwa6w3M27`, model `eleven_v4` dengan tag emosi: [excited] hook, [serious]/[confidently] Tip 1, [cautiously] Tip 2, [urgently] Tip 3, [concerned] Tip 4, [warmly] Tip 5, [sincerely] penutup, [happy] sign-off. Tiada voice baharu dicipta. 399 kredit. |
+| Voice-over (backup, versi pertama) | Suara sama, model `eleven_multilingual_v2`, delivery lebih mendatar: `voiceover/backup_versi_lama_mendatar/`. 341 kredit. |
+| Suntingan | Tempo ×0.94 (kelajuan sederhana), EQ kejelasan, kompresor ringan, jeda antara tip disusun semula. Perkataan skrip tidak diubah (hanya "JANGAN" ditekankan dalam Tip 3). |
 
 ## Visual yang dijana (kod, bebas hak cipta)
 Semua B-roll ialah **motion graphics ilustrasi yang dilukis sendiri dalam kod** (`src/film.js`), bukan stock footage:

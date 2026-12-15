@@ -1,7 +1,8 @@
 """Build the timeline + full soundtrack for the BANG TAF flood-safety reel.
 
-Inputs : audio/vo_altaf_ai_95_raw.mp3  (ElevenLabs, voice "Altaf Ai 95")
-         audio/vo_words_raw.json       (ElevenLabs word timestamps)
+Inputs : audio/vo_altaf_ai_95_v4_emotive_raw.mp3  (ElevenLabs eleven_v4 + emotion tags, voice "Altaf Ai 95")
+         audio/vo_words_v4_emotive_raw.json       (ElevenLabs word timestamps)
+         (previous flat take: VO_RAW=vo_altaf_ai_95_raw.mp3 VO_WORDS=vo_words_raw.json)
 Outputs: build/timeline.js   (window.TL: scene + word + subtitle timing for the film)
          build/subtitles.srt
          build/vo_timeline.wav (voice only, placed on the final timeline)
@@ -21,11 +22,21 @@ ROOT = Path(__file__).resolve().parent.parent
 AUD, BUILD = ROOT / "audio", ROOT / "build"
 BUILD.mkdir(exist_ok=True)
 SR = 48000
-TEMPO = 0.94  # slow the VO slightly -> "moderate speaking speed"
 RNG = np.random.default_rng(7)
+import os
+LEAD, GAPS, TAIL = 0.35, [0.7, 0.75, 0.8, 0.8, 0.8, 1.0], 2.7
 
 # ---------------------------------------------------------------- voice
-raw = AUD / "vo_altaf_ai_95_raw.mp3"
+raw = AUD / os.environ.get("VO_RAW", "vo_altaf_ai_95_v4_emotive_raw.mp3")
+words_raw = json.load(open(AUD / os.environ.get("VO_WORDS", "vo_words_v4_emotive_raw.json")))
+# drop audio tags / lone punctuation that some models return as tokens
+words_raw = [w for w in words_raw if not w[0].startswith("[") and any(ch.isalpha() for ch in w[0])]
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(raw)],
+                           capture_output=True, text=True).stdout)
+# pace: slow slightly (x0.94) when there is room, never past 59.4 s total
+fixed = LEAD + sum(GAPS) + TAIL
+TEMPO = float(os.environ.get("VO_TEMPO", 0)) or min(1.06, max(0.94, (words_raw[-1][2] + 0.1) / (59.4 - fixed)))
+print(f"VO {raw.name}: {dur:.2f}s, tempo x{TEMPO:.3f}")
 tempo_wav = BUILD / "vo_tempo.wav"
 subprocess.run([
     "ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
@@ -48,12 +59,15 @@ def write_wav(p, x, ch=1):
 
 
 vo = read_wav(tempo_wav)
-words_raw = json.load(open(AUD / "vo_words_raw.json"))
 
-# segment boundaries in the ORIGINAL VO (cut inside the pauses between sections)
-BOUNDS = [0.0, 4.697, 8.15, 12.115, 20.63, 32.335, 40.06, words_raw[-1][2] + 0.03]
+# segment boundaries in the ORIGINAL VO: cut in the middle of the pause before each section's first word
+STARTERS = ["pertama", "kedua", "ketiga", "keempat", "kelima", "ingat"]
+BOUNDS = [0.0]
+for kw in STARTERS:
+    i = next(j for j, w in enumerate(words_raw) if w[0].lower().strip(",.!?…") == kw and words_raw[j][1] > BOUNDS[-1])
+    BOUNDS.append(round((words_raw[i - 1][2] + words_raw[i][1]) / 2, 3))
+BOUNDS.append(words_raw[-1][2] + 0.12)  # slicing clamps to the audio length
 SEG_NAMES = ["hook", "tip1", "tip2", "tip3", "tip4", "tip5", "close"]
-LEAD, GAPS, TAIL = 0.35, [0.55, 0.55, 0.6, 0.6, 0.6, 0.8], 2.7
 
 segs, t = [], LEAD
 for k in range(7):
@@ -118,7 +132,8 @@ if cur:
 # 2) merge a short clause into the next one of the same segment when it fits
 merged = []
 for c in clauses:
-    if merged and merged[-1][-1]["w"][-1] not in ".!?" and merged[-1][-1]["seg"] == c[0]["seg"] \
+    if merged and (merged[-1][-1]["w"][-1] not in ".!?" or merged[-1][-1]["w"].endswith("...")) \
+            and merged[-1][-1]["seg"] == c[0]["seg"] \
             and len(txt(merged[-1] + c)) <= MAXC and (len(txt(merged[-1])) < 12 or len(txt(c)) < 12):
         merged[-1] = merged[-1] + c
     else:
@@ -132,6 +147,8 @@ for c in merged:
         continue
     best = None
     for k in range(2, len(c) - 1):
+        if c[k - 1]["w"].lower() in ("pusat", "jalan") and c[k]["w"].lower().strip(",.!?") in ("servis", "lain", "banjir"):
+            continue  # keep word pairs together
         a, b = c[:k], c[k:]
         sc = max(len(txt(a)), len(txt(b)))
         if best is None or sc < best[0]:
@@ -332,7 +349,7 @@ def thunder(dur, seed):
 
 
 place(sfx, thunder(3.2, 1), 0.0, 0.55)
-place(sfx, thunder(2.6, 2), sc["tip4"]["start"] + 0.2, 0.30)
+place(sfx, thunder(2.6, 2), sc["tip4"]["vo0"] + 0.75, 0.16)  # rolls in after "Keempat"
 
 
 def whoosh(dur=0.5, f0=300, f1=4000):
@@ -406,7 +423,7 @@ place(sfx, pop(700, 1100, 0.14), cu["hook_presenter"], 0.25)
 for s in scenes[1:]:
     w = whoosh(0.55)
     place(sfx, w, s["start"] - 0.30, 0.35)
-    place(sfx, impact(0.9, 60), s["start"] + 0.22, 0.30)
+    place(sfx, impact(0.9, 60), s["start"] - 0.02, 0.22)  # on the cut, clear of the first word
 # tip specifics
 place(sfx, pop(500, 900), cu["t1_gauge"], 0.20)
 place(sfx, pop(900, 500), cu["t1_q"], 0.25)
@@ -414,7 +431,7 @@ place(sfx, whoosh(0.4, 200, 2000), cu["t2_current"] - 0.2, 0.25)
 place(sfx, bell(1568, 0.8), cu["t2_route"], 0.16)
 place(sfx, alarm(3, 988, 740), cu["t3_mati"], 0.13)
 place(sfx, impact(1.6, 42), cu["t3_nostart"], 0.55)
-place(sfx, impact(1.0, 50), cu["t3_damage"], 0.35)
+place(sfx, impact(1.0, 50), cu["t3_damage"] - 0.05, 0.16)
 place(sfx, pop(600, 1200), cu["t4_out"], 0.2)
 for k in range(3):
     place(sfx, dtmf9(), cu["t4_999"] + 0.05 + k * 0.2, 0.16)
@@ -476,7 +493,7 @@ venv = lp(np.abs(vo_tl), 6)
 venv = venv / (venv.max() + 1e-9)
 duck = 1 - 0.55 * np.clip(venv * 4, 0, 1)
 mus *= duck
-amb *= 1 - 0.35 * np.clip(venv * 4, 0, 1)
+amb *= 1 - 0.6 * np.clip(venv * 4, 0, 1)
 
 # ---------------------------------------------------------------- mix + master
 

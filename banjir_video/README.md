@@ -1,13 +1,14 @@
 # BANG TAF EDUCATION: Apa Perlu Buat Kalau Kereta Masuk Banjir?
 
-Video pendidikan 9:16 (1080×1920, 30 fps, 57 s) untuk TikTok & Facebook Reels.
+Video pendidikan 9:16 (1080×1920, 30 fps, 53.5 s) untuk TikTok & Facebook Reels.
 
 ## Deliverables (`deliverables/`)
 | Fail | Keterangan |
 |---|---|
-| `BANGTAF_Banjir_Final_1080x1920.mp4` | Video akhir: H.264 + AAC 256k, −14 LUFS, 57.07 s |
-| `voiceover/ALTAF_AI_95_voiceover_ORIGINAL_ElevenLabs.mp3` | Voice-over asal dari ElevenLabs (suara "Altaf Ai 95") |
-| `voiceover/ALTAF_AI_95_voiceover_TIMED_to_video.(mp3,wav)` | Voice-over yang sudah disusun ikut timeline video (tanpa muzik) |
+| `BANGTAF_Banjir_Final_1080x1920.mp4` | Video akhir: H.264 + AAC 256k, −14 LUFS, 53.47 s, suara beremosi |
+| `voiceover/ALTAF_AI_95_voiceover_BEREMOSI_ORIGINAL_ElevenLabs.mp3` | Voice-over asal dari ElevenLabs (suara "Altaf Ai 95", eleven_v4 + tag emosi) |
+| `voiceover/ALTAF_AI_95_voiceover_BEREMOSI_TIMED_to_video.mp3` | Voice-over yang sudah disusun ikut timeline video (tanpa muzik) |
+| `voiceover/backup_versi_lama_mendatar/` | Voice-over versi pertama (lebih mendatar) |
 | `BANGTAF_Banjir_Subtitles_BM.srt` | Subtitle Bahasa Melayu, maksimum 2 baris |
 | `BANGTAF_Banjir_Cover_1080x1920.png` | Cover TikTok 9:16 |
 | `CAPTION_TikTok_Facebook.md` | Caption + hashtag |
@@ -17,13 +18,15 @@ Video pendidikan 9:16 (1080×1920, 30 fps, 57 s) untuk TikTok & Facebook Reels.
 ## Timeline
 | Masa | Bahagian | Paparan |
 |---|---|---|
-| 0:00–0:05.6 | HOOK | KERETA MASUK BANJIR? |
-| 0:05.6–0:09.8 | TIP 1 | JANGAN REDAH AIR! + tolok kedalaman |
-| 0:09.8–0:14.7 | TIP 2 | AWAS ARUS DERAS! + peta jalan alternatif |
-| 0:14.7–0:24.3 | TIP 3 (penekanan utama) | ENJIN MATI? JANGAN RESTART! |
-| 0:24.3–0:37.4 | TIP 4 | NYAWA LEBIH PENTING! + 999 |
-| 0:37.4–0:46.4 | TIP 5 | JANGAN TERUS START! → PANGGIL TOWING! + senarai semak |
-| 0:46.4–0:57.1 | PENUTUP | Kereta boleh dibaiki, nyawa tak boleh diganti + SAVE & SHARE |
+| 0:00–0:06.3 | HOOK | KERETA MASUK BANJIR? |
+| 0:06.3–0:10.7 | TIP 1 | JANGAN REDAH AIR! + tolok kedalaman |
+| 0:10.7–0:15.9 | TIP 2 | AWAS ARUS DERAS! + peta jalan alternatif |
+| 0:15.9–0:24.6 | TIP 3 (penekanan utama) | ENJIN MATI? JANGAN RESTART! |
+| 0:24.6–0:34.4 | TIP 4 | NYAWA LEBIH PENTING! + 999 |
+| 0:34.4–0:42.9 | TIP 5 | JANGAN TERUS START! → PANGGIL TOWING! + senarai semak |
+| 0:42.9–0:53.5 | PENUTUP | Kereta boleh dibaiki, nyawa tak boleh diganti + SAVE & SHARE |
+
+Untuk kembali ke suara versi pertama: `VO_RAW=vo_altaf_ai_95_raw.mp3 VO_WORDS=vo_words_raw.json python3 src/build_audio.py`, kemudian render semula.
 
 ## Bina semula
 ```bash
