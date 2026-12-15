@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>BANG TAF EDUCATION – Kereta Masuk Banjir</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("../assets/fonts/anton.woff2") format("woff2"); }
+  @font-face { font-family: "InterX"; font-weight: 600; src: url("../assets/fonts/inter-600.woff2") format("woff2"); }
+  @font-face { font-family: "InterX"; font-weight: 800; src: url("../assets/fonts/inter-800.woff2") format("woff2"); }
+  @font-face { font-family: "InterX"; font-weight: 900; src: url("../assets/fonts/inter-900.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  /* preload the faces so canvas can use them */
+  .pre { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<span class="pre" style="font-family:Anton">A</span>
+<span class="pre" style="font-family:InterX;font-weight:600">A</span>
+<span class="pre" style="font-family:InterX;font-weight:800">A</span>
+<span class="pre" style="font-family:InterX;font-weight:900">A</span>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../build/timeline.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
