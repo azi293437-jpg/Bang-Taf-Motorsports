@@ -15,7 +15,6 @@ const DF = (s) => `400 ${Math.round(s)}px Display`;
 const UIF = (s, w = 800) => `${w} ${Math.round(s)}px UI`;
 const UII = (s) => `italic 900 ${Math.round(s)}px UI`;
 const VO_OFF = 0.3;
-const WHATSAPP = '01X-XXX XXXX';   // TODO: nombor WhatsApp Bang Taf
 const DISCLAIMER = '*Tertakluk kepada kelulusan pihak bank.';
 
 const sp = (t, t0, cfg = SPRING.bouncy) => M.spring(t - t0, cfg);
@@ -24,42 +23,41 @@ const B = (s) => s / 0.5;
 // ------------------------------------------------------------------ script phrases (key, start s, end s, text)
 // Placeholder times (estimated read). retime() moves them onto the recorded VO.
 const PHRASES = [
-  ['gaji', 0.3, 2.2, 'Gaji bersih seribu lima ratus,'],
-  ['keretaBaru', 2.3, 4.6, 'boleh ke pakai kereta baru sendiri?'],
-  ['boleh', 4.9, 5.9, 'Boleh, bang.'],
-  ['saga', 6.3, 7.2, 'Saga MC3.'],
-  ['varian', 7.4, 9.2, 'Varian Standard dengan Executive'],
-  ['pinjaman', 9.2, 10.9, 'boleh mohon pinjaman penuh.'],
-  ['deposit', 11.1, 13.0, 'Tak payah pening kumpul deposit.'],
-  ['kenapa', 13.6, 14.6, 'Kenapa Saga?'],
-  ['enjin', 14.8, 16.8, 'Enjin 1.5 i-GT baru,'],
-  ['rantai', 16.9, 18.2, 'guna rantai timing.'],
-  ['belt', 18.4, 20.4, 'Tak payah risau tukar timing belt.'],
-  ['gearbox', 21.0, 23.1, 'Gearbox automatik empat kelajuan,'],
-  ['aisin', 23.2, 24.2, 'buatan Aisin.'],
-  ['teruji', 24.4, 26.0, 'Teknologi dah lama teruji,'],
-  ['murah', 26.1, 27.3, 'servis pun murah.'],
-  ['exec', 27.9, 30.8, 'Ambil Executive, dapat skrin sentuh sembilan inci,'],
-  ['carplay', 31.0, 33.6, 'Apple CarPlay dan Android Auto tanpa wayar,'],
-  ['kamera', 33.7, 35.0, 'siap kamera undur.'],
-  ['selamat', 35.6, 37.6, 'Nak lebih selamat? Saga Premium.'],
-  ['airbag', 37.8, 38.9, 'Enam beg udara,'],
-  ['aeb', 39.0, 40.5, 'brek kecemasan automatik,'],
-  ['blind', 40.6, 42.0, 'dan amaran titik buta.'],
-  ['dep2500', 42.3, 44.0, 'Deposit dua ribu lima ratus,'],
-  ['ansuran', 44.1, 47.0, 'ansuran dari lima ratus sembilan puluh sembilan sebulan.'],
-  ['sesuai', 47.6, 49.2, 'Sesuai untuk kereta pertama,'],
-  ['kerja', 49.3, 50.2, 'kerja harian,'],
-  ['keluarga', 50.3, 51.2, 'atau keluarga.'],
-  ['waranti', 51.4, 52.8, 'Waranti lima tahun.'],
-  ['layak', 53.4, 55.0, 'Nak tahu kau layak ke tak?'],
-  ['butang', 55.1, 56.5, 'Tekan butang kat bawah,'],
-  ['whatsapp', 56.6, 58.4, 'atau WhatsApp Bang Taf terus.'],
+  ['gaji', 0.3, 2.8, 'Gaji bersih RM1,500,'],
+  ['keretaBaru', 3.7, 6.2, 'boleh ke pakai kereta baru sendiri?'],
+  ['boleh', 7.0, 7.9, 'Boleh bang.'],
+  ['saga', 8.7, 9.8, 'Saga MC3.'],
+  ['varian', 10.1, 11.7, 'Varian Standard dengan Executive'],
+  ['pinjaman', 11.7, 13.8, 'boleh mohon pinjaman penuh,'],
+  ['deposit', 14.3, 16.7, 'tak payah pening nak kumpul deposit.'],
+  ['kenapa', 17.0, 17.9, 'Kenapa Saga?'],
+  ['enjin', 18.8, 22.0, 'Enjin 1.5 i-GT baru'],
+  ['rantai', 22.0, 24.1, 'guna rantai timing,'],
+  ['belt', 24.6, 27.1, 'tak payah risau nak tukar timing belt.'],
+  ['gearbox', 27.9, 30.4, 'Gear automatik 4 kelajuan,'],
+  ['aisin', 30.7, 32.1, 'buatan Aisin.'],
+  ['teruji', 32.5, 34.1, 'Teknologi dah lama teruji,'],
+  ['murah', 34.5, 35.8, 'servis pun murah.'],
+  ['exec', 36.3, 40.1, 'Ambil Executive, dapat skrin penuh 9 inci,'],
+  ['carplay', 40.7, 43.3, 'Apple CarPlay, Android Auto, tanpa wayar,'],
+  ['kamera', 43.7, 45.4, 'siap kamera reverse.'],
+  ['selamat', 46.1, 48.4, 'Nak lebih selamat? Saga Premium.'],
+  ['airbag', 48.4, 49.6, '6 airbag,'],
+  ['aeb', 50.0, 51.4, 'brek kecemasan automatik'],
+  ['blind', 51.4, 53.5, 'dan amaran titik blind spot.'],
+  ['dep2500', 54.3, 56.4, 'Deposit RM2,500,'],
+  ['ansuran', 56.4, 61.7, 'ansuran dari RM599 sebulan.'],
+  ['sesuai', 62.9, 64.6, 'Sesuai untuk kereta pertama,'],
+  ['kerja', 65.2, 66.0, 'kerja harian'],
+  ['keluarga', 66.0, 67.0, 'atau keluarga.'],
+  ['waranti', 67.0, 68.8, 'Waranti 5 tahun.'],
+  ['layak', 69.7, 71.2, 'Nak tahu layak ke tak?'],
+  ['butang', 71.6, 72.9, 'Tekan butang di bawah.'],
 ];
 const T = {};          // phrase key -> start (film s)
 const TE = {};         // phrase key -> end
 PHRASES.forEach(([k, s, e]) => { T[k] = s; TE[k] = e; });
-let END = 60;
+let END = 75.1;
 
 // ------------------------------------------------------------------ scenes (start keys)
 const SCENES = [
@@ -81,8 +79,8 @@ const LABELS = {
   model: [['pinjaman', 0.3, 0, 'PINJAMAN PENUH*', 'ok'], ['deposit', 0.4, 1, 'PENING KUMPUL DEPOSIT? TAK PAYAH', 'info']],
   enjin: [['enjin', 0.5, 0, 'ENJIN 1.5L i-GT BARU', 'info'], ['rantai', 0.3, 1, 'GUNA RANTAI TIMING', 'ok'], ['belt', 0.5, 2, 'TIADA TUKAR TIMING BELT', 'ok']],
   gear: [['aisin', 0.2, 0, 'BUATAN AISIN', 'info'], ['teruji', 0.4, 1, 'TEKNOLOGI TERUJI', 'ok'], ['murah', 0.2, 2, 'SERVIS PUN MURAH', 'ok']],
-  exec: [['exec', 1.4, 0, 'SKRIN SENTUH 9 INCI', 'info'], ['carplay', 0.4, 1, 'CARPLAY + ANDROID AUTO TANPA WAYAR', 'ok'], ['kamera', 0.2, 2, 'KAMERA UNDUR', 'ok']],
-  premium: [['airbag', 0.2, 0, '6 BEG UDARA', 'ok'], ['aeb', 0.2, 1, 'BREK KECEMASAN AUTOMATIK (AEB)', 'ok'], ['blind', 0.3, 2, 'AMARAN TITIK BUTA', 'ok']],
+  exec: [['exec', 1.4, 0, 'SKRIN 9 INCI', 'info'], ['carplay', 0.4, 1, 'CARPLAY + ANDROID AUTO TANPA WAYAR', 'ok'], ['kamera', 0.2, 2, 'KAMERA REVERSE', 'ok']],
+  premium: [['airbag', 0.2, 0, '6 BEG UDARA', 'ok'], ['aeb', 0.2, 1, 'BREK KECEMASAN AUTOMATIK (AEB)', 'ok'], ['blind', 0.3, 2, 'AMARAN BLIND SPOT', 'ok']],
 };
 
 const POSES = [
@@ -95,7 +93,7 @@ const POSES = [
 const KEY = new Set(['bersih', 'seribu', 'lima', 'ratus', 'baru', 'sendiri', 'boleh', 'saga', 'mc3', 'standard', 'executive',
   'pinjaman', 'penuh', 'deposit', '1.5', 'i-gt', 'rantai', 'timing', 'belt', 'automatik', 'empat', 'aisin', 'teruji', 'murah',
   'sembilan', 'inci', 'carplay', 'android', 'wayar', 'kamera', 'undur', 'selamat', 'premium', 'enam', 'kecemasan', 'buta',
-  'ribu', 'sembilan', 'sebulan', 'pertama', 'kerja', 'keluarga', 'waranti', 'tahun', 'layak', 'butang', 'whatsapp']);
+  'ribu', 'sembilan', 'sebulan', 'pertama', 'kerja', 'keluarga', 'waranti', 'tahun', 'layak', 'butang', 'rm1500', 'rm2500', 'rm599', 'airbag', 'blind', 'spot', '9', '6', '4', 'gear', 'skrin', 'reverse', 'tekan']);
 
 // ------------------------------------------------------------------ captions + VO retime
 let CHUNKS = [];
@@ -158,7 +156,6 @@ function buildHits() {
   hit(T.ansuran + 0.3, 'ansuran count', 'coins');
   hit(T.waranti + 0.1, 'waranti badge', 'bell', { pitch: 'D6' });
   hit(T.butang + 0.1, 'button', 'impact');
-  hit(T.whatsapp + 0.3, 'whatsapp', 'bell', { pitch: 'G6' });
 }
 
 // ------------------------------------------------------------------ backdrop: blueprint grid
@@ -448,6 +445,17 @@ function sceneExec(ctx, t) {
   ctx.save(); rrect(ctx, x, y, w, h, 18); ctx.clip();
   ctx.fillStyle = '#05070c'; ctx.fillRect(x, y, w, h);
   const camOn = E.outCubic(prog(t, T.kamera, T.kamera + 0.4));
+  // screen wakes on "skrin": lit display with a big 9-inch readout, until the CarPlay tiles take over
+  const wake = E.outCubic(prog(t, T.exec + 1.1, T.exec + 1.5)) * (1 - E.outCubic(prog(t, T.carplay, T.carplay + 0.35)));
+  if (wake > 0) {
+    ctx.globalAlpha = wake;
+    const gw = ctx.createLinearGradient(x, y, x + w, y + h); gw.addColorStop(0, '#0E3A8C'); gw.addColorStop(1, '#071A40');
+    ctx.fillStyle = gw; ctx.fillRect(x, y, w, h);
+    ctx.font = DF(200); ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.fillText('9"', x + w / 2 - 70, y + h / 2 + 72);
+    ctx.font = DF(70); ctx.fillStyle = C.yellow; ctx.fillText('SKRIN', x + w / 2 + 130, y + h / 2 - 10);
+    ctx.font = DF(70); ctx.fillStyle = C.white; ctx.fillText('INCI', x + w / 2 + 130, y + h / 2 + 62);
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
   // home screen with app tiles
   const tiles = ['#34C759', '#0A84FF', '#FF9F0A', '#FF375F', '#5E5CE6', '#64D2FF', '#FFD60A', '#BF5AF2'];
   tiles.forEach((c, i) => {
@@ -575,30 +583,43 @@ function sceneSesuai(ctx, t) {
   }
 }
 
+function blueBag(ctx, x, y, sc, t) {
+  // TikTok-style blue shopping bag (the link/anchor button under the video)
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const ring = (t * 1.2) % 1;
+  ctx.globalAlpha = (1 - ring) * 0.55; ctx.strokeStyle = '#4C8DFF'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(0, 10, 110 + ring * 70, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.arc(0, 10, 112, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.lineWidth = 13; ctx.strokeStyle = '#1F6BFF'; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -22, 30, Math.PI, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-58, -22); ctx.lineTo(58, -22); ctx.lineTo(66, 62); ctx.quadraticCurveTo(66, 70, 58, 70);
+  ctx.lineTo(-58, 70); ctx.quadraticCurveTo(-66, 70, -66, 62); ctx.closePath(); ctx.fillStyle = '#1F6BFF'; ctx.fill();
+  ctx.beginPath(); ctx.arc(-26, 2, 6, 0, TAU); ctx.arc(26, 2, 6, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 4, 26, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.restore(); ctx.lineCap = 'butt';
+}
+
 function sceneCta(ctx, t, IMG) {
   const k = sp(t, T.layak - 0.1, SPRING.gentle);
-  car(ctx, IMG, 540, 600, 700 * lerp(0.85, 1, k), { glow: k });
-  const bk = sp(t, T.butang, { stiffness: 380, damping: 16 });
-  if (bk > 0) {
-    const pulse = 1 + 0.03 * Math.sin((t - T.butang) * 6);
-    ctx.save(); ctx.translate(540, 830); ctx.scale(bk * pulse, bk * pulse);
-    rrect(ctx, -300, -62, 600, 124, 28); ctx.fillStyle = C.green; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
-    ctx.font = DF(66); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SEMAK KELAYAKAN', 0, 4);
+  car(ctx, IMG, 540, 560, 640 * lerp(0.85, 1, k), { glow: k });
+  // blue bag pops as "tekan" lands
+  const bk = sp(t, T.layak + 0.7, { stiffness: 380, damping: 16 });
+  if (bk > 0) blueBag(ctx, 650, 840, bk * (1 + 0.04 * Math.sin((t - T.layak) * 6)), t);
+  const pk = sp(t, T.butang + 0.25, SPRING.bouncy);
+  if (pk > 0) {
+    ctx.save(); ctx.translate(650, 1035); ctx.scale(pk, pk);
+    rrect(ctx, -250, -58, 500, 116, 58); ctx.fillStyle = '#1F6BFF'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.font = DF(68); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TEKAN BEG BIRU', 0, 4);
     ctx.restore(); ctx.textBaseline = 'alphabetic';
-    // arrow down to the platform button
-    const ay = 920 + 14 * Math.sin(t * 6);
-    ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(510, ay); ctx.lineTo(570, ay); ctx.lineTo(540, ay + 40); ctx.fill();
-    ctx.font = UIF(28); ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.fillText('TEKAN BUTANG DI BAWAH', 540, ay + 80); ctx.textAlign = 'left';
   }
-  const wk = sp(t, T.whatsapp + 0.2, SPRING.bouncy);
-  if (wk > 0) {
-    ctx.save(); ctx.translate(680, 1080); ctx.scale(wk, wk);
-    rrect(ctx, -230, -44, 460, 88, 44); ctx.fillStyle = '#0B2E1A'; ctx.fill(); ctx.strokeStyle = C.green; ctx.lineWidth = 4; ctx.stroke();
-    ctx.beginPath(); ctx.arc(-182, 0, 28, 0, TAU); ctx.fillStyle = C.green; ctx.fill();
-    ctx.font = DF(26); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WA', -182, 2);
-    ctx.font = DF(44); ctx.textAlign = 'left'; ctx.fillText(WHATSAPP, -138, 3);
-    ctx.restore(); ctx.textBaseline = 'alphabetic';
-    ctx.font = UIF(22); ctx.fillStyle = C.grey; ctx.textAlign = 'center'; ctx.fillText(DISCLAIMER, 690, 1160); ctx.textAlign = 'left';
+  const ak = sp(t, T.butang + 0.6, SPRING.gentle);
+  if (ak > 0) {
+    ctx.globalAlpha = clamp(ak, 0, 1);
+    ctx.font = UIF(30); ctx.fillStyle = C.yellow; ctx.textAlign = 'center'; ctx.fillText('SEMAK KELAYAKAN ANDA', 650, 1142);
+    const ay = 1170 + 16 * Math.abs(Math.sin(t * 4.5));
+    ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.moveTo(612, ay); ctx.lineTo(688, ay); ctx.lineTo(650, ay + 52); ctx.fill();
+    ctx.font = UIF(22); ctx.fillStyle = C.grey; ctx.fillText(DISCLAIMER, 650, 1270); ctx.textAlign = 'left';
+    ctx.globalAlpha = 1;
   }
 }
 

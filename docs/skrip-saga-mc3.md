@@ -39,8 +39,8 @@ Sesuai untuk kereta pertama, kerja harian, atau keluarga.
 Waranti lima tahun.
 
 **8. CTA**
-Nak tahu kau layak ke tak? Tekan butang kat bawah,
-atau WhatsApp Bang Taf terus.
+Nak tahu kau layak ke tak? Tekan butang kat bawah.
+(Skrin: TEKAN BEG BIRU, tanpa WhatsApp. Line WhatsApp dalam rakaman dipotong.)
 
 ## Cara rakam (telefon pun cukup)
 
@@ -51,6 +51,6 @@ atau WhatsApp Bang Taf terus.
 
 ## Caption TikTok (cadangan)
 
-Gaji RM1,500 nak kereta baru? Saga MC3 boleh 😎 Pinjaman penuh untuk Standard & Executive. Tekan butang / WhatsApp Bang Taf untuk semak kelayakan.
+Gaji RM1,500 nak kereta baru? Saga MC3 boleh 😎 Pinjaman penuh untuk Standard & Executive. Tekan beg biru untuk semak kelayakan 💙
 *Tertakluk kepada kelulusan pihak bank.
 #BangTafMotorsports #SagaMC3 #Proton #KeretaPertama #ProtonSaga
