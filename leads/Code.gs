@@ -7,8 +7,12 @@ const COLS = ['Tarikh', 'Status', 'Keutamaan', 'Nama', 'Telefon', 'WhatsApp', 'M
   'Gaji kasar', 'Kerja', 'Trade-in', 'Bila nak', 'Follow-up Seterusnya', 'Catatan', 'Sumber', 'Kempen', 'Persetujuan', 'ID'];
 const STATUS = ['Baru', 'Dah WhatsApp', 'Tunggu dokumen', 'Submit bank', 'Lulus', 'Booking', 'Delivered', 'Tak layak', 'Senyap'];
 
-/** Jalankan sekali selepas tampal kod. */
+/** Jalankan sekali untuk beri kebenaran. Kalau tab belum ada, ia dibuat dan diformat. */
 function setup() {
+  MailApp.getRemainingDailyQuota(); // minta kebenaran emel sekarang, bukan masa lead pertama masuk
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetTimeZone('Asia/Kuala_Lumpur'); ss.setSpreadsheetLocale('en_GB'); // tarikh hari/bulan/tahun
+  if (ss.getSheetByName(TAB)) return;
   const sh = sheet_(), n = sh.getMaxRows() - 1, st = COLS.indexOf('Status') + 1, fu = COLS.indexOf('Follow-up Seterusnya') + 1;
   sh.getRange(2, st, n).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).build());
   sh.getRange(2, 1, n).setNumberFormat('dd/mm/yyyy hh:mm');
@@ -20,7 +24,6 @@ function setup() {
       .setBackground('#f8c9c4').setRanges([sh.getRange(2, 1, n, COLS.length)]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Baru').setBackground('#ffe680').setRanges([sh.getRange(2, st, n)]).build()
   ]);
-  MailApp.getRemainingDailyQuota(); // minta kebenaran emel sekarang, bukan masa lead pertama masuk
 }
 
 function doPost(e) {
@@ -43,9 +46,9 @@ function doPost(e) {
         put_(sh, row, { 'Gaji kasar': d.gaji, 'Kerja': d.kerja, 'Trade-in': d.trade, 'Bila nak': d.bila, 'Keutamaan': priority_(d) });
       } else if (!row) { // hantar dua kali tidak buat baris berganda
         const now = new Date(), v = {
-          'Tarikh': now, 'Status': 'Baru', 'Keutamaan': 'Belum lengkap', 'Nama': clean_(d.nama), 'Telefon': "'" + d.telefon,
+          'Tarikh': now, 'Status': 'Baru', 'Keutamaan': 'Belum lengkap', 'Nama': clean_(d.nama), 'Telefon': d.telefon,
           'WhatsApp': 'https://wa.me/' + d.telefon, 'Model': clean_(d.model), 'Varian': clean_(d.varian), 'Warna': clean_(d.warna),
-          'Ansuran': clean_(d.ansuran), 'Kiraan': clean_(d.kiraan), 'Follow-up Seterusnya': new Date(now.getFullYear(), now.getMonth(), now.getDate()),
+          'Ansuran': clean_(d.ansuran), 'Kiraan': clean_(d.kiraan), 'Follow-up Seterusnya': now,
           'Sumber': clean_(d.sumber), 'Kempen': clean_(d.kempen), 'Persetujuan': 'Ya', 'ID': d.id
         };
         sh.appendRow(COLS.map(c => v[c] === undefined ? '' : v[c]));
