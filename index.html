@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bang Taf Motorsports</title>
+<meta name="description" content="Bang Taf Motorsports: servis dan upgrade untuk kereta Proton. Pilih model, pilih kerja dan hantar tempahan.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#utama">Terus ke kandungan</a>
+<header>
+  <a class="brand" href="#utama">Bang Taf Motorsports</a>
+  <nav aria-label="Menu utama"><a href="#servis">Servis</a><a href="#cara">Cara kerja</a><a href="#hubungi">Hubungi</a></nav>
+</header>
+<main id="utama">
+  <section class="hero">
+    <div class="intro">
+      <h1>Servis dan upgrade untuk Proton</h1>
+      <div>
+        <p>Pilih kereta kau, beritahu apa yang perlu dibuat, dan hantar tempahan kepada bengkel.</p>
+        <a class="btn" href="#tempah">Tempah untuk <span data-model>S70</span></a>
+      </div>
+    </div>
+    <div class="stage">
+      <p class="ghost" data-model aria-hidden="true">S70</p>
+      <svg id="car" viewBox="0 0 800 250" role="img" aria-label="Ilustrasi kereta"></svg>
+    </div>
+    <div class="models" id="models" role="group" aria-label="Pilih model"></div>
+  </section>
+
+  <section class="band" id="servis">
+    <h2>Apa yang boleh dibuat</h2>
+    <p class="note">Senarai draf, tertakluk kepada pengesahan bengkel.</p>
+    <div class="services" id="services"></div>
+  </section>
+
+  <section class="band steps" id="cara">
+    <h2>Dari tempahan sampai siap</h2>
+    <ol>
+      <li><h3>Hantar tempahan</h3><p>Nyatakan model, kerja dan tarikh yang sesuai.</p></li>
+      <li><h3>Kereta diperiksa</h3><p>Bengkel tengok keadaan sebenar dan terangkan kerja serta kos.</p></li>
+      <li><h3>Kau setuju, baru mula</h3><p>Kerja dibuat selepas kau sahkan. Ambil kereta bila siap.</p></li>
+    </ol>
+  </section>
+
+  <section class="band book" id="tempah">
+    <div>
+      <h2>Buat tempahan</h2>
+      <p>Isi borang ini dan mesej WhatsApp akan disediakan untuk kau semak sebelum hantar.</p>
+    </div>
+    <form id="form">
+      <label for="nama">Nama<input id="nama" autocomplete="name" required></label>
+      <label for="model">Model<select id="model"></select></label>
+      <label for="kerja">Kerja<select id="kerja"></select></label>
+      <label for="tarikh">Tarikh pilihan<input id="tarikh" type="date" required></label>
+      <label class="wide" for="nota">Catatan (pilihan)<textarea id="nota" rows="3"></textarea></label>
+      <button class="btn wide">Sediakan mesej</button>
+      <div class="wide" id="hasil" role="status"></div>
+    </form>
+  </section>
+
+  <section class="band" id="hubungi">
+    <h2>Datang ke bengkel</h2>
+    <dl>
+      <div><dt>Alamat</dt><dd data-info="address"></dd></div>
+      <div><dt>Waktu buka</dt><dd data-info="hours"></dd></div>
+      <div><dt>WhatsApp</dt><dd data-info="whatsapp"></dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <strong>Bang Taf Motorsports</strong>
+  <p>Laman ini bukan laman rasmi Proton. Nama Proton dan nama model ialah hak pemilik masing-masing.</p>
+</footer>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
