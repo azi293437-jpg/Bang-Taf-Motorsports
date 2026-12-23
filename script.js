@@ -1,77 +1,178 @@
 {
-const S = window.SITE, $ = s => document.querySelector(s);
-const arches = 'L690 188A65 65 0 0 0 560 188L240 188A65 65 0 0 0 110 188';
-const bodies = {
-  sedan: { d: `M40 178C34 150 40 122 62 110L150 102C200 68 250 44 330 42L430 42C500 44 545 76 585 104C660 108 730 118 752 140C764 154 764 170 758 186${arches}L52 188Z`,
-    w: ['M192 104C232 74 275 57 335 55L366 55L364 104Z', 'M382 55L428 55C480 57 520 80 550 104L380 104Z'], tail: 'M43 126L84 122L80 136L40 142Z' },
-  hatch: { d: `M64 178C56 142 62 118 76 98C92 64 112 44 150 40L420 40C490 42 540 76 580 104C655 108 720 118 742 142C752 156 752 172 748 186${arches}L70 188Z`,
-    w: ['M116 98C128 70 142 56 170 54L340 53L340 104Z', 'M356 53L418 53C470 56 512 80 546 104L356 104Z'], tail: 'M70 108L98 108L88 138L62 138Z' },
-  suv: { d: `M48 180C40 140 46 112 62 90C78 50 96 24 140 20L420 18C490 20 540 60 576 90C660 94 730 106 754 132C764 150 764 168 760 186${arches}L54 188Z`,
-    w: ['M100 88C112 54 126 38 158 36L336 34L336 92Z', 'M352 34L418 34C470 38 508 64 540 92L352 92Z'], tail: 'M56 100L100 104L96 116L50 118Z' }
-};
-const wheel = x => `<g transform="translate(${x} 182)"><circle r="54" fill="#1c1314"/><circle r="37" fill="#d5dcdf"/><circle r="31" fill="#4b4445"/>${
-  [0, 72, 144, 216, 288].map(a => `<path d="M-6 0L-4-33H4L6 0Z" fill="#eef2f3" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#c91f26"/></g>`;
-const drawCar = kind => {
-  const b = bodies[kind];
-  $('#car').innerHTML = `<defs><clipPath id="bd"><path d="${b.d}"/></clipPath>
-    <linearGradient id="gl" x2="1" y2="1"><stop stop-color="#7fa9b8"/><stop offset="1" stop-color="#23424e"/></linearGradient></defs>
-    <ellipse cx="402" cy="236" rx="385" ry="9" fill="#5f0a10"/>
-    <path d="M108 121H692V205H108Z" fill="#1c1314"/>
-    <path d="${b.d}" fill="#fff"/>
-    <g clip-path="url(#bd)"><path d="M0 150C250 138 520 140 800 152V200H0Z" fill="#cbd8dd"/><path d="M0 176H800V200H0Z" fill="#33292a"/></g>
-    ${b.w.map(d => `<path d="${d}" fill="url(#gl)"/>`).join('')}
-    <path d="M372 108L370 174M244 122C234 112 226 108 214 106M548 108C552 124 548 136 542 146" fill="none" stroke="#9fb0b6" stroke-width="2.5"/>
-    <path d="M318 120h30M500 120h30" stroke="#7d8f96" stroke-width="5" stroke-linecap="round"/>
-    <path d="M532 92l24-2q6 12-4 14h-18Z" fill="#fff" stroke="#9fb0b6" stroke-width="2"/>
-    <path d="M690 122C715 124 738 130 749 142L712 140Z" fill="#23424e"/><path d="M704 128l34 9" stroke="#fff" stroke-width="4"/>
-    <path d="${b.tail}" fill="#e0353c"/>${wheel(175)}${wheel(625)}`;
-};
-const fill = (sel, names) => names.forEach(n => $(sel).add(new Option(n)));
-const pick = name => {
-  const m = S.models.find(x => x.name === name);
-  if (!m) return;
-  drawCar(m.body);
-  document.querySelectorAll('[data-model]').forEach(e => e.textContent = name);
-  document.querySelectorAll('#models button').forEach(b => b.setAttribute('aria-pressed', b.textContent === name));
-  $('#model').value = name;
-};
-S.models.forEach(m => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.textContent = m.name; b.onclick = () => pick(m.name);
-  $('#models').append(b);
-});
-fill('#model', [...S.models.map(m => m.name), 'Model lain']);
-fill('#kerja', S.services.map(s => s.name));
-$('#model').onchange = e => pick(e.target.value);
+const S = window.SITE, M = window.MODELS, $ = id => document.getElementById(id);
+const rm = n => 'RM' + Math.round(n).toLocaleString('en-MY');
+const q = new URLSearchParams(location.search);
+const st = { m: M[0], c: M[0].c[0], v: 0, frame: 0 };
 
-S.services.forEach(s => {
-  const a = document.createElement('article'), h = document.createElement('h3'), p = document.createElement('p'), b = document.createElement('button');
-  h.textContent = s.name; p.textContent = s.text;
-  b.type = 'button'; b.textContent = 'Tempah ' + s.name.toLowerCase();
-  b.onclick = () => { $('#kerja').value = s.name; $('#tempah').scrollIntoView(); $('#nama').focus({ preventScroll: true }); };
-  a.append(h, p, b); $('#services').append(a);
+/* ---------- putaran 360 ---------- */
+const cache = new Map();      // url -> Image yang sudah siap dimuat
+let turning = false;          // pelanggan sudah mula memutar?
+const url = i => window.FRAMES + st.c.f[i];
+const load = u => new Promise(ok => {
+  if (cache.has(u)) return ok();
+  const im = new Image();
+  im.onload = () => { cache.set(u, im); ok(); };
+  im.onerror = ok; im.src = u;
 });
-document.querySelectorAll('[data-info]').forEach(e => {
-  const v = S[e.dataset.info];
-  e.textContent = v ? (e.dataset.info === 'whatsapp' ? '+' + v : v) : 'Akan dikemas kini';
-});
-const d = new Date();
-$('#tarikh').min = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-
-$('#form').onsubmit = e => {
-  e.preventDefault();
-  const date = $('#tarikh').value.split('-').reverse().join('/');
-  const nota = $('#nota').value.trim();
-  const text = `Salam Bang Taf Motorsports, saya ${$('#nama').value.trim()}.\nKereta: ${$('#model').value}\nKerja: ${$('#kerja').value}\nTarikh pilihan: ${date}${nota ? '\nCatatan: ' + nota : ''}`;
-  const pre = document.createElement('pre'); pre.textContent = text;
-  let act;
-  if (S.whatsapp) {
-    act = document.createElement('a'); act.className = 'btn'; act.textContent = 'Buka WhatsApp';
-    act.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`; act.target = '_blank'; act.rel = 'noopener';
-  } else {
-    act = document.createElement('p'); act.textContent = 'Nombor WhatsApp bengkel belum diisi, jadi mesej ini belum boleh dihantar.';
+const show = () => {
+  if (!st.c.f) return;
+  const n = st.c.f.length;    // tunjuk sudut terdekat yang sudah dimuat
+  for (let d = 0; d <= n / 2; d++) for (const i of [st.frame + d, st.frame - d]) {
+    const u = url((i % n + n) % n);
+    if (cache.has(u)) { $('car').src = u; return; }
   }
-  $('#hasil').replaceChildren(pre, act);
 };
-pick('S70');
+const loadAll = async () => {
+  const c = st.c, all = c.f.map((_, i) => i);
+  // sudut kasar dulu, kemudian sudut di antaranya
+  const order = [...all.filter(i => i % 4 === 0), ...all.filter(i => i % 4 === 2), ...all.filter(i => i % 2)];
+  let done = 0;
+  for (let k = 0; k < order.length; k += 6) {
+    if (st.c !== c) return;
+    await Promise.all(order.slice(k, k + 6).map(i => load(url(i))));
+    if (st.c !== c) return;
+    done += 6; show();
+    $('hint').textContent = done < order.length ? `Memuat sudut ${Math.round(done / order.length * 100)}%` : '';
+  }
+};
+const turn = i => {
+  const n = st.c.f.length;
+  st.frame = (i % n + n) % n; $('angle').value = st.frame;
+  if (!turning) { turning = true; loadAll(); }
+  show();
+};
+let drag = null;
+$('view').onpointerdown = e => { if (st.c.f) { drag = { x: e.clientX, f: st.frame }; $('view').setPointerCapture(e.pointerId); } };
+$('view').onpointermove = e => {
+  if (!drag) return;
+  const step = Math.max(12, $('view').clientWidth / 36), d = Math.round((e.clientX - drag.x) / step);
+  if (d || turning) turn(drag.f - d);
+};
+$('view').onpointerup = $('view').onpointercancel = () => { drag = null; };
+$('angle').oninput = e => turn(+e.target.value);
+
+/* ---------- warna dan model ---------- */
+const photo = m => `assets/${m.id}.webp`;
+const setColour = c => {
+  st.c = c; turning = false;
+  document.documentElement.style.setProperty('--paint', c.hex);
+  const car = $('car'), spin = !!c.f;
+  $('view').classList.toggle('can', spin);
+  $('view').classList.toggle('scene', /\.jpg$/.test(c.img || ''));
+  $('view').classList.toggle('still', !!c.img);
+  $('spin').hidden = !spin;
+  $('hint').textContent = spin ? 'Seret untuk putar kereta' : '';
+  car.onerror = () => { // gambar Proton gagal: guna gambar sendiri
+    car.onerror = null; car.src = photo(st.m); $('view').classList.remove('can', 'scene', 'still'); $('spin').hidden = true; $('hint').textContent = '';
+    $('cNote').textContent = 'Gambar warna ini tak dapat dimuat. Gambar mungkin menunjukkan warna lain.';
+  };
+  car.src = spin ? url(st.frame) : c.img || photo(st.m);
+  if (spin) load(url(st.frame));
+  car.alt = `Proton ${st.m.n}` + (spin || c.img ? ` warna ${c.n}` : '');
+  $('cName').textContent = c.n;
+  $('cNote').textContent = c.only ? `Untuk ${c.only} sahaja, ${rm(st.m.v.find(v => v[0] === c.only)[1])}.` : st.m.shown && st.m.shown !== c.n ? `Gambar menunjukkan warna ${st.m.shown}.` : '';
+  if (c.only) st.v = st.m.v.findIndex(v => v[0] === c.only);
+  $('var').value = st.v;
+  [...$('sw').children].forEach((b, i) => b.setAttribute('aria-pressed', st.m.c[i] === c));
+  calc();
+};
+const setModel = m => {
+  Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0;
+  $('mName').textContent = m.n; $('mName').classList.toggle('long', m.n.length > 6);
+  $('mPrice').textContent = rm(m.v[0][1]);
+  $('sw').replaceChildren(...m.c.map(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => setColour(c);
+    return b;
+  }));
+  $('var').replaceChildren(...m.v.map((v, i) => new Option(`${v[0]}, ${rm(v[1])}`, i)));
+  [...$('strip').children].forEach((b, i) => b.setAttribute('aria-pressed', M[i] === m));
+  const on = $('strip').children[M.indexOf(m)];
+  $('strip').scrollLeft = on.offsetLeft - ($('strip').clientWidth - on.clientWidth) / 2;
+  setColour(m.c[0]);
+};
+$('strip').append(...M.map(m => {
+  const b = document.createElement('button'), i = new Image();
+  b.type = 'button'; i.src = photo(m); i.alt = ''; b.append(i, m.n); b.onclick = () => setModel(m);
+  return b;
+}));
+
+/* ---------- ansuran ---------- */
+const monthly = () => {
+  const p = st.m.v[st.v][1], loan = p * (1 - $('dep').value / 100), y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0);
+  return { p, loan, y, r, inst: loan * (1 + r / 100 * y) / (y * 12) };
+};
+const choice = () => `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${st.c.n}`;
+const waLink = t => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
+const calc = () => {
+  const k = monthly();
+  $('inst').textContent = rm(k.inst);
+  $('loan').textContent = `Proton ${st.m.n} ${st.m.v[st.v][0]}, harga ${rm(k.p)}. Deposit ${rm(k.p - k.loan)}, pinjaman ${rm(k.loan)}.`;
+  $('depOut').textContent = $('dep').value + '%'; $('yrsOut').textContent = k.y + ' tahun';
+  $('picked').textContent = choice();
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    if (!S.whatsapp) return;
+    a.href = waLink(`Salam Bang Taf, saya berminat dengan ${choice()}. Boleh bagi sebut harga?`); a.target = '_blank'; a.rel = 'noopener';
+  });
+};
+$('dep').value = S.depositPct; $('yrs').value = S.years; $('rate').value = S.rate;
+['dep', 'yrs', 'rate'].forEach(i => { $(i).oninput = calc; });
+$('var').onchange = e => {
+  st.v = +e.target.value;
+  if (st.c.only && st.m.v[st.v][0] !== st.c.only) setColour(st.m.c[0]); else calc();
+};
+
+/* ---------- lead ---------- */
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+const phone = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('0')) d = '6' + d; return /^601\d{8,9}$/.test(d) ? d : ''; };
+const post = async data => {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    // text/plain supaya Google Apps Script terima tanpa semakan awal CORS
+    const r = await fetch(S.leadEndpoint, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'gagal');
+  } finally { clearTimeout(t); }
+};
+let lead = null;
+const leadText = () => {
+  const x = ['gaji', 'kerja', 'trade', 'bila'].map(i => $(i).value && `${{ gaji: 'Gaji', kerja: 'Kerja', trade: 'Trade-in', bila: 'Bila nak' }[i]}: ${$(i).value}`).filter(Boolean);
+  return [`Salam Bang Taf, saya ${lead.nama}. Saya nak semak kelayakan.`, `Kereta: ${lead.pilihan}`, `Anggaran: ${lead.ansuran} sebulan`, ...x].join('\n');
+};
+const refreshWa = () => { if (S.whatsapp && lead) { $('waLead').hidden = false; $('waLead').href = waLink(leadText()); } };
+const NOT_READY = 'Borang belum disambungkan, jadi maklumat ini belum dihantar.';
+
+$('f1').onsubmit = async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const tel = phone($('tel').value);
+  if (!tel) { $('err').textContent = 'Semak nombor telefon. Contoh format: 012-3456789.'; $('tel').focus(); return; }
+  const k = monthly();
+  lead = {
+    id: lead ? lead.id : uid(), step: 1, nama: $('nama').value.trim(), telefon: tel, web: $('web').value, setuju: true,
+    model: st.m.n, varian: st.m.v[st.v][0], warna: st.c.n, pilihan: choice(), ansuran: rm(k.inst),
+    kiraan: `Deposit ${$('dep').value}%, ${k.y} tahun, ${k.r}%`,
+    sumber: q.get('utm_source') || (q.get('ttclid') ? 'tiktok' : '') || (document.referrer ? new URL(document.referrer).hostname : 'terus'),
+    kempen: [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ')
+  };
+  if (!S.leadEndpoint && !S.whatsapp) { $('err').textContent = NOT_READY; return; }
+  $('send1').disabled = true;
+  let saved = false;
+  if (S.leadEndpoint) try { await post(lead); saved = true; } catch (x) { /* mesej di bawah */ }
+  $('send1').disabled = false;
+  if (!saved && !S.whatsapp) { $('err').textContent = 'Tak berjaya dihantar. Semak internet dan cuba lagi.'; return; }
+  $('f1').hidden = true; $('f2').hidden = false; $('send2').hidden = !saved;
+  $('thanks').textContent = saved ? `Terima kasih, ${lead.nama}. Bang Taf akan WhatsApp kau.` : `${lead.nama}, tekan butang WhatsApp untuk hantar.`;
+  refreshWa(); $('thanks').focus();
+};
+$('f2').oninput = refreshWa;
+$('f2').onsubmit = async e => {
+  e.preventDefault(); if (!S.leadEndpoint) return;
+  $('send2').disabled = true;
+  try {
+    await post({ id: lead.id, step: 2, gaji: $('gaji').value, kerja: $('kerja').value, trade: $('trade').value, bila: $('bila').value });
+    $('send2').hidden = true; document.querySelectorAll('#f2 label, #f2 > p').forEach(x => { x.hidden = true; }); $('done').textContent = 'Jawapan diterima.';
+  } catch (x) { $('done').textContent = 'Jawapan tambahan tak berjaya dihantar. Nama dan nombor kau sudah diterima. Cuba lagi.'; }
+  $('send2').disabled = false;
+};
+$('src').textContent = `Harga dan warna daripada proton.com dan emas.proton.com, disemak ${S.priceDate}. Harga, promosi dan stok warna boleh berubah.`;
+setModel(M.find(m => m.id === q.get('model')) || M[0]);
 }

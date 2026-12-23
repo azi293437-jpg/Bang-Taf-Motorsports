@@ -3,78 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bang Taf Motorsports</title>
-<meta name="description" content="Bang Taf Motorsports: servis dan upgrade untuk kereta Proton. Pilih model, pilih kerja dan hantar tempahan.">
+<title>Bang Taf Motorsport</title>
+<meta name="description" content="Pilih model Proton, tukar warna, putar kereta 360 darjah dan semak kelayakan loan percuma dengan Bang Taf, Proton Sales Advisor.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/bangtaf.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#utama">Terus ke kandungan</a>
+<a class="skip" href="#pilih">Terus ke pilihan kereta</a>
 <header>
-  <a class="brand" href="#utama">Bang Taf Motorsports</a>
-  <nav aria-label="Menu utama"><a href="#servis">Servis</a><a href="#cara">Cara kerja</a><a href="#hubungi">Hubungi</a></nav>
+  <a class="brand" href="#pilih"><img src="assets/bangtaf.webp" alt="" width="52" height="52"><span>Bang Taf<small>Proton Sales Advisor</small></span></a>
+  <nav aria-label="Menu utama"><a href="#kira">Kira ansuran</a><a href="#proses">Cara beli</a><a class="btn" href="#semak">Semak kelayakan</a></nav>
 </header>
-<main id="utama">
-  <section class="hero">
-    <div class="intro">
-      <h1>Servis dan upgrade untuk Proton</h1>
-      <div>
-        <p>Pilih kereta kau, beritahu apa yang perlu dibuat, dan hantar tempahan kepada bengkel.</p>
-        <a class="btn" href="#tempah">Tempah untuk <span data-model>S70</span></a>
+<main>
+  <section class="stage" id="pilih" aria-label="Pilih kereta">
+    <h1 id="mName">Saga</h1>
+    <div class="view" id="view">
+      <img id="car" alt="" draggable="false">
+      <p class="hint" id="hint"></p>
+    </div>
+    <label class="spin" id="spin"><span>Putar kereta</span><input id="angle" type="range" min="0" max="23" value="0"></label>
+    <div class="deck">
+      <div class="paint">
+        <p>Warna: <strong id="cName"></strong></p>
+        <div class="sw" id="sw" role="group" aria-label="Pilih warna"></div>
+        <p class="small" id="cNote"></p>
+      </div>
+      <div class="price">
+        <p>Dari <strong id="mPrice"></strong></p>
+        <p class="small">OTR Semenanjung, belum termasuk insurans</p>
+      </div>
+      <div class="go">
+        <a class="btn big" href="#semak">Semak kelayakan percuma</a>
+        <a class="btn line big" data-wa href="#semak">Tanya di WhatsApp</a>
       </div>
     </div>
-    <div class="stage">
-      <p class="ghost" data-model aria-hidden="true">S70</p>
-      <svg id="car" viewBox="0 0 800 250" role="img" aria-label="Ilustrasi kereta"></svg>
-    </div>
-    <div class="models" id="models" role="group" aria-label="Pilih model"></div>
+    <div class="strip" id="strip" role="group" aria-label="Pilih model"></div>
   </section>
 
-  <section class="band" id="servis">
-    <h2>Apa yang boleh dibuat</h2>
-    <p class="note">Senarai draf, tertakluk kepada pengesahan bengkel.</p>
-    <div class="services" id="services"></div>
-  </section>
-
-  <section class="band steps" id="cara">
-    <h2>Dari tempahan sampai siap</h2>
-    <ol>
-      <li><h3>Hantar tempahan</h3><p>Nyatakan model, kerja dan tarikh yang sesuai.</p></li>
-      <li><h3>Kereta diperiksa</h3><p>Bengkel tengok keadaan sebenar dan terangkan kerja serta kos.</p></li>
-      <li><h3>Kau setuju, baru mula</h3><p>Kerja dibuat selepas kau sahkan. Ambil kereta bila siap.</p></li>
-    </ol>
-  </section>
-
-  <section class="band book" id="tempah">
+  <section class="calc" id="kira">
     <div>
-      <h2>Buat tempahan</h2>
-      <p>Isi borang ini dan mesej WhatsApp akan disediakan untuk kau semak sebelum hantar.</p>
+      <h2>Berapa sebulan?</h2>
+      <p class="sum"><strong id="inst"></strong> sebulan</p>
+      <p id="loan"></p>
+      <a class="btn big dark" href="#semak">Semak sama ada layak</a>
     </div>
-    <form id="form">
-      <label for="nama">Nama<input id="nama" autocomplete="name" required></label>
-      <label for="model">Model<select id="model"></select></label>
-      <label for="kerja">Kerja<select id="kerja"></select></label>
-      <label for="tarikh">Tarikh pilihan<input id="tarikh" type="date" required></label>
-      <label class="wide" for="nota">Catatan (pilihan)<textarea id="nota" rows="3"></textarea></label>
-      <button class="btn wide">Sediakan mesej</button>
-      <div class="wide" id="hasil" role="status"></div>
-    </form>
+    <div class="fields">
+      <label for="var">Varian<select id="var"></select></label>
+      <label for="dep">Deposit <output id="depOut"></output><input id="dep" type="range" min="0" max="50" step="5"></label>
+      <label for="yrs">Tempoh <output id="yrsOut"></output><input id="yrs" type="range" min="3" max="9" step="1"></label>
+      <label for="rate">Kadar flat setahun (%)<input id="rate" type="number" inputmode="decimal" min="0" max="10" step="0.05"></label>
+      <p class="small">Anggaran sahaja, bukan tawaran atau kelulusan loan. Kadar sebenar bergantung pada bank dan profil kredit. Insurans belum termasuk.</p>
+    </div>
   </section>
 
-  <section class="band" id="hubungi">
-    <h2>Datang ke bengkel</h2>
-    <dl>
-      <div><dt>Alamat</dt><dd data-info="address"></dd></div>
-      <div><dt>Waktu buka</dt><dd data-info="hours"></dd></div>
-      <div><dt>WhatsApp</dt><dd data-info="whatsapp"></dd></div>
-    </dl>
+  <section class="lead" id="semak">
+    <div class="who">
+      <img src="assets/bangtaf.webp" alt="Bang Taf, Proton Sales Advisor" width="420" height="420" loading="lazy">
+      <h2>Bang Taf semak dulu, kau putuskan kemudian</h2>
+      <p>Semakan kelayakan percuma, tanpa komitmen. Proses seluruh Semenanjung dan trade-in diterima.</p>
+    </div>
+    <div class="card">
+      <p class="pick">Pilihan kau: <strong id="picked"></strong></p>
+      <form id="f1">
+        <label for="nama">Nama<input id="nama" name="nama" autocomplete="name" maxlength="80" required></label>
+        <label for="tel">No. telefon WhatsApp<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01X-XXXXXXX" required></label>
+        <label class="hp" aria-hidden="true">Laman web<input id="web" name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="ok" for="setuju"><input id="setuju" type="checkbox" required><span>Saya benarkan Bang Taf menghubungi saya tentang pembelian kereta ini. <a href="#privasi">Notis privasi</a></span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn big dark" id="send1">Hantar</button>
+      </form>
+      <form id="f2" hidden>
+        <h3 id="thanks" tabindex="-1"></h3>
+        <p>Jawab empat soalan ini kalau nak semakan lebih cepat. Tak wajib.</p>
+        <label for="gaji">Gaji kasar sebulan<select id="gaji"><option value="">Pilih</option><option>Bawah RM2,000</option><option>RM2,000 hingga RM2,999</option><option>RM3,000 hingga RM4,999</option><option>RM5,000 ke atas</option></select></label>
+        <label for="kerja">Jenis kerja<select id="kerja"><option value="">Pilih</option><option>Tetap, ada KWSP</option><option>Kontrak atau baru mula</option><option>Bekerja sendiri</option></select></label>
+        <label for="trade">Ada kereta untuk trade-in?<select id="trade"><option value="">Pilih</option><option>Ada</option><option>Tiada</option></select></label>
+        <label for="bila">Bila nak kereta?<select id="bila"><option value="">Pilih</option><option>Secepat mungkin</option><option>1 hingga 3 bulan</option><option>Masih survey</option></select></label>
+        <button class="btn big dark" id="send2">Hantar jawapan</button>
+        <a class="btn line big" id="waLead" target="_blank" rel="noopener" hidden>Teruskan di WhatsApp</a>
+      </form>
+      <div id="done" role="status"></div>
+    </div>
+  </section>
+
+  <section class="how" id="proses">
+    <h2>Dari semakan sampai ambil kunci</h2>
+    <ol>
+      <li><h3>Semak profil</h3><p>Bang Taf tanya gaji, kerja dan komitmen, supaya permohonan tak dihantar kalau berisiko ditolak.</p></li>
+      <li><h3>Hantar dokumen</h3><p>IC, lesen, slip gaji 3 bulan, penyata bank 3 bulan dan penyata KWSP.</p></li>
+      <li><h3>Tunggu kelulusan</h3><p>Bila lulus, tandatangan surat tawaran dan bayar deposit.</p></li>
+      <li><h3>Ambil kereta</h3><p>Kereta didaftarkan dan diserahkan kepada kau.</p></li>
+    </ol>
   </section>
 </main>
 <footer>
-  <nav class="quick" aria-label="Tindakan pantas"><a href="#tempah">Buat tempahan</a><a href="#servis">Lihat servis</a><a href="#hubungi">Cari bengkel</a><a href="#utama">Tukar model</a></nav>
-  <strong>Bang Taf Motorsports</strong>
-  <p>Laman ini bukan laman rasmi Proton. Nama Proton dan nama model ialah hak pemilik masing-masing.</p>
+  <p><strong>Bang Taf Motorsport</strong><br>Laman peribadi seorang Proton Sales Advisor, bukan laman rasmi Proton. Nama, logo dan gambar model ialah hak Proton.</p>
+  <p id="src"></p>
+  <details id="privasi"><summary>Notis privasi</summary><p>Nama, nombor telefon dan jawapan borang digunakan untuk menghubungi kau tentang pembelian kereta dan disimpan dalam Google Sheet Bang Taf. Maklumat tidak dijual. Untuk membetulkan atau memadam maklumat, beritahu Bang Taf melalui WhatsApp.</p></details>
 </footer>
+<div class="bar"><a class="btn dark" href="#semak">Semak kelayakan</a><a class="btn line" data-wa href="#semak">WhatsApp</a></div>
 <script src="config.js"></script>
+<script src="models.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
