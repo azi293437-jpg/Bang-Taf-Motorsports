@@ -13,9 +13,10 @@ window.SITE = {
     { name: "Diagnostik", text: "Baca kod ralat dan cari punca lampu amaran sebelum tukar apa-apa." },
     { name: "Rim dan tayar", text: "Pilih saiz yang muat dan sesuai dengan cara kereta digunakan." }
   ],
+  // Lima model pertama ada di laman Proton (Disember 2026); Persona dan Iriz untuk pemilik sedia ada.
   models: [
-    { name: "Saga", body: "sedan" }, { name: "Persona", body: "sedan" },
-    { name: "S70", body: "sedan" }, { name: "Iriz", body: "hatch" },
-    { name: "X50", body: "suv" }, { name: "X70", body: "suv" }, { name: "X90", body: "suv" }
+    { name: "Saga", body: "sedan" }, { name: "S70", body: "sedan" },
+    { name: "X50", body: "suv" }, { name: "X70", body: "suv" }, { name: "X90", body: "suv" },
+    { name: "Persona", body: "sedan" }, { name: "Iriz", body: "hatch" }
   ]
 };
