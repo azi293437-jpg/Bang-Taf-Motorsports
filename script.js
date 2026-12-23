@@ -7,7 +7,7 @@ const st = { m: M[0], c: M[0].c[0], v: 0, frame: 0 };
 /* ---------- putaran 360 ---------- */
 const cache = new Map();      // url -> Image yang sudah siap dimuat
 let turning = false;          // pelanggan sudah mula memutar?
-const url = i => window.FRAMES + st.c.f[i];
+const url = i => `assets/360/${st.m.id}/${st.c.n.toLowerCase().replace(/ /g, '-')}/${String(i).padStart(2, '0')}.webp`;
 const load = u => new Promise(ok => {
   if (cache.has(u)) return ok();
   const im = new Image();
@@ -16,14 +16,14 @@ const load = u => new Promise(ok => {
 });
 const show = () => {
   if (!st.c.f) return;
-  const n = st.c.f.length;    // tunjuk sudut terdekat yang sudah dimuat
+  const n = st.c.f;           // tunjuk sudut terdekat yang sudah dimuat
   for (let d = 0; d <= n / 2; d++) for (const i of [st.frame + d, st.frame - d]) {
     const u = url((i % n + n) % n);
     if (cache.has(u)) { $('car').src = u; return; }
   }
 };
 const loadAll = async () => {
-  const c = st.c, all = c.f.map((_, i) => i);
+  const c = st.c, all = [...Array(c.f).keys()];
   // sudut kasar dulu, kemudian sudut di antaranya
   const order = [...all.filter(i => i % 4 === 0), ...all.filter(i => i % 4 === 2), ...all.filter(i => i % 2)];
   let done = 0;
@@ -36,7 +36,7 @@ const loadAll = async () => {
   }
 };
 const turn = i => {
-  const n = st.c.f.length;
+  const n = st.c.f;
   st.frame = (i % n + n) % n; $('angle').value = st.frame;
   if (!turning) { turning = true; loadAll(); }
   show();
@@ -58,11 +58,11 @@ const setColour = c => {
   document.documentElement.style.setProperty('--paint', c.hex);
   const car = $('car'), spin = !!c.f;
   $('view').classList.toggle('can', spin);
-  $('view').classList.toggle('scene', /\.jpg$/.test(c.img || ''));
+  $('view').classList.toggle('scene', !!c.scene);
   $('view').classList.toggle('still', !!c.img);
   $('spin').hidden = !spin;
   $('hint').textContent = spin ? 'Seret untuk putar kereta' : '';
-  car.onerror = () => { // gambar Proton gagal: guna gambar sendiri
+  car.onerror = () => { // gambar gagal dimuat: guna gambar sendiri
     car.onerror = null; car.src = photo(st.m); $('view').classList.remove('can', 'scene', 'still'); $('spin').hidden = true; $('hint').textContent = '';
     $('cNote').textContent = 'Gambar warna ini tak dapat dimuat. Gambar mungkin menunjukkan warna lain.';
   };
@@ -79,7 +79,7 @@ const setColour = c => {
 const setModel = m => {
   Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0;
   $('mName').textContent = m.n; $('mName').classList.toggle('long', m.n.length > 6);
-  $('mPrice').textContent = rm(m.v[0][1]);
+  $('mPrice').textContent = rm(m.v[0][1]); $('mIns').textContent = `Anggaran ${rm(m.v[0][2])} dengan insurans`;
   $('sw').replaceChildren(...m.c.map(c => {
     const b = document.createElement('button');
     b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => setColour(c);
@@ -99,15 +99,15 @@ $('strip').append(...M.map(m => {
 
 /* ---------- ansuran ---------- */
 const monthly = () => {
-  const p = st.m.v[st.v][1], loan = p * (1 - $('dep').value / 100), y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0);
-  return { p, loan, y, r, inst: loan * (1 + r / 100 * y) / (y * 12) };
+  const ins = $('ins').checked, p = st.m.v[st.v][ins ? 2 : 1], loan = p * (1 - $('dep').value / 100), y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0);
+  return { ins, p, loan, y, r, inst: loan * (1 + r / 100 * y) / (y * 12) };
 };
 const choice = () => `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${st.c.n}`;
 const waLink = t => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
 const calc = () => {
   const k = monthly();
   $('inst').textContent = rm(k.inst);
-  $('loan').textContent = `Proton ${st.m.n} ${st.m.v[st.v][0]}, harga ${rm(k.p)}. Deposit ${rm(k.p - k.loan)}, pinjaman ${rm(k.loan)}.`;
+  $('loan').textContent = `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${rm(k.p)} ${k.ins ? 'dengan' : 'tanpa'} insurans. Deposit ${rm(k.p - k.loan)}, pinjaman ${rm(k.loan)}.`;
   $('depOut').textContent = $('dep').value + '%'; $('yrsOut').textContent = k.y + ' tahun';
   $('picked').textContent = choice();
   document.querySelectorAll('[data-wa]').forEach(a => {
@@ -116,7 +116,7 @@ const calc = () => {
   });
 };
 $('dep').value = S.depositPct; $('yrs').value = S.years; $('rate').value = S.rate;
-['dep', 'yrs', 'rate'].forEach(i => { $(i).oninput = calc; });
+['dep', 'yrs', 'rate', 'ins'].forEach(i => { $(i).oninput = calc; });
 $('var').onchange = e => {
   st.v = +e.target.value;
   if (st.c.only && st.m.v[st.v][0] !== st.c.only) setColour(st.m.c[0]); else calc();
@@ -149,7 +149,7 @@ $('f1').onsubmit = async e => {
   lead = {
     id: lead ? lead.id : uid(), step: 1, nama: $('nama').value.trim(), telefon: tel, web: $('web').value, setuju: true,
     model: st.m.n, varian: st.m.v[st.v][0], warna: st.c.n, pilihan: choice(), ansuran: rm(k.inst),
-    kiraan: `Deposit ${$('dep').value}%, ${k.y} tahun, ${k.r}%`,
+    kiraan: `Deposit ${$('dep').value}%, ${k.y} tahun, ${k.r}%, ${k.ins ? 'dengan' : 'tanpa'} insurans`,
     sumber: q.get('utm_source') || (q.get('ttclid') ? 'tiktok' : '') || (document.referrer ? new URL(document.referrer).hostname : 'terus'),
     kempen: [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ')
   };

@@ -31,7 +31,7 @@
       </div>
       <div class="price">
         <p>Dari <strong id="mPrice"></strong></p>
-        <p class="small">OTR Semenanjung, belum termasuk insurans</p>
+        <p class="small">OTR Semenanjung tanpa insurans<br><span id="mIns"></span></p>
       </div>
       <div class="go">
         <a class="btn big" href="#semak">Semak kelayakan percuma</a>
@@ -50,10 +50,11 @@
     </div>
     <div class="fields">
       <label for="var">Varian<select id="var"></select></label>
+      <label class="ok" for="ins"><input id="ins" type="checkbox" checked><span>Masukkan anggaran insurans tahun pertama</span></label>
       <label for="dep">Deposit <output id="depOut"></output><input id="dep" type="range" min="0" max="50" step="5"></label>
       <label for="yrs">Tempoh <output id="yrsOut"></output><input id="yrs" type="range" min="3" max="9" step="1"></label>
       <label for="rate">Kadar flat setahun (%)<input id="rate" type="number" inputmode="decimal" min="0" max="10" step="0.05"></label>
-      <p class="small">Anggaran sahaja, bukan tawaran atau kelulusan loan. Kadar sebenar bergantung pada bank dan profil kredit. Insurans belum termasuk.</p>
+      <p class="small">Anggaran sahaja, bukan tawaran atau kelulusan loan. Kadar bergantung pada bank dan profil kredit. Insurans sebenar bergantung pada NCD, syarikat insurans dan perlindungan tambahan.</p>
     </div>
   </section>
 
@@ -84,6 +85,18 @@
         <a class="btn line big" id="waLead" target="_blank" rel="noopener" hidden>Teruskan di WhatsApp</a>
       </form>
       <div id="done" role="status"></div>
+    </div>
+  </section>
+
+  <section class="del" id="delivery">
+    <h2>Dah terima kunci dengan Bang Taf</h2>
+    <div class="shots" tabindex="0" role="group" aria-label="Gambar serahan kereta">
+      <img src="assets/delivery/1.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
+      <img src="assets/delivery/2.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
+      <img src="assets/delivery/3.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
+      <img src="assets/delivery/4.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
+      <img src="assets/delivery/5.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
+      <img src="assets/delivery/6.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
     </div>
   </section>
 
