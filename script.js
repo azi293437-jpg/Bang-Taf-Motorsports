@@ -4,6 +4,11 @@ const rm = n => 'RM' + Math.round(n).toLocaleString('en-MY');
 const q = new URLSearchParams(location.search);
 const st = { m: M[0], c: M[0].c[0], v: 0, frame: 0 };
 
+const move = (el, from, ms) => { // gerakan halus, dimatikan kalau pelanggan pilih kurang gerakan
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([from, { opacity: 1, transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.7,.2,1)' });
+};
+const fill = r => r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+
 /* ---------- putaran 360 ---------- */
 const cache = new Map();      // url -> Image yang sudah siap dimuat
 let turning = false;          // pelanggan sudah mula memutar?
@@ -37,7 +42,7 @@ const loadAll = async () => {
 };
 const turn = i => {
   const n = st.c.f;
-  st.frame = (i % n + n) % n; $('angle').value = st.frame;
+  st.frame = (i % n + n) % n; $('angle').value = st.frame; fill($('angle'));
   if (!turning) { turning = true; loadAll(); }
   show();
 };
@@ -58,12 +63,10 @@ const setColour = c => {
   document.documentElement.style.setProperty('--paint', c.hex);
   const car = $('car'), spin = !!c.f;
   $('view').classList.toggle('can', spin);
-  $('view').classList.toggle('scene', !!c.scene);
-  $('view').classList.toggle('still', !!c.img);
   $('spin').hidden = !spin;
   $('hint').textContent = spin ? 'Seret untuk putar kereta' : '';
   car.onerror = () => { // gambar gagal dimuat: guna gambar sendiri
-    car.onerror = null; car.src = photo(st.m); $('view').classList.remove('can', 'scene', 'still'); $('spin').hidden = true; $('hint').textContent = '';
+    car.onerror = null; car.src = photo(st.m); $('view').classList.remove('can'); $('spin').hidden = true; $('hint').textContent = '';
     $('cNote').textContent = 'Gambar warna ini tak dapat dimuat. Gambar mungkin menunjukkan warna lain.';
   };
   car.src = spin ? url(st.frame) : c.img || photo(st.m);
@@ -77,12 +80,12 @@ const setColour = c => {
   calc();
 };
 const setModel = m => {
-  Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0;
+  Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0; fill($('angle'));
   $('mName').textContent = m.n; $('mName').classList.toggle('long', m.n.length > 6);
   $('mPrice').textContent = rm(m.v[0][1]); $('mIns').textContent = `Anggaran ${rm(m.v[0][2])} dengan insurans`;
   $('sw').replaceChildren(...m.c.map(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => setColour(c);
+    b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => { setColour(c); move($('car'), { opacity: .2 }, 450); };
     return b;
   }));
   $('var').replaceChildren(...m.v.map((v, i) => new Option(`${v[0]}, ${rm(v[1])}`, i)));
@@ -90,6 +93,7 @@ const setModel = m => {
   const on = $('strip').children[M.indexOf(m)];
   $('strip').scrollLeft = on.offsetLeft - ($('strip').clientWidth - on.clientWidth) / 2;
   setColour(m.c[0]);
+  move($('mName'), { opacity: 0, transform: 'translateY(30px)' }, 800); move($('car'), { opacity: 0, transform: 'translateX(70px)' }, 900);
 };
 $('strip').append(...M.map(m => {
   const b = document.createElement('button'), i = new Image();
@@ -106,7 +110,7 @@ const choice = () => `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${st.c.n}`;
 const waLink = t => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t)}`;
 const calc = () => {
   const k = monthly();
-  $('inst').textContent = rm(k.inst);
+  $('inst').textContent = rm(k.inst); fill($('dep')); fill($('yrs'));
   $('loan').textContent = `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${rm(k.p)} ${k.ins ? 'dengan' : 'tanpa'} insurans. Deposit ${rm(k.p - k.loan)}, pinjaman ${rm(k.loan)}.`;
   $('depOut').textContent = $('dep').value + '%'; $('yrsOut').textContent = k.y + ' tahun';
   $('picked').textContent = choice();
@@ -173,6 +177,7 @@ $('f2').onsubmit = async e => {
   } catch (x) { $('done').textContent = 'Jawapan tambahan tak berjaya dihantar. Nama dan nombor kau sudah diterima. Cuba lagi.'; }
   $('send2').disabled = false;
 };
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => $('shots').scrollBy({ left: b.dataset.go * 356, behavior: 'smooth' }); });
 $('src').textContent = `Harga dan warna daripada proton.com dan emas.proton.com, disemak ${S.priceDate}. Harga, promosi dan stok warna boleh berubah.`;
 setModel(M.find(m => m.id === q.get('model')) || M[0]);
 }

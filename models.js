@@ -45,11 +45,11 @@ window.MODELS = [
   {"n": "Quartz Black", "hex": "#16171a", "f": 24},
  ]},
  {id: "emas-5", n: "e.MAS 5", v: [["Prime", 56800, 58707], ["Premium", 69800, 72072]], c: [
-  {"n": "Marble Cream", "hex": "#dccaa4", "img": "assets/warna/emas-5-marble-cream.webp", "scene": 1},
-  {"n": "Jade Green", "hex": "#a9bd98", "img": "assets/warna/emas-5-jade-green.webp", "scene": 1},
-  {"n": "Quartz Rose", "hex": "#d9adb0", "img": "assets/warna/emas-5-quartz-rose.webp", "scene": 1},
-  {"n": "Graphite Silver", "hex": "#a7acb3", "img": "assets/warna/emas-5-graphite-silver.webp", "scene": 1},
-  {"n": "Slate Grey", "hex": "#53545f", "img": "assets/warna/emas-5-slate-grey.webp", "scene": 1},
+  {"n": "Marble Cream", "hex": "#dccaa4", "img": "assets/warna/emas-5-marble-cream.webp"},
+  {"n": "Jade Green", "hex": "#a9bd98", "img": "assets/warna/emas-5-jade-green.webp"},
+  {"n": "Quartz Rose", "hex": "#d9adb0", "img": "assets/warna/emas-5-quartz-rose.webp"},
+  {"n": "Graphite Silver", "hex": "#a7acb3", "img": "assets/warna/emas-5-graphite-silver.webp"},
+  {"n": "Slate Grey", "hex": "#53545f", "img": "assets/warna/emas-5-slate-grey.webp"},
  ]},
  {id: "emas-7", n: "e.MAS 7", v: [["Prime", 96800, 99830], ["Premium", 112800, 116279], ["Premium Plus", 118800, 122448]], c: [
   {"n": "Turquoise Green", "hex": "#8fb9bb", "img": "assets/warna/emas-7-turquoise-green.webp"},

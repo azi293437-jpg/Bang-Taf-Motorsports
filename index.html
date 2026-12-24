@@ -12,7 +12,7 @@
 <body>
 <a class="skip" href="#pilih">Terus ke pilihan kereta</a>
 <header>
-  <a class="brand" href="#pilih"><img src="assets/bangtaf.webp" alt="" width="52" height="52"><span>Bang Taf<small>Proton Sales Advisor</small></span></a>
+  <a class="brand" href="#pilih"><img src="assets/bangtaf.webp" alt="" width="46" height="46"><span>Bang Taf<small>Proton Sales Advisor</small></span></a>
   <nav aria-label="Menu utama"><a href="#kira">Kira ansuran</a><a href="#proses">Cara beli</a><a class="btn" href="#semak">Semak kelayakan</a></nav>
 </header>
 <main>
@@ -46,7 +46,7 @@
       <h2>Berapa sebulan?</h2>
       <p class="sum"><strong id="inst"></strong> sebulan</p>
       <p id="loan"></p>
-      <a class="btn big dark" href="#semak">Semak sama ada layak</a>
+      <a class="btn big" href="#semak">Semak kelayakan</a>
     </div>
     <div class="fields">
       <label for="var">Varian<select id="var"></select></label>
@@ -61,7 +61,7 @@
   <section class="lead" id="semak">
     <div class="who">
       <img src="assets/bangtaf.webp" alt="Bang Taf, Proton Sales Advisor" width="420" height="420" loading="lazy">
-      <h2>Bang Taf semak dulu, kau putuskan kemudian</h2>
+      <h2>Bang Taf semak dulu,<br>kau putuskan kemudian</h2>
       <p>Semakan kelayakan percuma, tanpa komitmen. Proses seluruh Semenanjung dan trade-in diterima.</p>
     </div>
     <div class="card">
@@ -89,8 +89,8 @@
   </section>
 
   <section class="del" id="delivery">
-    <h2>Dah terima kunci dengan Bang Taf</h2>
-    <div class="shots" tabindex="0" role="group" aria-label="Gambar serahan kereta">
+    <div class="top"><h2>Dah terima kunci dengan Bang Taf</h2><div class="arr"><button type="button" aria-label="Gambar sebelum" data-go="-1">←</button><button type="button" aria-label="Gambar seterusnya" data-go="1">→</button></div></div>
+    <div class="shots" id="shots" tabindex="0" role="group" aria-label="Gambar serahan kereta">
       <img src="assets/delivery/1.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
       <img src="assets/delivery/2.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
       <img src="assets/delivery/3.webp" width="480" height="640" loading="lazy" alt="Bang Taf menyerahkan kereta Proton kepada pelanggan">
@@ -111,6 +111,7 @@
   </section>
 </main>
 <footer>
+  <div class="end"><h2>Jom cari kereta kau</h2><a class="btn big" data-wa href="#semak">WhatsApp Bang Taf</a></div>
   <p><strong>Bang Taf Motorsport</strong><br>Laman peribadi seorang Proton Sales Advisor, bukan laman rasmi Proton. Nama, logo dan gambar model ialah hak Proton.</p>
   <p id="src"></p>
   <details id="privasi"><summary>Notis privasi</summary><p>Nama, nombor telefon dan jawapan borang digunakan untuk menghubungi kau tentang pembelian kereta dan disimpan dalam Google Sheet Bang Taf. Maklumat tidak dijual. Untuk membetulkan atau memadam maklumat, beritahu Bang Taf melalui WhatsApp.</p></details>
