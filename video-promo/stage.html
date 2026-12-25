@@ -49,12 +49,12 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
 let TF=[];const f=$('f');let W,D;const S=1.79;
 // scene lengths (s); retime here once a voice-over exists
-const LEN=[6.5,5,5.5,9.5,7,7.5,5,7,6.5,4,8,7];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
+const LEN=[7.2, 5.6333, 6.7333, 9.3, 5.6333, 6.9, 5.0, 6.7, 6.2, 3.5, 8.2667, 8.2333];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
 const CAP=['Customer tanya, kita <em>kelam-kabut</em> kira','Lambat sikit, dia pergi <em>SA lain</em>','Tak nak customer <em>terlepas lagi?</em>','Masuk gaji dan komitmen, <em>terus nampak</em> yang ikut bajet','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? Beza <em>RM259</em> sebulan','Tengah <em>LIVE</em> pun boleh guna','Sebut harga <em>PDF</em>, hantar ke WhatsApp','Ada <em>3 design</em>, pilih mana korang suka','Nama korang, <em>gambar korang</em>','Bukan Proton je, <em>brand lain</em> pun boleh',''];
-const CAP2={2:[2,'<em>Kalkulator Loan</em><br>untuk Sales Advisor'],6:[2.2,'Jumpa customer <em>depan-depan</em> pun boleh'],10:[5,'Bagitahu brand korang, <em>aku buatkan</em>']};
-const MID=1.7,MIDT='Aku ada <em>solution</em><br>untuk korang';
+const CAP2={2:[4.10,'<em>Kalkulator Loan</em><br>untuk Sales Advisor'],6:[1.48,'Jumpa customer <em>depan-depan</em> pun boleh'],10:[4.60,'Bagitahu brand korang, <em>aku buatkan</em>']};
+const MID=1.75,MIDT='Aku ada <em>solution</em><br>untuk korang';
 const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
-const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3,1,'Kejap ye, saya kira dulu…','8:42'],[4.8,1,'Sikit lagi 🙏','8:55'],[6.9,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
+const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3.60,1,'Kejap ye, saya kira dulu…','8:42'],[5.62,1,'Sikit lagi 🙏','8:55'],[7.60,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
 const PM=[[0,0,'Boleh hantar sebut harga?','8:43'],[0.5,1,'<div class="doc"><b>PDF</b><span>Sebut harga<br>Saga dan S70</span></div>','8:43'],[1.3,0,'Terima kasih bang, senang nak faham.','8:44']];
 const msg=(m,t)=>{const k=pop((t-m[0])/.35);return t<m[0]?'':`<div class="m ${m[1]?'me':''}" style="transform:scale(${k})">${m[2]}<small>${m[3]}</small></div>`};
 // app actions, fired once in order
