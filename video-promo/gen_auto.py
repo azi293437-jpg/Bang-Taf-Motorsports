@@ -1,6 +1,6 @@
 import json,subprocess,time,torch,numpy as np,soundfile as sf
 from voxcpm import VoxCPM
-torch.set_num_threads(4);L=json.load(open('lines2.json'))
+torch.set_num_threads(4);L=json.load(open('lines.json'))
 K={0:['pernah','kena','tanya','gaji','boleh','kereta apa','kelam','kira'],5:['pening','pilih','saga','s70','sebelah-sebelah','beza','259','ringgit','sebulan'],7:['berkenan','buat','sebut harga','pdf','terus','hantar','wa'],8:['ada','tiga','pilih','suka','siap nama','gambar','sendiri'],4:['suka saga','tekan','depos','10','sembilan tahun','547','ringgit']}
 m=VoxCPM.from_pretrained('openbmb/VoxCPM2',load_denoiser=False,optimize=False,device='cpu');sr=m.tts_model.sample_rate
 A={'9 tahun':'sembilan tahun','3':'tiga','deposit':'depos','deposito':'depos','posi':'depos','pozi':'depos'}
