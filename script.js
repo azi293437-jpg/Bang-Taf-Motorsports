@@ -83,6 +83,35 @@ const swap = how => {
   setTimeout(() => { car.style.opacity = ''; if (ghost === g && !g.getAnimations().length) { g.remove(); ghost = null; } }, 4000);
 };
 const photo = m => `assets/${m.id}.webp`;
+// Kilauan lampu melintasi badan kereta. Gambar kereta jadi topeng supaya kilauan ikut bentuknya.
+let shineT = 0;
+const shine = wait => {
+  clearTimeout(shineT);
+  if (still()) return;
+  shineT = setTimeout(() => {
+    const car = $('car'), g = $('gleam'), u = `url("${car.src}")`;
+    if (!car.naturalWidth || drag) return;
+    g.style.aspectRatio = `${car.naturalWidth}/${car.naturalHeight}`; g.style.maskImage = u; g.style.webkitMaskImage = u;
+    g.firstElementChild.animate([{ transform: 'translateX(-60%) skewX(-22deg)' }, { transform: 'translateX(420%) skewX(-22deg)' }], { duration: 1300, easing: 'cubic-bezier(.4,0,.3,1)' });
+  }, wait);
+};
+// Lampu siling terpasang satu demi satu bila kereta baru masuk
+const lights = () => {
+  if (still()) return;
+  const k = [{ opacity: .12 }, { opacity: .9, offset: .12 }, { opacity: .25, offset: .2 }, { opacity: 1, offset: .42 }, { opacity: 1 }];
+  document.querySelectorAll('.lamp>g').forEach((g, i) => g.animate(k, { duration: 900, delay: 120 + i * 190, fill: 'backwards' }));
+};
+let countR = 0;
+const count = (from, to) => { // angka ansuran berjalan dari harga kereta lama ke kereta baru
+  cancelAnimationFrame(countR);
+  if (still() || !from || from === to) return;
+  const t0 = performance.now(), f = t => {
+    const p = Math.min(1, (t - t0) / 800), e = 1 - (1 - p) ** 4;
+    $('heroInst').textContent = rm(from + (to - from) * e);
+    if (p < 1) countR = requestAnimationFrame(f);
+  };
+  $('heroInst').textContent = rm(from); countR = requestAnimationFrame(f);
+};
 const setColour = (c, how) => {
   swap(how);
   st.c = c; turning = false;
@@ -97,6 +126,7 @@ const setColour = (c, how) => {
   };
   car.src = spin ? url(st.frame) : c.img || photo(st.m);
   if (spin) load(url(st.frame));
+  shine(how === 'warna' ? 700 : how ? 1150 : 700);
   car.alt = `Proton ${st.m.n}` + (spin || c.img ? ` warna ${c.n}` : '');
   $('cName').textContent = c.n;
   $('cNote').textContent = c.only ? `Untuk ${c.only} sahaja, ${rm(st.m.v.find(v => v[0] === c.only)[1])}.` : st.m.shown && st.m.shown !== c.n ? `Gambar menunjukkan warna ${st.m.shown}.` : '';
@@ -106,7 +136,7 @@ const setColour = (c, how) => {
   calc();
 };
 const setModel = (m, dir) => {
-  const same = m === st.m; dir = dir || Math.sign(M.indexOf(m) - M.indexOf(st.m)) || 0;
+  const same = m === st.m, was = same ? 0 : instOf(pv(st.m.v[0])); dir = dir || Math.sign(M.indexOf(m) - M.indexOf(st.m)) || 0;
   Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0; fill($('angle'));
   $('mName').textContent = m.n; $('mName').classList.toggle('long', m.n.length > 6);
   $('mPrice').textContent = rm(m.v[0][1]); $('mIns').textContent = `Anggaran ${rm(m.v[0][2])} dengan insurans`; $('kPic').src = photo(m);
@@ -121,7 +151,9 @@ const setModel = (m, dir) => {
   $('strip').scrollTo({ left: on.offsetLeft - ($('strip').clientWidth - on.clientWidth) / 2, behavior: same ? 'auto' : 'smooth' });
   if (mode === 'varian') pick(m, 0, m, 1); else if (mode === 'banding') pick(m, 0, other(m), 0);
   setColour(m.c[0], same ? 0 : dir);
-  if (!same) move($('mName'), { opacity: 0, transform: `translateX(${dir * 60}px)` }, 700);
+  const at = M.indexOf(m), side = (id, d) => { $(id).src = photo(M[(at + d + M.length) % M.length]); if (!same) $(id).animate(still() ? [] : [{ opacity: 0, transform: `translateX(${dir * 45}%)` }, {}], { duration: 900, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.16,.8,.24,1)' }); };
+  side('peekL', -1); side('peekR', 1);
+  if (!same) { move($('mName'), { opacity: 0, transform: `translateX(${dir * 90}px) skewX(${-dir * 14}deg)` }, 700); lights(); count(was, instOf(pv(m.v[0]))); }
 };
 $('strip').append(...M.map(m => {
   const b = document.createElement('button'), i = new Image();
@@ -131,6 +163,10 @@ $('strip').append(...M.map(m => {
 
 const step = d => setModel(M[(M.indexOf(st.m) + d + M.length) % M.length], d);
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+// kereta jiran di tepi boleh ditekan juga (tekan sahaja, bukan seret)
+let downX = 0;
+$('view').addEventListener('pointerdown', e => { downX = e.clientX; });
+$('view').onclick = e => { const w = $('view').clientWidth; if (Math.abs(e.clientX - downX) < 6) { if (e.clientX < w * .16) step(-1); else if (e.clientX > w * .84) step(1); } };
 
 /* ---------- ansuran ---------- */
 const instOf = (price, dep = +$('dep').value, y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0)) => price * (1 - dep / 100) * (1 + r / 100 * y) / (y * 12);
@@ -282,7 +318,29 @@ $('f2').onsubmit = async e => {
 document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => $('shots').scrollBy({ left: b.dataset.go * $('shots').firstElementChild.clientWidth * 1.05, behavior: 'smooth' }); });
 $('src').textContent = `Spek daripada brosur rasmi Proton dan e.MAS. Harga dan warna daripada proton.com dan emas.proton.com, disemak ${S.priceDate}. Harga, promosi dan stok warna boleh berubah.`;
 st.m = M.find(m => m.id === q.get('model')) || M[0];
-setModel(st.m); tool('kira');
+setModel(st.m); tool('kira'); lights();
+
+/* ---------- tayangan automatik ---------- */
+// Kereta bertukar sendiri sampai pelanggan sentuh laman. Berhenti sementara bila bahagian atas tak kelihatan.
+let auto = !q.get('model') && !still(), seen = true, wait = 0;
+const SHOW = 6500;
+const plan = () => {
+  clearTimeout(wait);
+  const run = auto && seen && !document.hidden;
+  $('auto').classList.toggle('off', !auto); $('auto').setAttribute('aria-label', auto ? 'Hentikan tayangan' : 'Mulakan tayangan');
+  document.querySelectorAll('#strip .t').forEach(t => t.remove());
+  if (!run) return;
+  const t = el('i', undefined, 't'); $('strip').children[M.indexOf(st.m)].append(t);
+  t.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: SHOW, fill: 'forwards' });
+  wait = setTimeout(() => { const s = M[(M.indexOf(st.m) + 1) % M.length], im = new Image(); im.onload = im.onerror = () => { if (auto && seen && !document.hidden) { step(1); plan(); } }; im.src = s.c[0].f ? `assets/360/${s.id}/${s.c[0].n.toLowerCase().replace(/ /g, '-')}/00.webp` : s.c[0].img || photo(s); }, SHOW);
+};
+const halt = e => { if (auto && !(e.target.closest && e.target.closest('#auto'))) { auto = false; plan(); } };
+$('auto').hidden = still();
+$('auto').onclick = () => { auto = !auto; plan(); };
+addEventListener('pointerdown', halt, true); addEventListener('keydown', e => { if (e.key !== 'Tab') halt(e); }, true);
+document.addEventListener('visibilitychange', plan);
+new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; plan(); } }, { threshold: .55 }).observe($('view'));
+plan();
 // menu bawah: tandakan bahagian yang sedang dilihat
 const tabs = [...document.querySelectorAll('.bar a')];
 const mark = () => {

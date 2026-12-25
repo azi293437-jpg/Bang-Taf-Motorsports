@@ -27,20 +27,24 @@
         <path d="M-800 430H800V620H-800z" fill="url(#gf)"/>
         <path d="M-800 430H800" stroke="#fff" stroke-opacity=".13"/>
         <g class="post" stroke="#fff" stroke-opacity=".06"><path d="M-560 60V430M-330 60V430M330 60V430M560 60V430"/></g>
-        <g class="lamp"><path d="M-520 34H-150L-90 430H-760zM520 34H150L90 430H760z" fill="url(#gb)"/>
-          <path d="M-610 14H-170L-186 34H-560zM610 14H170L186 34H560z" fill="url(#gl)"/></g>
+        <g class="lamp"><g class="la"><path d="M-520 34H-150L-90 430H-760z" fill="url(#gb)"/><path d="M-610 14H-170L-186 34H-560z" fill="url(#gl)"/></g><g class="lb"><path d="M520 34H150L90 430H760z" fill="url(#gb)"/><path d="M610 14H170L186 34H560z" fill="url(#gl)"/></g></g>
         <g class="bay" fill="#ffd21a"><path d="M-428 452h13L-560 604H-580zM428 452h-13L560 604H580z"/><path d="M-580 597H580L586 606H-586z"/>
-          <path d="M-560 610h40l-7 10h-40zM-480 610h40l-6 10h-40zM-400 610h40l-5 10h-40zM-320 610h40l-4 10h-40zM-240 610h40l-3 10h-40zM-160 610h40l-2 10h-40zM-80 610h40l-1 10h-40zM0 610h40v10H0zM80 610h40l1 10H81zM160 610h40l2 10h-40zM240 610h40l3 10h-40zM320 610h40l4 10h-40zM400 610h40l5 10h-40zM480 610h40l6 10h-40z" opacity=".55"/></g>
+          <path class="run" d="M-580 615H580" fill="none" stroke="#ffd21a" stroke-width="10" stroke-dasharray="44 36"/></g>
       </svg>
+      <i class="band" aria-hidden="true"></i>
       <h1 id="mName">Saga</h1>
+      <img class="peek pl" id="peekL" alt="" draggable="false">
+      <img class="peek pr" id="peekR" alt="" draggable="false">
       <div class="view" id="view">
         <img id="car" alt="" draggable="false">
+        <div class="gleam" id="gleam" aria-hidden="true"><i></i></div>
       </div>
       <button class="nav prev" id="prev" type="button" aria-label="Model sebelum"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5 8 12l6.500 7"/></svg></button>
       <button class="nav next" id="next" type="button" aria-label="Model seterusnya"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5 16 12l-6.500 7"/></svg></button>
       <p class="hint" id="hint"></p>
       <label class="spin" id="spin"><span>Putar kereta</span><input id="angle" type="range" min="0" max="23" value="0"></label>
     </div>
+    <button class="auto" id="auto" type="button" hidden aria-label="Hentikan tayangan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.500v13l10.500-6.500z"/></svg></button>
     <div class="deck">
       <div class="price">
         <p class="big"><strong id="heroInst"></strong> sebulan</p>
