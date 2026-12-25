@@ -5,5 +5,7 @@ window.SITE = {
   rate: 3,           // kadar flat lalai setahun (%)
   depositPct: 10,
   years: 9,
+  maxCar: 35,        // Ikut gaji: ansuran kereta maksimum, % gaji bersih
+  maxAll: 60,        // Ikut gaji: semua komitmen termasuk kereta, % gaji bersih
   priceDate: "23 Disember 2026"
 };

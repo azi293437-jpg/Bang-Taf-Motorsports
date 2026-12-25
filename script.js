@@ -1,11 +1,12 @@
 {
-const S = window.SITE, M = window.MODELS, $ = id => document.getElementById(id);
+const S = window.SITE, M = window.MODELS, SP = window.SPECS, $ = id => document.getElementById(id);
 const rm = n => 'RM' + Math.round(n).toLocaleString('en-MY');
 const q = new URLSearchParams(location.search);
 const st = { m: M[0], c: M[0].c[0], v: 0, frame: 0 };
 
+const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const move = (el, from, ms) => { // gerakan halus, dimatikan kalau pelanggan pilih kurang gerakan
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([from, { opacity: 1, transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  if (!still()) el.animate([from, { opacity: 1, transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.16,.8,.24,1)' });
 };
 const fill = r => r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 
@@ -57,12 +58,37 @@ $('view').onpointerup = $('view').onpointercancel = () => { drag = null; };
 $('angle').oninput = e => turn(+e.target.value);
 
 /* ---------- warna dan model ---------- */
+// Kereta lama ditinggalkan sebagai salinan: memandu keluar (tukar model) atau disapu warna baharu (tukar warna).
+let ghost = null;
+const swap = how => {
+  if (ghost) ghost.remove(); ghost = null;
+  const car = $('car');
+  if (!how || still() || !car.complete || !car.naturalWidth) return;
+  const g = ghost = car.cloneNode(), wide = $('view').clientWidth;
+  g.removeAttribute('id'); g.alt = ''; g.className = 'ghost'; $('view').append(g);
+  car.getAnimations().forEach(a => a.cancel());
+  const go = () => {
+    if (ghost !== g) return;
+    car.style.opacity = '';
+    let a;
+    if (how === 'warna') a = g.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 650, easing: 'cubic-bezier(.5,0,.2,1)' });
+    else {
+      a = g.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-how * wide * .9}px) scale(.94)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.6,0,.9,.5)' });
+      car.animate([{ transform: `translateX(${how * wide}px) scale(.94)` }, { transform: 'none' }], { duration: 1050, delay: 160, fill: 'backwards', easing: 'cubic-bezier(.12,.75,.2,1)' });
+    }
+    a.onfinish = () => { g.remove(); if (ghost === g) ghost = null; };
+  };
+  if (how !== 'warna') car.style.opacity = 0;
+  car.addEventListener('load', go, { once: true });
+  setTimeout(() => { car.style.opacity = ''; if (ghost === g && !g.getAnimations().length) { g.remove(); ghost = null; } }, 4000);
+};
 const photo = m => `assets/${m.id}.webp`;
-const setColour = c => {
+const setColour = (c, how) => {
+  swap(how);
   st.c = c; turning = false;
   document.documentElement.style.setProperty('--paint', c.hex);
   const car = $('car'), spin = !!c.f;
-  $('view').classList.toggle('can', spin);
+  $('view').classList.toggle('can', spin); $('view').dataset.id = st.m.id;
   $('spin').hidden = !spin;
   $('hint').textContent = spin ? 'Seret untuk putar kereta' : '';
   car.onerror = () => { // gambar gagal dimuat: guna gambar sendiri
@@ -79,29 +105,37 @@ const setColour = c => {
   [...$('sw').children].forEach((b, i) => b.setAttribute('aria-pressed', st.m.c[i] === c));
   calc();
 };
-const setModel = m => {
+const setModel = (m, dir) => {
+  const same = m === st.m; dir = dir || Math.sign(M.indexOf(m) - M.indexOf(st.m)) || 0;
   Object.assign(st, { m, v: 0, frame: 0 }); $('angle').value = 0; fill($('angle'));
   $('mName').textContent = m.n; $('mName').classList.toggle('long', m.n.length > 6);
-  $('mPrice').textContent = rm(m.v[0][1]); $('mIns').textContent = `Anggaran ${rm(m.v[0][2])} dengan insurans`;
+  $('mPrice').textContent = rm(m.v[0][1]); $('mIns').textContent = `Anggaran ${rm(m.v[0][2])} dengan insurans`; $('kPic').src = photo(m);
   $('sw').replaceChildren(...m.c.map(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => { setColour(c); move($('car'), { opacity: .2 }, 450); };
+    b.type = 'button'; b.style.setProperty('--c', c.hex); b.title = c.n; b.setAttribute('aria-label', c.n); b.onclick = () => { if (c !== st.c) setColour(c, 'warna'); };
     return b;
   }));
   $('var').replaceChildren(...m.v.map((v, i) => new Option(`${v[0]}, ${rm(v[1])}`, i)));
   [...$('strip').children].forEach((b, i) => b.setAttribute('aria-pressed', M[i] === m));
   const on = $('strip').children[M.indexOf(m)];
-  $('strip').scrollLeft = on.offsetLeft - ($('strip').clientWidth - on.clientWidth) / 2;
-  setColour(m.c[0]);
-  move($('mName'), { opacity: 0, transform: 'translateY(30px)' }, 800); move($('car'), { opacity: 0, transform: 'translateX(70px)' }, 900);
+  $('strip').scrollTo({ left: on.offsetLeft - ($('strip').clientWidth - on.clientWidth) / 2, behavior: same ? 'auto' : 'smooth' });
+  if (mode === 'varian') pick(m, 0, m, 1); else if (mode === 'banding') pick(m, 0, other(m), 0);
+  setColour(m.c[0], same ? 0 : dir);
+  if (!same) move($('mName'), { opacity: 0, transform: `translateX(${dir * 60}px)` }, 700);
 };
 $('strip').append(...M.map(m => {
   const b = document.createElement('button'), i = new Image();
-  b.type = 'button'; i.src = photo(m); i.alt = ''; b.append(i, m.n); b.onclick = () => setModel(m);
+  b.type = 'button'; i.src = photo(m); i.alt = ''; b.append(i, m.n); b.onclick = () => { if (m !== st.m) setModel(m); };
   return b;
 }));
 
+const step = d => setModel(M[(M.indexOf(st.m) + d + M.length) % M.length], d);
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+
 /* ---------- ansuran ---------- */
+const instOf = (price, dep = +$('dep').value, y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0)) => price * (1 - dep / 100) * (1 + r / 100 * y) / (y * 12);
+const pv = v => v[$('ins').checked ? 2 : 1];   // harga ikut pilihan insurans
+const terms = () => `Deposit ${$('dep').value}%, ${$('yrs').value} tahun, kadar ${Math.max(0, +$('rate').value || 0)}%`;
 const monthly = () => {
   const ins = $('ins').checked, p = st.m.v[st.v][ins ? 2 : 1], loan = p * (1 - $('dep').value / 100), y = +$('yrs').value, r = Math.max(0, +$('rate').value || 0);
   return { ins, p, loan, y, r, inst: loan * (1 + r / 100 * y) / (y * 12) };
@@ -112,6 +146,9 @@ const calc = () => {
   const k = monthly();
   $('inst').textContent = rm(k.inst); fill($('dep')); fill($('yrs'));
   $('loan').textContent = `Proton ${st.m.n} ${st.m.v[st.v][0]}, ${rm(k.p)} ${k.ins ? 'dengan' : 'tanpa'} insurans. Deposit ${rm(k.p - k.loan)}, pinjaman ${rm(k.loan)}.`;
+  $('heroInst').textContent = rm(instOf(pv(st.m.v[0]))); $('heroNote').textContent = `Ansuran: ${terms().toLowerCase()}, ${k.ins ? 'termasuk' : 'tanpa'} insurans.`;
+  $('tv-kira').textContent = rm(k.inst); $('ts-kira').textContent = `${st.m.n} ${st.m.v[st.v][0]}`;
+  compare(); salary();
   $('depOut').textContent = $('dep').value + '%'; $('yrsOut').textContent = k.y + ' tahun';
   $('picked').textContent = choice();
   document.querySelectorAll('[data-wa]').forEach(a => {
@@ -125,6 +162,71 @@ $('var').onchange = e => {
   st.v = +e.target.value;
   if (st.c.only && st.m.v[st.v][0] !== st.c.only) setColour(st.m.c[0]); else calc();
 };
+
+/* ---------- beza varian dan banding kereta ---------- */
+let mode = 'kira', A = null, B = null;       // A dan B: { m, v }
+const other = m => M[m.id === 'saga' ? 1 : 0];
+const full = x => `${x.m.n} ${x.m.v[x.v][0]}`;
+const spec = (x, key) => { const s = SP[x.m.id], q = s[key]; return x.v >= (s.n || x.m.v.length) ? undefined : Array.isArray(q) ? q[x.v] : q; };
+const say = v => v === 1 ? 'Ada' : v === 0 ? 'Tiada' : v;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const pick = (m1, v1, m2, v2) => { A = { m: m1, v: v1 }; B = { m: m2, v: v2 }; };
+const options = (sel, x, only) => {
+  sel.replaceChildren(...(only ? [only] : M).map(m => { const g = only ? document.createDocumentFragment() : Object.assign(el('optgroup'), { label: m.n }); g.append(...m.v.map((v, i) => new Option(only ? v[0] : `${m.n} ${v[0]}`, M.indexOf(m) + ':' + i))); return g; }));
+  sel.value = M.indexOf(x.m) + ':' + x.v;
+};
+const compare = () => {
+  const m = st.m, gap = instOf(pv(m.v[m.v.length - 1])) - instOf(pv(m.v[0])), o = other(m), d = instOf(pv(o.v[0])) - instOf(pv(m.v[0]));
+  $('tv-varian').textContent = `${m.v.length} varian`; $('ts-varian').textContent = `${m.n}, beza sampai ${rm(gap)} sebulan`;
+  $('tv-banding').replaceChildren(...[m, o].map(x => Object.assign(new Image(), { src: photo(x), alt: '' }))); $('ts-banding').textContent = `${m.n} dan ${o.n}, beza ${rm(Math.abs(d))} sebulan`;
+  if (mode !== 'varian' && mode !== 'banding') return;
+  const one = mode === 'varian' ? m : null, ia = instOf(pv(A.m.v[A.v])), ib = instOf(pv(B.m.v[B.v])), top = Math.max(ia, ib);
+  $('vaL').textContent = one ? 'Dari varian' : 'Kereta pertama'; $('vbL').textContent = one ? 'Naik ke' : 'Kereta kedua';
+  options($('va'), A, one); options($('vb'), B, one);
+  for (const [k, x, i] of [['va', A, ia], ['vb', B, ib]]) { $(k + 'Pic').src = photo(x.m); $(k + 'Pic').hidden = !!one; $(k + 'Inst').textContent = rm(i) + ' sebulan'; $(k + 'Bar').style.width = i / top * 100 + '%'; }
+  const diff = Math.round(Math.abs(ib - ia)), cheap = ia <= ib ? A : B, dear = cheap === A ? B : A;
+  $('beza').textContent = one ? (diff ? `${ib > ia ? 'Tambah' : 'Kurang'} ${rm(diff)} sebulan. Ini bezanya:` : 'Harga kedua-dua varian sama.') : diff ? `${full(cheap)} lebih jimat ${rm(diff)} sebulan` : 'Ansuran kedua-duanya sama';
+  const rows = window.SPEC_ROWS.map(([k, l]) => [l, spec(A, k), spec(B, k)]).filter(r => r[1] !== undefined && r[2] !== undefined);
+  const line = ([l, a, b]) => { const r = el('li'); r.append(el('span', l)); const x = el('span', say(a), a === 0 ? 'no' : ''), y = el('span', say(b), b === 0 ? 'no' : 'yes'); r.append(x, y); return r; };
+  const head = el('li', undefined, 'hd'); head.append(el('span', 'Spek'), el('span', one ? A.m.v[A.v][0] : full(A)), el('span', one ? B.m.v[B.v][0] : full(B)));
+  const dif = rows.filter(r => r[1] !== r[2]), same = rows.filter(r => r[1] === r[2]), box = $('spec'); box.replaceChildren();
+  if (dif.length) { const u = el('ul', undefined, 'rows'); u.append(head, ...dif.map(line)); box.append(u); }
+  if (same.length) { const d = el('details'), u = el('ul', undefined, 'rows'); d.append(el('summary', `${same.length} spek yang sama`)); u.append(...same.map(([l, a]) => { const r = el('li', undefined, 'eq'); r.append(el('span', l), el('span', say(a), a === 0 ? 'no' : '')); return r; })); d.append(u); box.append(d); }
+  $('specNote').textContent = (rows.length ? '' : 'Spek salah satu varian ini tiada dalam brosur rasmi. Tanya Bang Taf untuk butiran penuh. ') + `${terms()}, ${$('ins').checked ? 'dengan' : 'tanpa'} insurans. Spek daripada brosur rasmi dan boleh berubah.`;
+};
+for (const [k, set] of [['va', x => { A = x; }], ['vb', x => { B = x; }]]) $(k).onchange = e => { const [i, v] = e.target.value.split(':').map(Number); set({ m: M[i], v }); compare(); };
+
+/* ---------- ikut gaji ---------- */
+const salary = () => {
+  const g = +$('gj').value, c = +$('km').value, max = Math.max(0, Math.min(g * S.maxCar / 100, g * S.maxAll / 100 - c));
+  const fit = M.map(m => { let v = -1; m.v.forEach((x, i) => { if (instOf(pv(x)) <= max && (v < 0 || pv(x) > pv(m.v[v]))) v = i; }); return { m, v }; }).filter(x => x.v >= 0);
+  $('gjOut').textContent = rm(g); $('kmOut').textContent = rm(c); fill($('gj')); fill($('km'));
+  $('tv-gaji').textContent = `${fit.length} model`; $('ts-gaji').textContent = `muat dengan gaji ${rm(g)}`;
+  $('gjSum').textContent = fit.length ? `Bajet selesa ${rm(max)} sebulan. ${fit.length} model muat:` : `Bajet selesa ${rm(max)} sebulan. Belum ada model yang muat.`;
+  $('fit').replaceChildren(...fit.map(x => {
+    const b = el('button'); b.type = 'button'; b.append(Object.assign(new Image(), { src: photo(x.m), alt: '' }), el('strong', x.m.n), el('span', `Sampai ${x.m.v[x.v][0]}`), el('b', `${rm(instOf(pv(x.m.v[x.v])))} sebulan`));
+    b.onclick = () => { if (x.m !== st.m) setModel(x.m); st.v = x.v; if (st.m.v[x.v][0] !== st.c.only && st.c.only) setColour(st.m.c[0]); $('var').value = x.v; calc(); tool('kira'); $('alat').scrollIntoView(); };
+    return b;
+  }));
+  $('gjNote').textContent = `Panduan sahaja, bukan syarat bank: ansuran kereta tak lebih ${S.maxCar}% gaji bersih dan semua komitmen tak lebih ${S.maxAll}%. ${terms()}. ${fit.length ? '' : 'Cuba tambah deposit di Kira ansuran, atau tanya Bang Taf tentang pilihan lain.'}`;
+};
+$('gj').oninput = $('km').oninput = salary;
+
+/* ---------- tab alat ---------- */
+const TOOLS = { kira: 'kira', varian: 'banding', gaji: 'gajian', banding: 'banding' };
+const tool = t => {
+  mode = t;
+  if (t === 'varian') pick(st.m, 0, st.m, 1); if (t === 'banding') pick(st.m, 0, other(st.m), 0);
+  for (const k in TOOLS) { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; }
+  for (const id of new Set(Object.values(TOOLS))) $(id).hidden = id !== TOOLS[t];
+  $('banding').setAttribute('aria-labelledby', 't-' + t); compare();
+};
+const keys = Object.keys(TOOLS);
+keys.forEach((k, i) => {
+  $('t-' + k).onclick = () => { tool(k); const p = $(TOOLS[k]).getBoundingClientRect(); if (p.top > innerHeight * .55) $(TOOLS[k]).scrollIntoView({ block: 'start' }); };
+  $('t-' + k).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = keys[(i + d + keys.length) % keys.length]; tool(n); $('t-' + n).focus(); } };
+});
+document.querySelectorAll('[data-tool]').forEach(a => { a.onclick = () => tool(a.dataset.tool); });
 
 /* ---------- lead ---------- */
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -177,7 +279,15 @@ $('f2').onsubmit = async e => {
   } catch (x) { $('done').textContent = 'Jawapan tambahan tak berjaya dihantar. Nama dan nombor kau sudah diterima. Cuba lagi.'; }
   $('send2').disabled = false;
 };
-document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => $('shots').scrollBy({ left: b.dataset.go * 356, behavior: 'smooth' }); });
-$('src').textContent = `Harga dan warna daripada proton.com dan emas.proton.com, disemak ${S.priceDate}. Harga, promosi dan stok warna boleh berubah.`;
-setModel(M.find(m => m.id === q.get('model')) || M[0]);
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => $('shots').scrollBy({ left: b.dataset.go * $('shots').firstElementChild.clientWidth * 1.05, behavior: 'smooth' }); });
+$('src').textContent = `Spek daripada brosur rasmi Proton dan e.MAS. Harga dan warna daripada proton.com dan emas.proton.com, disemak ${S.priceDate}. Harga, promosi dan stok warna boleh berubah.`;
+st.m = M.find(m => m.id === q.get('model')) || M[0];
+setModel(st.m); tool('kira');
+// menu bawah: tandakan bahagian yang sedang dilihat
+const tabs = [...document.querySelectorAll('.bar a')];
+const mark = () => {
+  const y = innerHeight * .45, id = ['proses', 'semak', 'delivery', 'alat', 'pilih'].find(i => $(i).getBoundingClientRect().top < y) || 'pilih';
+  tabs.forEach(a => { const on = a.hash === '#' + id && (id !== 'alat' || (a.dataset.tool === 'varian') === (mode === 'varian')); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+};
+addEventListener('scroll', mark, { passive: true }); addEventListener('click', () => setTimeout(mark, 0)); mark();
 }
