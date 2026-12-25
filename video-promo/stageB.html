@@ -44,14 +44,16 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 <div id="pin" hidden><span></span></div><div id="tap"></div></div>
 <div id="pdf" hidden><img></div>
 <div id="tri" hidden></div><div id="dis"></div>
-<div id="end" hidden><div class="a"></div><div class="p">RM99</div><div class="bb2">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">3 design · 3 cara kira · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div></div>
+<div id="end" hidden><div class="a"></div><div class="p">RM99</div><div class="bb2">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Proton dan brand lain · 3 design · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div></div>
+<script src="brands.js"></script>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
-const V=new URLSearchParams(location.search).get('v')||'a',S=1.79;document.body.className=V;let T,H,W,D,TF=[],PDF;const f=$('f');
+const V=new URLSearchParams(location.search).get('v')||'a',S=1.79;document.body.className=V;let T,H,B2,W,D,TF=[],PDF;const f=$('f');
 const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
 // per video: captions (string or [first,second] split at the hero time), end title
-const C={a:{cap:['Tengah LIVE, komen <em>masuk laju</em>','Baru nak kira, penonton <em>dah pergi</em>',['Rugi, <em>kan?</em>','<em>Kalkulator Loan</em><br>untuk SA Proton'],'Penonton bagi gaji, <em>terus keluar</em> kereta','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? <em>Nampak terus</em>','Tak payah <em>kelam-kabut</em> dah',''],end:'Jawab laju masa LIVE,<br>atas nama korang sendiri'},
-b:{cap:['Sebut harga korang <em>macam ni ke?</em>','Customer pening, <em>terus senyap</em>',['Cuba hantar <em>macam ni</em> pula','Sebut harga PDF, <em>nama korang</em>'],'Tekan butang ni, <em>sebut harga siap</em>','Semua tersusun dalam <em>satu muka surat</em>','Hantar WhatsApp. <em>Kemas, pro</em>','Kalkulator ada <em>3 design</em>',''],end:'Sebut harga kemas,<br>atas nama korang sendiri'}}[V];
+const BC=['Bukan Proton je, <em>brand lain</em> pun boleh','Bagitahu brand korang, <em>aku buatkan</em>'];
+const C={a:{cap:['Tengah LIVE, komen <em>masuk laju</em>','Baru nak kira, penonton <em>dah pergi</em>',['Rugi, <em>kan?</em>','<em>Kalkulator Loan</em><br>untuk Sales Advisor'],'Penonton bagi gaji, <em>terus keluar</em> kereta','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? <em>Nampak terus</em>','Tak payah <em>kelam-kabut</em> dah',BC,''],end:'Jawab laju masa LIVE,<br>atas nama korang sendiri'},
+b:{cap:['Sebut harga korang <em>macam ni ke?</em>','Customer pening, <em>terus senyap</em>',['Cuba hantar <em>macam ni</em> pula','Sebut harga PDF, <em>nama korang</em>'],'Tekan butang ni, <em>sebut harga siap</em>','Semua tersusun dalam <em>satu muka surat</em>','Hantar WhatsApp. <em>Kemas, pro</em>','Kalkulator ada <em>3 design</em>',BC,''],end:'Sebut harga kemas,<br>atas nama korang sendiri'}}[V];
 const COM=[[.15,'ali','Bang, Saga sebulan berapa?'],[.9,'siti','Gaji 3 ribu, komitmen 500, boleh dapat apa?'],[1.7,'kamal','Deposit 10% berapa bang?'],[2.4,'mei','S70 pula?'],[3.1,'ravi','Bang jawab saya dulu'],[3.8,'ali','Bang?? Saga berapa']];
 const COM2=[[.4,'siti','Lamanya…'],[1.5,'kamal','Takpelah, saya tengok live lain']];const COM3=[[.1,'ali','Ok bang, faham'],[.8,'siti','Kalau X50 pula?'],[1.6,'kamal','Nak tanya Saga juga bang']];
 const LONG='Saga 1.5 CVT Premium harga OTR RM51,706 deposit 10% RM5,171 loan RM46,535 kadar 3% flat 9 tahun sebulan RM547 kalau 7 tahun RM670 kalau 5 tahun RM892 insurans RM1,764 harga tertakluk perubahan semua ni anggaran saja ya kelulusan ikut bank kalau nak deposit lain beritahu saya kira semula';
@@ -59,9 +61,9 @@ const q=s=>D.querySelector(s);let acts=[],done=0,scr=[],taps=[];window.SFX=[];co
 const y=(s,o=0)=>Math.max(0,q(s).getBoundingClientRect().top+W.scrollY-o),type=(id,v)=>{q(id).value=v;q(id).dispatchEvent(new W.Event('input',{bubbles:true}))};
 const A=(t,fn)=>acts.push([t,fn]),tapAt=(t,s,fn)=>{taps.push([t,s]);sf(t,'tap');A(t+.12,fn||(()=>q(s).click()))},Sc=(t,d,g,el)=>scr.push({t,d,g,el});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function init(){const M=await(await fetch('timing_'+V+'.json')).json();T=M.LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);H=M.hero;
+async function init(){const M=await(await fetch('timing_'+V+'.json')).json();T=M.LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);H=M.hero;B2=M.brand2;
  await document.fonts.ready;W=f.contentWindow;D=f.contentDocument;await D.fonts.ready;$('end').children[0].innerHTML=C.end;
- q(`[data-d=${V=='a'?'sport':'bersih'}]`).click();q('#net').value='';type('#com','500');let a;sf(T[2]+H,'hero');sf(T[7]+.05,'end');
+ q(`[data-d=${V=='a'?'sport':'bersih'}]`).click();q('#net').value='';type('#com','500');let a;sf(T[2]+H,'hero');sf(T[8]+.05,'end');BRANDS.forEach((b,n)=>sf(T[7]+BR_AT(n),'pop'));
  if(V=='a'){COM.forEach(c=>sf(c[0],'msg'));COM2.forEach(c=>sf(T[1]+c[0],'msg'));COM3.forEach(c=>sf(T[6]+c[0],'msg'));[3,4,5].forEach(i=>sf(T[i]+.1,'pop'));
   a=T[3];Sc(a-.01,.01,()=>y('.tabs',10));taps.push([a+.5,'#net']);sf(a+.5,'tap');['3','30','300','3000'].forEach((v,i)=>A(a+.8+i*.17,()=>type('#net',v)));Sc(a+2,.9,()=>y('#out .card',8));Sc(a+4,1.2,()=>y('#out .mgrid')+150);Sc(a+5.6,.6,()=>y('#out .mgrid',60));
   a=T[4];tapAt(a-.3,'[data-go="Saga"]');A(a-.1,()=>W.scrollTo(0,y('#depChips',60)));Sc(a+.8,.9,()=>y('#out .res',60));
@@ -77,10 +79,10 @@ function live(L,u){return L.filter(c=>u>=c[0]).map(c=>`<div style="transform:tra
 async function seek(t){
  while(done<acts.length&&acts[done][0]<=t){acts[done++][1]();await wait(60)}
  for(const s of scr)if(t>=s.t&&!s.x){const el=s.el&&q(s.el);if(s.a==null){s.a=el?el.scrollTop:W.scrollY;s.b=s.g()}const k=ease((t-s.t)/s.d),v=s.a+(s.b-s.a)*k;el?el.scrollTop=v:W.scrollTo(0,v);if(k>=1)s.x=1}
- let i=T.findIndex((x,k)=>t<T[k+1]);if(i<0)i=7;const u=t-T[i],a=V=='a',hero=i==2,h2=hero&&u>=H,hu=u-H,end=i==7;
- const lv=a&&(i<2||i==6),chat=!a&&(i<2||i==5),pdf=!a&&(h2||i==4),tri=!a&&i==6,ph=!end&&!tri&&!pdf&&!(hero&&!h2);
+ let i=T.findIndex((x,k)=>t<T[k+1]);if(i<0)i=8;const u=t-T[i],a=V=='a',hero=i==2,h2=hero&&u>=H,hu=u-H,end=i==8,br=i==7,b2=br&&u>=B2;drawBrands(br,u);
+ const lv=a&&(i<2||i==6),chat=!a&&(i<2||i==5),pdf=!a&&(h2||i==4),tri=!a&&i==6,ph=!end&&!br&&!tri&&!pdf&&!(hero&&!h2);
  $('end').hidden=!end;$('ph').hidden=!ph;$('lv').hidden=!lv;$('chat').hidden=!chat;$('pdf').hidden=!pdf;$('tri').hidden=!tri;$('ray').hidden=!h2;$('cap').hidden=end;$('app').style.visibility=ph&&!lv&&!chat?'visible':'hidden';
- const cp=C.cap[i],ci=i+(h2?'b':''),cu=h2?hu:u;if($('cap').dataset.i!=ci){$('cap').dataset.i=ci;$('cap').innerHTML='<div>'+(Array.isArray(cp)?cp[h2?1:0]:cp)+'</div>'}
+ const cp=C.cap[i],ci=i+(h2||b2?'b':''),cu=h2?hu:b2?u-B2:u;if($('cap').dataset.i!=ci){$('cap').dataset.i=ci;$('cap').innerHTML='<div>'+(Array.isArray(cp)?cp[h2||b2?1:0]:cp)+'</div>'}
  $('cap').style.top=hero&&!h2?'760px':'';$('cap').style.fontSize=hero&&!h2?(a?'150px':'96px'):hero?'72px':'';$('cap').style.transform=`scale(${.85+.15*(t<.01?1:pop(cu/.3))})`;$('cap').style.opacity=i?cl(cu/.15):1;
  if(lv){const c0=COM.map(c=>[c[0],c[1],c[2]]);$('com').innerHTML=i==0?live(COM,u):i==1?live([...c0.map(c=>[-9,c[1],c[2]]),...COM2],u):live(COM3,u);
   $('vw').textContent='👁 '+(i==0?86:i==1?Math.round(86-71*ease(u/(T[2]-T[1]-.5))):Math.round(86+20*ease(u/3)));
@@ -92,7 +94,7 @@ async function seek(t){
  if(tri)[...$('tri').children].forEach((c,n)=>{const w=.6+n*.3,z=pop((u-w)/.4);c.style.opacity=cl((u-w)/.15);c.style.transform=`translateY(${(1-z)*120}px)`});
  $('ph').style.transform=h2&&a?`scale(${.35+.65*pop(hu/.55)}) rotate(${(1-pop(hu/.55))*-14}deg)`:i==0?`scale(${.94+.06*ease(u/.4)})`:'';
  const pn=a&&i>=3&&i<=5;$('pin').hidden=!pn;if(pn){const x=[['siti','Gaji 3 ribu, komitmen 500, boleh dapat apa?'],['ali','Saga sebulan berapa bang?'],['mei','Kalau S70 pula?']][i-3];const s=$('pin').children[0];s.innerHTML=`<b>${x[0]} · contoh komen</b>${x[1]}`;s.style.transform=`scale(${pop((u-.1)/.3)})`}
- $('dis').innerHTML=(a&&i>=3&&i<=6)||(!a&&(i==0||i==1||i==3||i==4||h2))?DIS:'';
+ $('dis').innerHTML=(a&&i>=3&&i<=6)||(!a&&(i==0||i==1||i==3||i==4||h2))?DIS:br?BR_DIS:'';
  const tp=taps.find(p=>t>=p[0]-.3&&t<=p[0]+.3);$('tap').style.opacity=0;
  if(tp&&ph&&!lv&&!chat){let e=q(tp[1]);if(e){if(!tp[2]||t<tp[0]+.1){const r=e.getBoundingClientRect();if(r.width)tp[2]=[r.x+r.width/2,r.y+Math.min(r.height/2,60)]}if(tp[2]){const z=(t-tp[0])/.3;$('tap').style.cssText=`left:${15+tp[2][0]*S}px;top:${15+tp[2][1]*S}px;opacity:${1-Math.abs(z)*.9};transform:scale(${1.25-.35*(1-Math.abs(z))})`}}}
  if(end){[...$('end').children].forEach((c,n)=>{const z=pop((u-n*.18)/.35);c.style.opacity=cl((u-n*.18)/.15);c.style.transform=`scale(${.7+.3*z})`});const c=$('end').children[3];if(u>1.4)c.style.transform=`scale(${1+.03*Math.sin((u-1.4)*5)})`}

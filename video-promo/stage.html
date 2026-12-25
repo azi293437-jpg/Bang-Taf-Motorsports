@@ -42,18 +42,19 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 <div id="duo" hidden><div class="p l"><svg viewBox="0 0 300 330"><path d="M20 330q0-130 130-130t130 130z" fill="#e6b84a"/><rect x="125" y="160" width="50" height="60" rx="20" fill="#d9a066"/><circle cx="150" cy="105" r="72" fill="#d9a066"/><path d="M76 100q0-82 74-82t74 82q-20-40-74-40t-74 40z" fill="#221a14"/></svg></div><div class="p r"><svg viewBox="0 0 300 330"><path d="M20 330q0-130 130-130t130 130z" fill="#4b7bff"/><rect x="125" y="160" width="50" height="60" rx="20" fill="#e8b98a"/><circle cx="150" cy="105" r="72" fill="#e8b98a"/><path d="M76 100q0-82 74-82t74 82q-20-40-74-40t-74 40z" fill="#3a2415"/></svg></div><div class="q q1">Kalau S70 berapa?</div><div class="q q2">RM806 sebulan</div></div>
 <div id="tri"><div><div class="p3"><iframe src="app.html?design=raya#sa"></iframe></div>Raya Emas</div><div><div class="p3"><iframe src="app.html?design=bersih#sa"></iframe></div>Putih Bersih</div><div><div class="p3"><iframe src="app.html?design=sport#sa"></iframe></div>Sport Merah</div></div>
 <div id="dis"></div>
-<div id="end" hidden><div class="a">Kalkulator Proton<br>atas nama korang sendiri</div><div class="p">RM99</div><div class="b">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">3 design · 3 cara kira · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div>
+<div id="end" hidden><div class="a">Kalkulator Loan<br>atas nama korang sendiri</div><div class="p">RM99</div><div class="b">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Proton dan brand lain · 3 design · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div>
 </div>
+<script src="brands.js"></script>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
 let TF=[];const f=$('f');let W,D;const S=1.79;
 // scene lengths (s); retime here once a voice-over exists
-const LEN=[7.2, 5.6333, 6.7333, 9.3, 5.6333, 6.9, 5.0, 6.7, 6.2, 3.5, 8.2333];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
-const CAP=['Customer tanya, kita <em>kelam-kabut</em> kira','Lambat sikit, dia pergi <em>SA lain</em>','Tak nak customer <em>terlepas lagi?</em>','Masuk gaji dan komitmen, <em>terus nampak</em> yang ikut bajet','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? Beza <em>RM259</em> sebulan','Tengah <em>LIVE</em> pun boleh guna','Sebut harga <em>PDF</em>, hantar ke WhatsApp','Ada <em>3 design</em>, pilih mana korang suka','Nama korang, <em>gambar korang</em>',''];
-const CAP2={2:[4.10,'<em>Kalkulator Loan</em><br>untuk SA Proton'],6:[1.48,'Jumpa customer <em>depan-depan</em> pun boleh']};
-const MID=1.75,MIDT='Aku ada <em>solution</em><br>untuk korang';
+const LEN=[6.5,5,5.5,9.5,7,7.5,5,7,6.5,4,8,7];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
+const CAP=['Customer tanya, kita <em>kelam-kabut</em> kira','Lambat sikit, dia pergi <em>SA lain</em>','Tak nak customer <em>terlepas lagi?</em>','Masuk gaji dan komitmen, <em>terus nampak</em> yang ikut bajet','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? Beza <em>RM259</em> sebulan','Tengah <em>LIVE</em> pun boleh guna','Sebut harga <em>PDF</em>, hantar ke WhatsApp','Ada <em>3 design</em>, pilih mana korang suka','Nama korang, <em>gambar korang</em>','Bukan Proton je, <em>brand lain</em> pun boleh',''];
+const CAP2={2:[2,'<em>Kalkulator Loan</em><br>untuk Sales Advisor'],6:[2.2,'Jumpa customer <em>depan-depan</em> pun boleh'],10:[5,'Bagitahu brand korang, <em>aku buatkan</em>']};
+const MID=1.7,MIDT='Aku ada <em>solution</em><br>untuk korang';
 const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
-const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3.60,1,'Kejap ye, saya kira dulu…','8:42'],[5.62,1,'Sikit lagi 🙏','8:55'],[7.60,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
+const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3,1,'Kejap ye, saya kira dulu…','8:42'],[4.8,1,'Sikit lagi 🙏','8:55'],[6.9,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
 const PM=[[0,0,'Boleh hantar sebut harga?','8:43'],[0.5,1,'<div class="doc"><b>PDF</b><span>Sebut harga<br>Saga dan S70</span></div>','8:43'],[1.3,0,'Terima kasih bang, senang nak faham.','8:44']];
 const msg=(m,t)=>{const k=pop((t-m[0])/.35);return t<m[0]?'':`<div class="m ${m[1]?'me':''}" style="transform:scale(${k})">${m[2]}<small>${m[3]}</small></div>`};
 // app actions, fired once in order
@@ -84,13 +85,13 @@ async function init(){await document.fonts.ready;W=f.contentWindow;D=f.contentDo
 async function seek(t){
  while(done<acts.length&&acts[done][0]<=t){const r=acts[done++][1]();await new Promise(r=>setTimeout(r,60))}
  for(const s of scr)if(t>=s.t&&!s.x){const el=s.el&&q(s.el);if(s.a==null){s.a=el?el.scrollTop:W.scrollY;s.b=s.g()}const k=ease((t-s.t)/s.d),v=s.a+(s.b-s.a)*k;el?el.scrollTop=v:W.scrollTo(0,v);if(k>=1)s.x=1}
- let i=T.findIndex((x,k)=>t<T[k+1]);if(i<0)i=10;const u=t-T[i];
- const end=i==10,tri=i==8&&u>4.2,ph2=CAP2[i]&&u>=CAP2[i][0],hero=i==2,live=i==6;$('tri').hidden=!tri;if(tri)[...$('tri').children].forEach((c,n)=>{const z=pop((u-4.2-n*.18)/.4);c.style.opacity=cl((u-4.2-n*.18)/.15);c.style.transform=`translateY(${(1-z)*120}px)`});$('end').hidden=!end;$('ph').hidden=end||tri||(hero&&!ph2);$('ray').hidden=!(hero&&ph2);$('live').hidden=!(live&&!ph2);$('duo').hidden=!(live&&ph2);$('cap').hidden=end;
+ let i=T.findIndex((x,k)=>t<T[k+1]);if(i<0)i=11;const u=t-T[i];
+ const end=i==11,br=i==10,tri=i==8&&u>4.2,ph2=CAP2[i]&&u>=CAP2[i][0],hero=i==2,live=i==6;$('tri').hidden=!tri;if(tri)[...$('tri').children].forEach((c,n)=>{const z=pop((u-4.2-n*.18)/.4);c.style.opacity=cl((u-4.2-n*.18)/.15);c.style.transform=`translateY(${(1-z)*120}px)`});$('end').hidden=!end;drawBrands(br,u);$('ph').hidden=end||tri||br||(hero&&!ph2);$('ray').hidden=!(hero&&ph2);$('live').hidden=!(live&&!ph2);$('duo').hidden=!(live&&ph2);$('cap').hidden=end;
  const mid=hero&&!ph2&&u>MID,ci=i+(ph2?'b':mid?'m':''),cu=ph2?u-CAP2[i][0]:mid?u-MID:u;if($('cap').dataset.i!=ci){$('cap').dataset.i=ci;$('cap').innerHTML='<div>'+(ph2?CAP2[i][1]:mid?MIDT:CAP[i])+'</div>'}
  $('cap').style.top=hero&&!ph2?'760px':'';$('cap').style.fontSize=hero?(ph2?'76px':'92px'):'';const k=i?pop(cu/.3):1;$('cap').style.transform=`scale(${.85+.15*k})`;$('cap').style.opacity=i?cl(cu/.15):1;
  const sent=i==7&&u>4.6;const chat=i<2||sent;$('chat').hidden=!chat;$('app').hidden=false;$('app').style.visibility=chat?'hidden':'visible';
  if(chat){$('msgs').innerHTML=(sent?PM.map(m=>msg(m,u-4.6)):MS.map(m=>msg(m,t))).join('');$('msgs').scrollTop=9999}
- $('dis').innerHTML=i>=3&&i<=7||i==9?(i==9?'Contoh nama. Nama dan gambar ditukar untuk setiap SA.':DIS):'';
+ $('dis').innerHTML=br?BR_DIS:i>=3&&i<=7||i==9?(i==9?'Contoh nama. Nama dan gambar ditukar untuk setiap SA.':DIS):'';
  const tp=taps.find(p=>t>=p[0]-.3&&t<=p[0]+.3);$('tap').style.opacity=0;
  if(tp&&!chat&&!tri){let e=q(tp[1]);if(e){if(!tp[2]||t<tp[0]+.1){const r=e.getBoundingClientRect();if(r.width)tp[2]=[r.x+r.width/2,r.y+Math.min(r.height/2,60)]}
   if(tp[2]){const z=(t-tp[0])/.3;$('tap').style.cssText=`left:${15+tp[2][0]*S}px;top:${15+tp[2][1]*S}px;opacity:${1-Math.abs(z)*.9};transform:scale(${1.25-.35*(1-Math.abs(z))})`}}}

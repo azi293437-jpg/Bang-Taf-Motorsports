@@ -3,8 +3,9 @@
 # Scene lengths: LEN in stage.html (music.py reads it from there). Voice-over: optional voice.wav next to this script.
 set -e
 demo=$(realpath "$1"); cd "$(dirname "$0")"
-npm i --no-save --prefix .build @fontsource/poppins >/dev/null
+npm i --no-save --prefix .build @fontsource/poppins car-brand-logos >/dev/null
 cp .build/node_modules/@fontsource/poppins/files/poppins-latin-{400,600,700,800}-normal.woff2 .
+python3 mkbrands.py .build/node_modules/car-brand-logos
 python3 - "$demo" <<'P'
 import re,sys
 s=re.sub(r'<link[^>]*fonts\.g[^>]*>','',open(sys.argv[1]).read())

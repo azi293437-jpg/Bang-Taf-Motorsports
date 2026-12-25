@@ -35,6 +35,6 @@ for x,k in json.load(open(f'sfx_{v}.json')):
 # hero: riser then impact
 t=tt(1.2);n=np.cumsum(rng.standard_normal(len(t)));n=np.diff(n-np.convolve(n,np.ones(200)/200,'same'),prepend=0);add(H-1.2,n*(t/1.2)**3,.10)
 t=tt(1.1);add(H,np.sin(2*np.pi*(42*t+7*(1-np.exp(-20*t))))*np.exp(-4*t),.75)
-for m in(72,76,79,84):add(H,pluck(m,1.4),.12);add(T[7]+.05,pluck(m,.5),.05)
+for m in(72,76,79,84):add(H,pluck(m,1.4),.12);add(T[8]+.05,pluck(m,.5),.05)
 o=out[:N];o[-2*R:]*=np.linspace(1,0,2*R);o=np.tanh(o*1.3);o*=.7/abs(o).max()
 w=wave.open(f'music_{v}.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((o*32767).astype('<i2').tobytes())

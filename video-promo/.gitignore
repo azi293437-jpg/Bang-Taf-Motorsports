@@ -4,3 +4,7 @@ app.html
 *.png
 *.woff2
 .build/
+brands.js
+timing_*.json
+sfx_*.json
+l?.txt

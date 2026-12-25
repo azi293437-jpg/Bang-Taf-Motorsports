@@ -36,9 +36,10 @@ for x in MS+[T[7]+4.6,T[7]+5.1,T[7]+5.9,F+.45,F+1.35]:add(x,blip(76,88),.22)
 for x in[T[3]+.5,T[3]+1.9,T[4]-.35,T[5]+.25,T[7]+.45,T[7]+1.1,T[7]+4.1,T[8]+1.1,T[8]+2.6]:
     t=tt(.03);add(x,np.sin(2*np.pi*1800*t)*np.exp(-160*t),.35)
 for x in[T[6],T[6]+.4,T[6]+.8,T[8]+4.2,T[8]+4.38,T[8]+4.56,T[9]+.8,T[9]+1.6,T[9]+2.5]:add(x,blip(72,84,.1),.18)
+for n in range(8):add(T[10]+(1.7+n*.55 if n<4 else 3.9+(n-4)*.18),blip(72,84,.1),.18)
 # hero: riser then impact
 t=tt(1.2);n=np.cumsum(rng.standard_normal(len(t)));n=np.diff(n-np.convolve(n,np.ones(200)/200,'same'),prepend=0);add(H-1.2,n*(t/1.2)**3,.10)
 t=tt(1.1);add(H,np.sin(2*np.pi*(42*t+7*(1-np.exp(-20*t))))*np.exp(-4*t),.75)
-for m in(72,76,79,84):add(H,pluck(m,1.4),.12);add(T[10]+.05,pluck(m,.5),.05)
+for m in(72,76,79,84):add(H,pluck(m,1.4),.12);add(T[11]+.05,pluck(m,.5),.05)
 o=out[:N];o[-2*R:]*=np.linspace(1,0,2*R);o=np.tanh(o*1.3);o*=.7/abs(o).max()
 w=wave.open('music.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((o*32767).astype('<i2').tobytes())
