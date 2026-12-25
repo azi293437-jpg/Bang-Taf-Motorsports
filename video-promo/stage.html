@@ -33,16 +33,16 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 <div class="scr" id="app"><iframe id="f" src="app.html#sa"></iframe></div><div id="tap"></div></div>
 <div id="tri"><div><div class="p3"><iframe src="app.html?design=raya#sa"></iframe></div>Raya Emas</div><div><div class="p3"><iframe src="app.html?design=bersih#sa"></iframe></div>Putih Bersih</div><div><div class="p3"><iframe src="app.html?design=sport#sa"></iframe></div>Sport Merah</div></div>
 <div id="dis"></div>
-<div id="end" hidden><div class="a">Kalkulator Proton<br>atas nama kau sendiri</div><div class="p">RM99</div><div class="b">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Bang Taf Motorsport</div></div>
+<div id="end" hidden><div class="a">Kalkulator Proton<br>atas nama kau sendiri</div><div class="p">RM99</div><div class="b">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">3 design · 3 cara kira · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div>
 </div>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
 let TF=[];const f=$('f');let W,D;const S=1.79;
 // scene lengths (s); retime here once a voice-over exists
-const LEN=[3.2,5.8,10,7,7,7,7,4.5,5];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
+const LEN=[3,5,10,7,7,7,7,4.5,6.5];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
 const CAP=['Gaji <em>RM3,000</em>, boleh ambil kereta apa?','Kau tengah kira, dia dah tanya <em>SA lain</em>','Masuk gaji dan komitmen, <em>terus nampak</em> yang ikut bajet','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? Beza <em>RM259</em> sebulan','Sebut harga <em>PDF</em>, hantar ke WhatsApp','Ada <em>3 design</em>, pilih mana kau suka','Nama kau, <em>gambar kau</em>','' ];
 const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
-const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3.5,1,'Kejap ye, saya kira dulu…','8:42'],[5.0,1,'Sikit lagi 🙏','8:55'],[6.5,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
+const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3.2,1,'Kejap ye, saya kira dulu…','8:42'],[4.3,1,'Sikit lagi 🙏','8:55'],[5.4,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
 const PM=[[0,0,'Boleh hantar sebut harga?','8:43'],[0.5,1,'<div class="doc"><b>PDF</b><span>Sebut harga<br>Saga dan S70</span></div>','8:43'],[1.3,0,'Terima kasih bang, senang nak faham.','8:44']];
 const msg=(m,t)=>{const k=pop((t-m[0])/.35);return t<m[0]?'':`<div class="m ${m[1]?'me':''}" style="transform:scale(${k})">${m[2]}<small>${m[3]}</small></div>`};
 // app actions, fired once in order
