@@ -1,0 +1,1 @@
+ffmpeg -y -loglevel error -i silent.mp4 -i music.wav -i voice.wav -filter_complex "[2]aresample=48000,asplit[v][k];[1]aresample=48000,volume=0.38[m];[m][k]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=350[d];[d][v]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5[a]" -map 0:v -map "[a]" -c:v copy -ar 48000 -c:a aac -b:a 192k -movflags +faststart out.mp4
