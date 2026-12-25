@@ -24,6 +24,7 @@ s=re.sub(r'const MID=[\d.]+','const MID=%.2f'%(mid+.1),s,count=1);s=re.sub(r'con
 s=re.sub(r"2:\[[\d.]+,",f"2:[{p2+.15:.2f},",s,count=1);s=re.sub(r"6:\[[\d.]+,",f"6:[{p6+.15:.2f},",s,count=1)
 s,n=re.subn(r"10:\[[\d.]+,",f"10:[{b2+.12:.2f},",s);assert n==1
 for t,m in[(LEN[0]*.5,'1,.Kejap'),(LEN[0]*.78,'1,.Sikit'),(T[1]+.4,'0,.Takpe')]: s,n=re.subn(r"\[[\d.]+,(?="+m+")",f"[{t:.2f},",s);assert n==1,m
+s,n=re.subn(r'const OFF=[\d.]+','const OFF=5.05',s);assert n==1  # RM99 is spoken 4.85 s into 9n_31
 open('stage.html','w').write(s)
 o=np.zeros(int(R*T[-1]));S=[0,1,2,3,4,5,6,7,8,10,11]
 for i,x in enumerate(X):

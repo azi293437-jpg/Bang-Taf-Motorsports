@@ -14,7 +14,7 @@ X=[load(f) for f in F];gp=.35;b2=len(X[7])/R+gp;X[7]=np.concatenate([X[7],np.zer
 MIN=[5,4.6,0,7.4,4,5.6,3.4,6,0] if v=='a' else [5.4,4.4,0,5.2,4.4,4.6,3.6,6,0]
 LEN=[max(m,x+.45) for m,x in zip(MIN,d)];LEN[2]=max(d[2]+.7,h+2.6);LEN[8]=d[8]+1.2
 LEN=[round(round(l*30)/30,4) for l in LEN];T=np.concatenate([[0],np.cumsum(LEN)])
-json.dump({'LEN':LEN,'hero':round(h+.12,2),'brand2':round(b2+.12,2)},open(f'timing_{v}.json','w'))
+json.dump({'LEN':LEN,'hero':round(h+.12,2),'brand2':round(b2+.12,2),'offer':5.05},open(f'timing_{v}.json','w'))
 o=np.zeros(int(R*T[-1]))
 for i,x in enumerate(X):
     p=int((T[i]+(.25 if i in(0,8) else .15))*R);o[p:p+len(x)]+=x[:len(o)-p]

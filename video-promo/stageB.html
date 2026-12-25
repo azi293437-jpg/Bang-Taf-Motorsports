@@ -35,7 +35,7 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 #tri .p3{height:860px;border-radius:36px;border:9px solid #05080f;overflow:hidden;box-shadow:0 30px 70px #0006;margin-bottom:22px;position:relative}#tri iframe{position:absolute;left:0;top:0;width:400px;height:1158px;transform:scale(.7275)}
 #end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 80px 260px}
 #end .a{font-size:52px;font-weight:700}#end .p{font-size:250px;font-weight:800;color:var(--em);line-height:1}#end .bb2{font-size:46px;font-weight:600;margin-top:6px}
-#end .c{margin-top:70px;background:var(--btn);color:var(--btnk);border-radius:99px;padding:30px 64px;font-size:58px;font-weight:800}#end .d{margin-top:56px;font-size:34px;color:var(--mute)}
+#end .p{display:grid;justify-items:center}#end .was{font-size:56px;font-weight:700;line-height:1.2;margin:34px 0 10px;color:var(--ink);white-space:nowrap}#end .p{position:relative}#end .was,#end .pre{grid-area:1/1}#end .now,#end .old{grid-area:2/1}#end .pre,#end .pre2{font-size:60px;font-weight:700;line-height:1.2;color:var(--ink)}#end .pre{margin:32px 0 6px}#end .pre2{position:absolute;top:calc(100% + 8px);left:0;right:0}#end .old{color:var(--ink);letter-spacing:-.03em}#end .was s{text-decoration:none;position:relative}#end .was s:after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:6px;border-radius:4px;background:#ff4d4d;transform:rotate(-6deg) scaleX(var(--k,0));transform-origin:left}#end .bb2 b{font-size:60px}#end .c{margin-top:56px;background:var(--btn);color:var(--btnk);border-radius:99px;padding:30px 64px;font-size:58px;font-weight:800}#end .d{margin-top:56px;font-size:34px;color:var(--mute)}
 [hidden]{display:none!important}
 </style></head><body><div id="st"><div id="ray" hidden></div><div id="cap"></div>
 <div id="ph"><div class="scr" id="app"><iframe id="f" src="app.html#sa"></iframe></div>
@@ -44,11 +44,11 @@ iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:
 <div id="pin" hidden><span></span></div><div id="tap"></div></div>
 <div id="pdf" hidden><img></div>
 <div id="tri" hidden></div><div id="dis"></div>
-<div id="end" hidden><div class="a"></div><div class="p">RM99</div><div class="bb2">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Proton dan brand lain · 3 design · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div></div>
+<div id="end" hidden><div class="a"></div><div class="p"><span class="was">Harga asal <s>RM149</s> setahun</span><span class="now">RM99</span><span class="pre">Harga asal</span><span class="old">RM149</span><span class="pre2">setahun</span></div><div class="bb2"><b>setahun, siap setup</b><br>untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Proton dan brand lain · 3 design · sebut harga PDF<br><b>Bang Taf Motorsport</b></div></div></div>
 <script src="brands.js"></script>
 <script>
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
-const V=new URLSearchParams(location.search).get('v')||'a',S=1.79;document.body.className=V;let T,H,B2,W,D,TF=[],PDF;const f=$('f');
+const V=new URLSearchParams(location.search).get('v')||'a',S=1.79;document.body.className=V;let T,H,B2,OFF,W,D,TF=[],PDF;const f=$('f');
 const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
 // per video: captions (string or [first,second] split at the hero time), end title
 const BC=['Bukan Proton je, <em>brand lain</em> pun boleh','Bagitahu brand korang, <em>aku buatkan</em>'];
@@ -61,7 +61,7 @@ const q=s=>D.querySelector(s);let acts=[],done=0,scr=[],taps=[];window.SFX=[];co
 const y=(s,o=0)=>Math.max(0,q(s).getBoundingClientRect().top+W.scrollY-o),type=(id,v)=>{q(id).value=v;q(id).dispatchEvent(new W.Event('input',{bubbles:true}))};
 const A=(t,fn)=>acts.push([t,fn]),tapAt=(t,s,fn)=>{taps.push([t,s]);sf(t,'tap');A(t+.12,fn||(()=>q(s).click()))},Sc=(t,d,g,el)=>scr.push({t,d,g,el});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function init(){const M=await(await fetch('timing_'+V+'.json')).json();T=M.LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);H=M.hero;B2=M.brand2;
+async function init(){const M=await(await fetch('timing_'+V+'.json')).json();T=M.LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);H=M.hero;B2=M.brand2;OFF=M.offer;
  await document.fonts.ready;W=f.contentWindow;D=f.contentDocument;await D.fonts.ready;$('end').children[0].innerHTML=C.end;
  q(`[data-d=${V=='a'?'sport':'bersih'}]`).click();q('#net').value='';type('#com','500');let a;sf(T[2]+H,'hero');sf(T[8]+.05,'end');BRANDS.forEach((b,n)=>sf(T[7]+BR_AT(n),'pop'));
  if(V=='a'){COM.forEach(c=>sf(c[0],'msg'));COM2.forEach(c=>sf(T[1]+c[0],'msg'));COM3.forEach(c=>sf(T[6]+c[0],'msg'));[3,4,5].forEach(i=>sf(T[i]+.1,'pop'));
@@ -97,6 +97,6 @@ async function seek(t){
  $('dis').innerHTML=(a&&i>=3&&i<=6)||(!a&&(i==0||i==1||i==3||i==4||h2))?DIS:br?BR_DIS:'';
  const tp=taps.find(p=>t>=p[0]-.3&&t<=p[0]+.3);$('tap').style.opacity=0;
  if(tp&&ph&&!lv&&!chat){let e=q(tp[1]);if(e){if(!tp[2]||t<tp[0]+.1){const r=e.getBoundingClientRect();if(r.width)tp[2]=[r.x+r.width/2,r.y+Math.min(r.height/2,60)]}if(tp[2]){const z=(t-tp[0])/.3;$('tap').style.cssText=`left:${15+tp[2][0]*S}px;top:${15+tp[2][1]*S}px;opacity:${1-Math.abs(z)*.9};transform:scale(${1.25-.35*(1-Math.abs(z))})`}}}
- if(end){[...$('end').children].forEach((c,n)=>{const z=pop((u-n*.18)/.35);c.style.opacity=cl((u-n*.18)/.15);c.style.transform=`scale(${.7+.3*z})`});const c=$('end').children[3];if(u>1.4)c.style.transform=`scale(${1+.03*Math.sin((u-1.4)*5)})`}
+ if(end){const E=$('end'),pp=(c,t)=>{const z=pop((u-t)/.35);c.style.opacity=cl((u-t)/.15);c.style.transform=`scale(${.7+.3*z})`};[0,.15,OFF+.3,.6,.8].forEach((t,n)=>pp(E.children[n],t));const w=E.querySelector('.was'),g=ease((u-OFF+.32)/.4),o=E.querySelector('.old'),pr=E.querySelectorAll('.pre,.pre2');w.style.opacity=cl((g-.6)/.35);w.style.setProperty('--k',cl((u-OFF-.1)/.25));pp(o,.3);if(g>0){o.style.opacity=1-cl((g-.55)/.4);o.style.transform=`translate(${50*g}px,${-160*g}px) scale(${1-.78*g})`}pr.forEach(q=>q.style.opacity=cl((u-.3)/.2)*(1-cl(g*2.5)));pp(E.querySelector('.now'),OFF);const c=E.children[3];if(u>1.4)c.style.transform=`scale(${1+.03*Math.sin((u-1.4)*5)})`}
  document.getAnimations().concat(D.getAnimations(),...TF.map(d=>d.getAnimations())).forEach(a=>a.pause())}
 </script></body></html>
