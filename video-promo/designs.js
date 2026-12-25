@@ -16,7 +16,7 @@ body[data-design=bersih] .alt.b,body[data-design=sport] .alt.s{display:block}
 body[data-design=bersih]{--bg:#f3f6fb;--panel:#fff;--panel2:#f1f5fc;--line:#d3dcec;--ink:#14203a;--mute:#56637f;--gold:#1d4ed8;--gold2:#2456dc;--goldink:#fff;--ok:#0f7a45;background:#f3f6fb}
 body[data-design=bersih] :is(.card,.vs,.testi,.cta,.tabs){box-shadow:0 6px 20px #1b2f6414;border-width:1px;border-color:#e0e7f3}
 body[data-design=bersih] .cta{background:#fff}
-body[data-design=bersih] :is(.field,select,.menu){background:#fff}
+body[data-design=bersih] :is(.field,select,.menu,.db input:not([type=checkbox])){background:#fff}
 body[data-design=bersih] :is(.chip,.vchips button)[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8}
 body[data-design=bersih] :is(.tabs button[aria-selected=true],.vchips button[aria-pressed=true]) small{color:#dbe6ff}
 body[data-design=bersih] .chip{border-radius:99px}
@@ -32,11 +32,11 @@ body[data-design=sport]{--bg:#0d0d0f;--panel:#17171a;--panel2:#212126;--line:#3d
 body[data-design=sport] :is(.card,.vs,.testi,.cta,.tabs,.tabs button,.chip,.seg,.field,select,.car,.mc,.res,.vchips button,.vs .two>div,.diff div,.btn,.ftabs button,.dpick button,.step>button,.promo,.top img.me){border-radius:4px}
 body[data-design=sport] :is(.card,.vs){border:0;border-top:4px solid #e0261f}
 body[data-design=sport] .cta{background:var(--panel)}
-body[data-design=sport] :is(.field,select,.menu){background:#0d0d0f}
+body[data-design=sport] :is(.field,select,.menu,.db input:not([type=checkbox])){background:#0d0d0f}
 body[data-design=sport] :is(.tabs button[aria-selected=true],.chip[aria-pressed=true],.vchips button[aria-pressed=true],.seg button[aria-pressed=true],.btn.pri,.vs .vsb){background:#d31d17;border-color:#d31d17}
 body[data-design=sport] :is(.tabs button[aria-selected=true],.vchips button[aria-pressed=true]) small{color:#ffdedb}
 body[data-design=sport] :is(.top h1,.big-h,.car .nm,.vs h3){font-style:italic;text-transform:uppercase}
-body[data-design=sport] .promo{border:0;text-align:left;padding:20px;color:#fff;background:linear-gradient(112deg,#d31d17 0 58%,#fff 58% 60%,#26262b 60%)}
+body[data-design=sport] .promo{border:0;text-align:left;padding:20px;color:#fff;background:linear-gradient(112deg,#d31d17 0 72%,#fff 72% 74%,#26262b 74%)}
 body[data-design=sport] .res{background:linear-gradient(112deg,#b81611,#e0261f)}
 body[data-design=sport] .mir .on{background:#e0261f33}
 .alt small{display:block;font-size:12.5px;font-weight:600;opacity:.95}.alt b{display:block;font-size:25px;font-weight:800;line-height:1.12}
