@@ -1,0 +1,6 @@
+app.html
+*.mp4
+*.wav
+*.png
+*.woff2
+.build/

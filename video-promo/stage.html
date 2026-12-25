@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#08112a;font-family:Poppins,'Noto Color Emoji';color:#f3efe2}
+#st{position:absolute;inset:0;background:radial-gradient(ellipse 900px 700px at 50% 0,#2c4296,transparent),radial-gradient(ellipse 900px 600px at 50% 100%,#1b2c66,transparent),#08112a}
+#cap{position:absolute;left:60px;right:60px;top:150px;height:250px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:66px;line-height:1.14;text-wrap:balance}
+#cap em{font-style:normal;color:#f6d77e}
+#ph{position:absolute;left:165px;top:425px;width:750px;height:1085px;border-radius:56px;background:#05080f;border:3px solid #4a5a8c;box-shadow:0 40px 90px #000a;transform-origin:50% 50%}
+.scr{position:absolute;inset:15px;border-radius:42px;overflow:hidden;background:#0b1633}
+iframe{border:0;width:400px;height:586px;transform:scale(1.79);transform-origin:0 0}
+#tap{position:absolute;width:84px;height:84px;margin:-42px;border-radius:50%;background:#ffffff55;border:5px solid #fff;box-shadow:0 0 0 3px #0006;opacity:0}
+#dis{position:absolute;left:60px;right:60px;top:1528px;text-align:center;font-size:23px;line-height:1.35;color:#c6cfe8}
+/* chat */
+#chat{background:#eef0f4;color:#17203a;display:flex;flex-direction:column}
+#chat .hd{background:#13204a;color:#fff;padding:26px 30px;font-weight:700;font-size:34px;display:flex;gap:20px;align-items:center}
+#chat .hd i{width:66px;height:66px;border-radius:50%;background:#e6b84a;color:#3a2a05;display:grid;place-items:center;font-style:normal;font-weight:800}
+#chat .hd small{display:block;font-weight:400;font-size:22px;opacity:.8}
+#msgs{padding:34px 26px;display:flex;flex-direction:column;gap:20px;font-size:37px;line-height:1.3;font-weight:600}
+.m{max-width:82%;padding:22px 28px;border-radius:28px;background:#fff;align-self:flex-start;box-shadow:0 2px 6px #0002;transform-origin:0 100%}
+.m.me{align-self:flex-end;background:#dbe5ff;transform-origin:100% 100%}
+.m small{display:block;text-align:right;font-weight:400;font-size:21px;color:#667;margin-top:4px}
+.doc{display:flex;gap:18px;align-items:center}.doc b{background:#c0392b;color:#fff;border-radius:12px;padding:18px 12px;font-size:26px}
+/* end */
+#end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 90px 260px}
+#end .a{font-size:52px;font-weight:700}#end .p{font-size:250px;font-weight:800;color:#f6d77e;line-height:1}#end .b{font-size:46px;font-weight:600;margin-top:6px}
+#end .c{margin-top:70px;background:linear-gradient(#f6d77e,#e6b84a);color:#3a2a05;border-radius:99px;padding:30px 64px;font-size:58px;font-weight:800}
+#end .d{margin-top:56px;font-size:34px;color:#c6cfe8}
+[hidden]{display:none!important}
+</style></head><body><div id="st"><div id="cap"></div>
+<div id="ph"><div class="scr" id="chat"><div class="hd"><i>C</i><div>Customer<small>contoh perbualan</small></div></div><div id="msgs"></div></div>
+<div class="scr" id="app"><iframe id="f" src="app.html#sa"></iframe></div><div id="tap"></div></div>
+<div id="dis"></div>
+<div id="end" hidden><div class="a">Kalkulator Proton<br>atas nama kau sendiri</div><div class="p">RM99</div><div class="b">setup, untuk 3 SA pertama</div><div class="c">Komen “KALKULATOR”</div><div class="d">Bang Taf Motorsport</div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const f=$('f');let W,D;const S=1.79;
+// scene lengths (s); retime here once a voice-over exists
+const LEN=[3.2,5.8,10,7,7,7,5,5];const T=LEN.reduce((a,l)=>(a.push(a.at(-1)+l),a),[0]);
+const CAP=['Gaji <em>RM3,000</em>, boleh ambil kereta apa?','Kau tengah kira, dia dah tanya <em>SA lain</em>','Masuk gaji dan komitmen, <em>terus nampak</em> yang ikut bajet','Saga Premium: <em>RM547</em> sebulan','Saga atau S70? Beza <em>RM259</em> sebulan','Sebut harga <em>PDF</em>, hantar ke WhatsApp','Nama kau, <em>gambar kau</em>','' ];
+const DIS='Anggaran sahaja. Contoh deposit 10%, 9 tahun, kadar 3% flat (EIR 5.50%).<br>Tertakluk kelulusan bank dan harga semasa.';
+const MS=[[0.15,0,'Bang, gaji 3 ribu boleh ambil kereta apa? Komitmen 500.','8:41'],[3.5,1,'Kejap ye, saya kira dulu…','8:42'],[5.0,1,'Sikit lagi 🙏','8:55'],[6.5,0,'Takpe bang. Saya dah dapat jawapan dari SA lain.','8:56']];
+const PM=[[0,0,'Boleh hantar sebut harga?','8:43'],[0.5,1,'<div class="doc"><b>PDF</b><span>Sebut harga<br>Saga dan S70</span></div>','8:43'],[1.3,0,'Terima kasih bang, senang nak faham.','8:44']];
+const msg=(m,t)=>{const k=pop((t-m[0])/.35);return t<m[0]?'':`<div class="m ${m[1]?'me':''}" style="transform:scale(${k})">${m[2]}<small>${m[3]}</small></div>`};
+// app actions, fired once in order
+const q=s=>D.querySelector(s);let acts=[],done=0,scr=[],taps=[];
+const y=(s,o=0)=>{const e=q(s);return Math.max(0,e.getBoundingClientRect().top+W.scrollY-o)};
+const type=(id,v)=>{q(id).value=v;q(id).dispatchEvent(new W.Event('input',{bubbles:true}))};
+const A=(t,fn)=>acts.push([t,fn]);const tapAt=(t,s,fn)=>{taps.push([t,s]);A(t+.12,fn||(()=>q(s).click()))};
+// scrolls: resolved lazily when their start time is reached
+const Sc=(t,d,g)=>scr.push({t,d,g});
+const BR=[['Nama SA','Proton Sales Advisor',null],['Aina','Sales Advisor · Shah Alam','A','#e58fb0'],['Farid','Sales Advisor · Ipoh','F','#7be0a0'],['Nama Kau','Cawangan kau','★','#f6d77e']];
+let orig;const brand=i=>{const b=BR[i],im=q('.top img');orig??=im.src;q('.top h1').textContent=b[0];q('.top p').textContent=b[1];
+ im.src=b[2]?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${b[3]}"/><text x="50" y="69" font-family="Poppins,sans-serif" font-weight="800" font-size="54" text-anchor="middle" fill="#13204a">${b[2]}</text></svg>`):orig};
+async function init(){await document.fonts.ready;W=f.contentWindow;D=f.contentDocument;await D.fonts.ready;
+ q('#net').value='';let a=T[2];
+ A(a,()=>{type('#net','0');q('#net').value='';type('#com','0');q('#com').value=''});
+ Sc(a-.01,.01,()=>y('.tabs',10));
+ taps.push([a+.5,'#net']);['3','30','300','3000'].forEach((v,i)=>A(a+.8+i*.17,()=>type('#net',v)));
+ taps.push([a+1.9,'#com']);['5','50','500'].forEach((v,i)=>A(a+2.2+i*.17,()=>type('#com',v)));
+ Sc(a+3,1,()=>y('#out .card',8));Sc(a+5.6,1.5,()=>y('#out .mgrid',-0)+150);Sc(a+8.2,1,()=>y('#out .mgrid',60));
+ a=T[3];tapAt(a-.35,'[data-go="Saga"]');A(a-.1,()=>{W.scrollTo(0,y('#depChips',60))});
+ Sc(a+1.6,1.1,()=>y('#out .res',60));
+ a=T[4];Sc(a-.35,.35,()=>y('.tabs',10));tapAt(a+.25,'[data-mode="4"]');Sc(a+1.7,1.1,()=>y('#out .vs',10));Sc(a+4.3,1,()=>y('#out .diff',420));
+ a=T[5];Sc(a-.3,.5,()=>y('#pdfBtn',330));tapAt(a+.45,'#pdfBtn');A(a+.9,()=>{q('#qName').value='Pelanggan contoh'});tapAt(a+1.1,'#qGo');scr.push({t:a+2.3,d:1.1,el:'#qd',g:()=>{const d=q('#qd');return d.scrollHeight-d.clientHeight}});tapAt(a+4.1,'#qShare',()=>{});
+ a=T[6];A(a-.02,()=>{q('#qd').close();W.scrollTo(0,0)});Sc(a-.01,.01,()=>0);[1,2,3].forEach((i)=>A(a+[0,1,2,3][i]*1.05,()=>brand(i)));
+ acts.sort((x,y)=>x[0]-y[0]);
+ return T.at(-1)}
+async function seek(t){
+ while(done<acts.length&&acts[done][0]<=t){const r=acts[done++][1]();await new Promise(r=>setTimeout(r,60))}
+ for(const s of scr)if(t>=s.t&&!s.x){const el=s.el&&q(s.el);if(s.a==null){s.a=el?el.scrollTop:W.scrollY;s.b=s.g()}const k=ease((t-s.t)/s.d),v=s.a+(s.b-s.a)*k;el?el.scrollTop=v:W.scrollTo(0,v);if(k>=1)s.x=1}
+ let i=T.findIndex((x,k)=>t<T[k+1]);if(i<0)i=7;const u=t-T[i];
+ const end=i==7;$('end').hidden=!end;$('ph').hidden=end;$('cap').hidden=end;
+ if($('cap').dataset.i!=i){$('cap').dataset.i=i;$('cap').innerHTML='<div>'+CAP[i]+'</div>'}
+ const k=i?pop(u/.3):1;$('cap').style.transform=`scale(${.85+.15*k})`;$('cap').style.opacity=i?cl(u/.15):1;
+ const sent=i==5&&u>4.6;const chat=i<2||sent;$('chat').hidden=!chat;$('app').hidden=false;$('app').style.visibility=chat?'hidden':'visible';
+ if(chat){$('msgs').innerHTML=(sent?PM.map(m=>msg(m,u-4.6)):MS.map(m=>msg(m,t))).join('');$('msgs').scrollTop=9999}
+ $('dis').innerHTML=i>=2&&i<=6?(i==6?'Contoh nama. Nama dan gambar ditukar untuk setiap SA.':DIS):'';
+ const tp=taps.find(p=>t>=p[0]-.3&&t<=p[0]+.3);$('tap').style.opacity=0;
+ if(tp&&!chat){let e=q(tp[1]);if(e){if(!tp[2]||t<tp[0]+.1){const r=e.getBoundingClientRect();if(r.width)tp[2]=[r.x+r.width/2,r.y+Math.min(r.height/2,60)]}
+  if(tp[2]){const z=(t-tp[0])/.3;$('tap').style.cssText=`left:${15+tp[2][0]*S}px;top:${15+tp[2][1]*S}px;opacity:${1-Math.abs(z)*.9};transform:scale(${1.25-.35*(1-Math.abs(z))})`}}}
+ if(i==0)$('ph').style.transform=`scale(${.94+.06*ease(u/.4)})`;else $('ph').style.transform='';
+ if(end){[...$('end').children].forEach((c,n)=>{const z=pop((u-n*.18)/.35);c.style.opacity=cl((u-n*.18)/.15);c.style.transform=`scale(${.7+.3*z})`});const c=$('end').children[3];if(u>1.4)c.style.transform=`scale(${1+.03*Math.sin((u-1.4)*5)})`}
+ document.getAnimations().concat(D.getAnimations()).forEach(a=>a.pause());
+}
+</script></body></html>
