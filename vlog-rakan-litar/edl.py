@@ -58,7 +58,7 @@ def fill(src, a, speed=1., q=BEAT, tr=None, lo=16, **k):
     r = -total() % q
     while r < lo: r += q
     P(src, a, a+r/FPS*speed, speed, tr=tr, frames=r, **k)
-def C(name, off, frames, src, ss, speed=1., tr=None, z=(1., 1.06), gain=.25): COV.append(dict(name=name, off=off, n=frames, src=src, a=ss, speed=speed, tr=tr, z=z, gain=gain))
+def C(name, off, frames, src, ss, speed=1., tr=None, z=(1., 1.06), gain=.25, **k): COV.append(dict(k, name=name, off=off, n=frames, src=src, a=ss, speed=speed, tr=tr, z=z, gain=gain))
 
 # ---------- HOOK ----------
 P(1874, 16.3, 18.7, 2, tr=None, frames=36, name='hook', gain=.6)
@@ -99,7 +99,8 @@ E(1892, 2.9, 6.3, 102, 'emo1', 'spin', z=(1.0, 1.2), cy=.55)
 P(1894, 6.6, 8.6, 1, tr='zoom', frames=48, gain=.9)
 E(1901, 19.4, 21.2, 54, 'woohoo', 'glitch', z=(1.05, 1.25), cx=.6)
 E(1903, 97.75, 100.15, 72, 'pala', 'flash', z=(1.2, 1.45), cx=.95, cy=.3)
-SP(1903, 30.65, 34.95, tr='whipL', name='tips', cut=False)
+SP(1903, 30.65, 34.95, name='tips', cut=False)
+C('tips', 0, 50, 1893, 5.6, 1, 'whipL', z=(1.2, 1.3), gain=0, cy=.38)
 fill(1901, .2, 1, BAR, tr='zoom', gain=.6, lo=36, z=(1.1, 1.25), cx=.95, cy=.35)
 # ---------- 5 LAUNCH MODE ----------
 SP(1905, 1.8, 5.02, tr='checker', name='tut', cut=False)
@@ -126,8 +127,10 @@ SP(1907, 69.42, 74.1, name='cruise', z0=1.08)
 SP(1906, 10.58, 14.92, tr='flash', name='dream')
 fill(1908, 28.6, 1.2, tr='whipL', gain=.1, lo=30)
 C('puas', 40, 54, 1908, 1.2, 1.1, 'whipL', gain=0)
-C('corner', 8, 46, 1901, 3.0, 1, 'whipR', gain=.5)
-C('shoot', 40, 60, 1903, 38, 1.2, 'whipL', gain=.5)
+# b-roll corner sebenar ikut ayat: masuk corner / keluar corner / shoot corner
+C('corner', 0, 55, 1891, 43.9, 1, 'whipR', z=(1.15, 1.25), gain=.3, cy=.42)
+C('shoot', 0, 70, 1891, 55.3, 1, 'whipL', gain=0)
+C('shoot', 70, 67, 1900, 54.2, 1, 'zoom', z=(1.4, 1.5), gain=.3, cx=.45, cy=.38)
 C('cruise', 14, 60, 1908, 22.2, 1.3, 'whipL', gain=0)
 C('cruise', 74, 42, 1908, 27.0, 1.3, None, gain=0)
 # ---------- 7 F1 + MALAM ----------

@@ -64,7 +64,7 @@ for c in COV:
 for x, y in zip(SEG, SEG[1:]): assert x['f1'] == y['f0'], (x, y)
 OUTL = dict(whipL=5, whipR=5, zoom=5, spin=5, glitch=3); INL = dict(whipL=8, whipR=8, zoom=8, spin=8, glitch=7, flash=8, shutter=8)
 
-CAR = {1872, 1874, 1877, 1889, 1891, 1893, 1894, 1901, 1902, 1903, 1904, 1905}
+CAR = {1872, 1874, 1877, 1889, 1891, 1893, 1894, 1900, 1901, 1902, 1903, 1904, 1905}
 class Reader:
     def __init__(s): s.p = None
     def get(s, p, i):
