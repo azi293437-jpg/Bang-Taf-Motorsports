@@ -4,7 +4,7 @@ W, H, FPS, BEAT, BAR = 1080, 1920, 30, 12, 48
 WORK = os.environ.get('VLOG_WORK', '/tmp/claude-0/s/145255797271/scratchpad')
 RAW, WAV, TR = f'{WORK}/raw', f'{WORK}/work/wav', f'{WORK}/work/tr_turbo'
 
-FIX = {'KSS':'KBS','lunch':'launch','Gitar':'Litar','FF5':'FL5','mencekam.':'mencengkam','mencekam':'mencengkam','model':'modal',
+FIX = {'lunch':'launch','Gitar':'Litar','FF5':'FL5','mencekam.':'mencengkam','mencekam':'mencengkam','model':'modal',
        'keretik':'kereta','bag':'beg','bantaf':'Bang Taf','Bantaf':'Bang Taf','tas':'track','S70RS':'S70 RS','S70RS.':'S70 RS',
        'S70NA':'S70','-lagi':'lagi','-puluh':'puluh','Tinggallah':'Tinggal lah'}
 

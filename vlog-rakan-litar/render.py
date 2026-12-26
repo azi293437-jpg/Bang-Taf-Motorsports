@@ -149,7 +149,7 @@ def zval(p, i):
 SPD = [(0, 0), (16.5, 2), (46.5, 16), (76.5, 35), (106.5, 48), (137, 63), (167, 73), (197, 82), (227, 92), (257, 100), (285, 100)]
 CAP = captions()
 MUTE = [(T('st2'), T('ready')+42)]
-KEY = {'KBS', 'SEPANG', 'S70', 'RS', 'FL5', 'F1', 'LAUNCH', 'MODE', 'SUPERB', 'DREAMS', 'TERCAPAI', 'LAJU', 'BRAKE', 'MENCENGKAM', 'CORNERING', 'SMOOTH', 'BEST', 'DEAL', 'LULUS', '190', 'GILA', 'TAF', 'BANG', 'RIBU', 'MALAM', 'FOLLOW', 'LAST', 'LAP'}
+KEY = {'KSS', 'SEPANG', 'S70', 'RS', 'FL5', 'F1', 'LAUNCH', 'MODE', 'SUPERB', 'DREAMS', 'TERCAPAI', 'LAJU', 'BRAKE', 'MENCENGKAM', 'CORNERING', 'SMOOTH', 'BEST', 'DEAL', 'LULUS', '190', 'GILA', 'TAF', 'BANG', 'RIBU', 'MALAM', 'FOLLOW', 'LAST', 'LAP'}
 def caption(fr, f):
     if any(a <= f < b for a, b in MUTE): return
     for a, b, g in CAP:
