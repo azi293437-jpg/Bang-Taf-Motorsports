@@ -75,9 +75,9 @@ class Reader:
             if ok: s.fr = f
         return s.fr
 RD = Reader()
-def warp(im, s=1., dx=0., dy=0., rot=0., cy=.5, flag=cv2.INTER_LINEAR):
+def warp(im, s=1., dx=0., dy=0., rot=0., cy=.5, flag=cv2.INTER_LINEAR, cx=.5):
     if abs(s-1) < 1e-4 and dx == 0 and dy == 0 and rot == 0: return im
-    M = cv2.getRotationMatrix2D((W/2, H*cy), rot, s); M[0, 2] += dx; M[1, 2] += dy
+    M = cv2.getRotationMatrix2D((W*cx, H*cy), rot, s); M[0, 2] += dx; M[1, 2] += dy
     return cv2.warpAffine(im, M, (W, H), flags=flag, borderMode=cv2.BORDER_REFLECT_101)
 def move(im, tr, e, sign):
     """e: 0 tenang .. 1 paling laju; sign -1 keluar, +1 masuk"""
@@ -146,9 +146,9 @@ def behind(fr, f):
             if tm: tape(fr, f, T(j)+12, T(j)+58, tm+('  ·  SHOWROOM' if j == 'show' else '  ·  S70 RS'), x=330, y=1150, rot=-4, size=48)
 def zval(p, i):
     a, b = p['z']; return a+(b-a)*i/max(1, p['n'])
-SPD = [(0, 0), (16.5, 2), (46.5, 16), (76.5, 35), (106.5, 48), (129.5, 61), (144.5, 73), (159.5, 82), (182, 92), (212, 100), (240, 100)]
+SPD = [(0, 0), (16.5, 2), (46.5, 16), (76.5, 35), (106.5, 48), (137, 63), (167, 73), (197, 82), (227, 92), (257, 100), (285, 100)]
 CAP = captions()
-MUTE = [(T('st2'), T('ready')+42), (T('freeze'), T('freeze')+48)]
+MUTE = [(T('st2'), T('ready')+42)]
 KEY = {'KBS', 'SEPANG', 'S70', 'RS', 'FL5', 'F1', 'LAUNCH', 'MODE', 'SUPERB', 'DREAMS', 'TERCAPAI', 'LAJU', 'BRAKE', 'MENCENGKAM', 'CORNERING', 'SMOOTH', 'BEST', 'DEAL', 'LULUS', '190', 'GILA', 'TAF', 'BANG', 'RIBU', 'MALAM', 'FOLLOW', 'LAST', 'LAP'}
 def caption(fr, f):
     if any(a <= f < b for a, b in MUTE): return
@@ -188,27 +188,34 @@ def lines(fr, f, k=1.):
         P_ = [(c[0]+math.cos(a+d)*r, c[1]+math.sin(a+d)*r*1.35) for d, r in ((0, r0), (w, 1700), (-w, 1700))]
         cv2.fillPoly(ov, [np.int32(P_)], (255, 255, 255), cv2.LINE_AA)
     cv2.addWeighted(ov, .45, fr, .55, 0, fr)
+LOGO = cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logo', 'bt.png'), cv2.IMREAD_UNCHANGED).astype(np.float32)
 @functools.lru_cache(None)
-def sticker():
-    im = RD_F.get(path(V[NAME['freeze']]), 0); m = matte('freeze', 0)
-    b = (m > 110).astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(b); b = (lab == 1+np.argmax(st[1:, 4])).astype(np.uint8) if n > 1 else b
-    o = cv2.dilate(b, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
-    ob, oo = cv2.GaussianBlur(b*255., (0, 0), 1.6), cv2.GaussianBlur(o*255., (0, 0), 1.6)
-    ob, oo = ob[:, :, None]/255, oo[:, :, None]/255
-    return np.dstack([(im*ob+255*(1-ob))*oo, oo*255]).astype(np.float32)
-RD_F = Reader()
-def freeze(fr, f):
-    t = f-T('freeze')
-    if not 0 <= t < 48: return False
-    g = cv2.cvtColor(RD_F.get(path(V[NAME['freeze']]), 0), cv2.COLOR_BGR2GRAY); g = warp(g, 1.1+.002*t, dx=230)
-    k = g.astype(np.float32)/255; c0, c1 = np.array((80, 10, 40)), np.array((70, 60, 255))
-    fr[:] = (c0*(1-k[:, :, None])+c1*k[:, :, None]*1.0).astype(np.uint8); fr[::6] = (fr[::6]*.7).astype(np.uint8)
-    e = eo(t/8); s = fit('BANG', 'anton', 1000)
-    put(fr, txt('BANG', 'anton', s, WH, shadow=False), W/2-(1-e)*W, 420, 1); put(fr, txt('TAF', 'anton', s, Y, shadow=False), W/2+(1-e)*W, 420+s*.92, 1)
-    st = sticker(); put(fr, st, W/2+230+t*.4, H/2+90-t*.3, (1.34+.12*(1-eo(t/6))), 2)
-    tape(fr, f, T('freeze')+8, T('freeze')+48, 'DRIVER HARI INI', y=1500, rot=-4, size=66, box=R, fill=WH)
-    return True
+def logo(w, shadow=True):
+    """Logo BT premultiplied, lebar w px, dengan bayang lembut"""
+    h = round(LOGO.shape[0]*w/LOGO.shape[1]); q = LOGO.copy(); q[:, :, :3] *= q[:, :, 3:]/255
+    q = cv2.resize(q, (w, h), interpolation=cv2.INTER_AREA if w < LOGO.shape[1] else cv2.INTER_CUBIC); m = max(8, w//22)
+    q = cv2.copyMakeBorder(np.clip(q, 0, 255), m, m, m, m, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+    if shadow: sh = cv2.GaussianBlur(q[:, :, 3], (0, 0), m/2.5)*.6; q[:, :, 3] = np.maximum(q[:, :, 3], sh)
+    return q
+def logos(fr, f):
+    """Logo kecil di sudut sepanjang video; logo besar di kad tajuk (gfx) dan penutup"""
+    a, b = T('show')+58, T('end')-4
+    if a <= f < b and not any(T(n) <= f < T(n)+60 for n in ('rev', 'cta')):
+        o = min(1, (f-a)/8, (b-f)/4); put(fr, logo(210), 925, 165, 1, 0, .92*o)
+def ending(fr, f):
+    t = f-T('end')
+    if t < 0: return
+    fr[:] = (cv2.GaussianBlur(fr, (0, 0), 9)*.38).astype(np.uint8)
+    put(fr, txt('JUMPA LAGI!', 'anton', fit('JUMPA LAGI!', 'anton', 800), WH), W/2, 560, pop(t-2, 9), -3)
+    L_ = logo(940); s = pop(t-10, 10)*(1+.0006*t)
+    if t > 10:
+        k = 26 <= t < 50
+        if k:                                   # kilauan lalu atas logo
+            x = (t-26)/24*1.5-.25; h, w = L_.shape[:2]; gx = np.linspace(0, 1, w)[None]+np.linspace(.12, -.12, h)[:, None]
+            g = np.exp(-((gx-x)/.045)**2)[:, :, None]*.75; L_ = L_.copy(); L_[:, :, :3] += (L_[:, :, 3:]-L_[:, :, :3])*g*(L_[:, :, 3:] > 250)
+        put(fr, L_, W/2, 960, s)
+    tape(fr, f, T('end', 24), N+99, 'FOLLOW  ·  COMMENT  ·  SHARE', y=1340, rot=-3, size=50)
+    if t > 108: fr[:] = (fr*(1-(t-108)/12)).astype(np.uint8)
 def step(fr, f):
     st = [('1', 'TEKAN LAUNCH MODE', T('tut', 58)), ('2', 'TEKAN BRAKE', T('st2')+1), ('3', 'PASTIKAN GEAR D', T('st3', 28)), ('4', 'TEKAN MINYAK', T('st3', 52)), ('5', 'LEPAS BRAKE!', T('launch', 18))]
     end = T('launch', 48)
@@ -219,10 +226,10 @@ def step(fr, f):
         put(fr, txt(f'{n}  {t}', 'mb', 58, BK if now else WH, box=Y if now else (30, 30, 38), pad=(26, 14)), 90+txt(f'{n}  {t}', 'mb', 58, BK if now else WH, box=Y if now else (30, 30, 38), pad=(26, 14)).shape[1]/2-30-(1-e)*700, y, 1, 0, o)
 def speed(fr, f):
     t = f-T('launch')
-    if 30 <= t < 226:
+    if 30 <= t < 271:
         v = int(np.interp(t+2, *zip(*SPD))); y = 430
         if f < T('launch', 48): return
-        put(fr, txt(str(v), 'anton', 380, WH if v < 100 else Y), W/2-70, y, pop(t-47, 6)*(1+.12*max(0, 1-abs(t-212)/6) if t > 205 else 1))
+        put(fr, txt(str(v), 'anton', 380, WH if v < 100 else Y), W/2-70, y, pop(t-47, 6)*(1+.12*max(0, 1-abs(t-257)/6) if t > 250 else 1))
         put(fr, txt('KM/J', 'mb', 70, BK, box=Y), W/2+(270 if v > 99 else 215), y+110, 1, -4)
         x0, x1, yy = 120, 960, 740; cv2.rectangle(fr, (x0, yy), (x1, yy+26), (40, 34, 34), -1); cv2.rectangle(fr, (x0, yy), (int(x0+(x1-x0)*v/100), yy+26), (48, 40, 255) if v < 100 else (0, 230, 255), -1)
         for q in range(0, 11): cv2.line(fr, (x0+q*84, yy-12), (x0+q*84, yy), (255, 255, 255), 3)
@@ -244,46 +251,45 @@ def gfx(fr, f):
         for j in (3, 2, 1):
             put(fr, txt('LITAR', 'anton', s2, R, shadow=False, outline=True), W/2, 1010+j*34*eo((t-10)/14), k, -3, o*(.75-.18*j))
         put(fr, txt('RAKAN', 'anton', s1, WH), W/2, 560, k*pop(t+1, 8), -3, o); put(fr, txt('LITAR', 'anton', s2, R), W/2, 1010, k*pop(t-3, 8), -3, o if t > 3 else 0)
-        tape(fr, f, h('title', 12), h('title', 90), 'VLOG TRACK DAY  ·  SEPANG', y=1330, rot=-3, size=56); big(fr, f, h('title', 24), h('title', 90), 'bersama Bang Taf', 1480, 92, WH, -4, 'mark', 7)
-    big(fr, f, h('sampai', 48), h('sampai', 130), 'SAMPAI DAH!', 480, 200, Y, -4)
+        tape(fr, f, h('title', 12), h('title', 90), 'VLOG TRACK DAY  ·  SEPANG', y=1330, rot=-3, size=56); 
+        if t > 22: put(fr, logo(520), W/2, 1590, pop(t-22, 9), 0, o)
+    big(fr, f, h('sampai', 48), h('sampai', 108), 'SAMPAI DAH!', 480, 200, Y, -4)
     tape(fr, f, h('pan1', 4), h('pan1', 48), 'KERETA PADU BERATUR', y=420, rot=-3, size=60)
-    tape(fr, f, h('fl5', 4), h('fl5', 36), 'CIVIC TYPE R', y=420, rot=3, size=74, box=(20, 110, 255), fill=WH); tape(fr, f, h('fl5r', 4), h('fl5r', 36), 'SATU LAGI TYPE R!', y=420, rot=-3, size=66, box=R, fill=WH)
-    tape(fr, f, h('mx5', 4), h('mx5', 36), 'MAZDA MX-5', y=420, rot=3, size=74)
+    tape(fr, f, h('fl5', 4), h('fl5', 42), 'CIVIC TYPE R', y=420, rot=3, size=74, box=(20, 110, 255), fill=WH); tape(fr, f, h('fl5r', 4), h('fl5r', 42), 'SATU LAGI TYPE R!', y=420, rot=-3, size=66, box=R, fill=WH)
+    tape(fr, f, h('mx5', 4), h('mx5', 42), 'MAZDA MX-5', y=420, rot=3, size=74)
     tape(fr, f, h('tips', 4), h('tips', 128), 'TIPS CORNER', y=420, rot=-3, size=78, box=R, fill=WH)
     step(fr, f); speed(fr, f)
     big(fr, f, h('v139', 3), h('v139', 51), '140', 470, 400, R, -3); tape(fr, f, h('v139', 8), h('v139', 51), 'KM/J ATAS TRACK', y=760, rot=-3, size=64)
+    big(fr, f, h('wooo', 3), h('wooo', 50), 'WOOO!', 470, 210, Y, -6, 'mark', 9); big(fr, f, h('woohoo', 5), h('woohoo', 52), 'WOOHOO!', 470, 200, Y, 5, 'mark', 9)
     big(fr, f, h('react', 5), h('react', 66), 'lepas launch...', 430, 120, WH, -4, 'mark', 8)
-    tape(fr, f, h('dream', 22), h('dream', 120), 'DREAM UNLOCKED', y=270, rot=-3, size=84)
-    tape(fr, f, h('n1', 4), h('n1', 72), 'MALAM LAGI PADU', y=420, rot=-3, size=74, box=PU, fill=WH); tape(fr, f, h('sim', 4), h('sim', 48), 'SIM RACING PUN ADA', y=420, rot=3, size=64)
+    tape(fr, f, h('dream', 22), h('dream', 120), 'DREAM UNLOCKED', x=480, y=320, rot=-3, size=74)
+    tape(fr, f, h('n1', 4), h('n1', 72), 'MALAM LAGI PADU', y=420, rot=-3, size=74, box=PU, fill=WH); tape(fr, f, h('sim', 4), h('sim', 46), 'SIM RACING PUN ADA', y=420, rot=3, size=64)
     arrow(fr, f, h('cta', 150), h('cta', 196))
     F0 = h('follow'); button(fr, f, F0+34, h('end')-18, 'FOLLOW', 200, R); button(fr, f, F0+74, h('end')-18, 'COMMENT', 535, (20, 110, 255)); button(fr, f, F0+90, h('end')-18, 'SHARE', 865, PU)
-    t = f-h('end')
-    if t >= 0:
-        fr[:] = (fr*.55).astype(np.uint8); s = fit('JUMPA LAGI!', 'anton', 940); put(fr, txt('JUMPA LAGI!', 'anton', s, WH), W/2, 760, pop(t-2, 9), -3)
-        tape(fr, f, h('end', 10), N+99, 'BANG TAF MOTORSPORTS', y=960, rot=-3, size=62)
-        if t > 84: fr[:] = (fr*(1-(t-84)/12)).astype(np.uint8)
-def neutral(fr):
+def neutral(fr, veg=False):
     """Tint hijau/ungu cermin: tarik warna yang hampir kelabu (langit, awan, jalan) ke neutral; rumput, kulit, merah kekal."""
     y = cv2.cvtColor(fr, cv2.COLOR_BGR2YCrCb).astype(np.float32); c = y[..., 1:]-128
     cr, cb = c[..., 0], c[..., 1]
-    w = np.clip((cb+16)/12, 0, 1); w = w*w*(3-2*w)              # 1 = cyan/mint, 0 = rumput
+    dk = np.clip((150-y[..., 0])/50, 0, 1) if veg else 0         # pokok gelap kekal hijau
+    w = np.clip((cb+16-13*dk)/12, 0, 1); w = w*w*(3-2*w)              # 1 = cyan/mint, 0 = rumput
     c[..., 0] = np.where(cr < 0, cr*(1-.88*w), cr); c[..., 1] = np.where(cr < 0, cb*(1-.3*w), cb)
     p = np.clip((cb-1)/5, 0, 1)*np.clip((16-cr)/8, 0, 1); c[..., 0] = np.where(cr > 0, cr*(1-.85*p), cr)     # ungu -> biru
     lo = 3+13*np.clip((y[..., 0]-135)/35, 0, 1)*(cr < 0)        # awan terang: ambang neutral lebih tinggi
     m = np.sqrt((c**2).sum(2)); k = np.clip((m-lo)/15, 0, 1); k = .3+.7*k*k*(3-2*k)
+    if veg: v = dk*np.clip((-cb-1)/5, 0, 1)*(cr < 0); k = k*(1-v)+1.5*v
     y[..., 1:] = 128+c*k[..., None]
     return cv2.cvtColor(np.clip(y+.5, 0, 255).astype(np.uint8), cv2.COLOR_YCrCb2BGR)
 def frame(f):
     si = next(i for i, s in enumerate(SEG) if s['f0'] <= f < s['f1']); s = SEG[si]; c = s['c']; i = f-s['f0']+s['off']
     fr = RD.get(path(c), 0 if c.get('freeze') else i).copy()
-    if c['src'] in CAR: fr = neutral(fr)    # buang tint cermin depan
+    if c['src'] in CAR: fr = neutral(fr, c['src'] in (1872, 1874))    # buang tint cermin depan
     z = zval(c, i); L = T('launch')
     dx = dy = 0
-    if L <= f < L+226 or T('v139') <= f < T('v139')+51:
+    if L <= f < L+271 or T('v139') <= f < T('v139')+51:
         g = np.random.default_rng(f); am = 9 if f > L+30 else 4; dx, dy = g.normal(0, am, 2); z += .02
-    fr = warp(fr, z, dx, dy, cy=c.get('cy', .5))
-    if L+30 <= f < L+216: lines(fr, f)
-    if not freeze(fr, f): behind(fr, f)
+    fr = warp(fr, z, dx, dy, cy=c.get('cy', .5), cx=c.get('cx', .5))
+    if L+30 <= f < L+261: lines(fr, f)
+    behind(fr, f)
     # masuk/keluar
     k = f-s['f0']; tr = s['tr']
     if tr in ('whipL', 'whipR', 'zoom', 'spin') and k < INL[tr]: fr = move(fr, tr, (1-(k+.5)/INL[tr])**2.2, 1)
@@ -292,7 +298,7 @@ def frame(f):
     if nx and nx['tr'] in OUTL and s['f1']-f <= OUTL[nx['tr']] and s['f1']-s['f0'] > 14:
         q = 1-(s['f1']-f-.5)/OUTL[nx['tr']]
         fr = glitch(fr, q*.7, f) if nx['tr'] == 'glitch' else move(fr, nx['tr'], q**2, -1)
-    gfx(fr, f); card(fr, f)
+    gfx(fr, f); card(fr, f); logos(fr, f); ending(fr, f)
     if f < T('end'): caption(fr, f)
     if tr in ('flash', 'shutter') and k < 8: a = (1-k/8)**1.6; fr = cv2.addWeighted(fr, 1-a, np.full_like(fr, 255), a, 0)
     for p in V:

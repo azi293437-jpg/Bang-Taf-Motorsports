@@ -1,9 +1,9 @@
-"""Matte orang (u2net human seg) untuk efek teks-di-belakang & sticker freeze-frame."""
+"""Matte orang (u2net human seg) untuk efek teks-di-belakang."""
 import cv2, numpy as np, onnxruntime as ort, os
 from edl import *
 from extract import path
 OUT = f'{WORK}/work/matte'; os.makedirs(OUT, exist_ok=True)
-JOBS = {'show': 60, 'rev': 60, 'cta': 60, 'freeze': 1}
+JOBS = {'show': 60, 'rev': 60, 'cta': 60}
 if __name__ == '__main__':
     so = ort.SessionOptions(); so.intra_op_num_threads = 4
     S = ort.InferenceSession(f'{WORK}/work/u2net_human.onnx', so); nm = S.get_inputs()[0].name

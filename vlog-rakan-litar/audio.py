@@ -108,7 +108,7 @@ def main(out):
     add(fx, boom(1.6), T('title')*FS, .7); add(fx, riser(2.2), (T('launch')+30)*FS-2.2*SR, .6); add(fx, boom(1.8), (T('launch')+30)*FS, .95)
     for f in (T('tut', 58), T('st2')+1, T('st3', 28), T('st3', 52), T('launch', 18)): add(fx, click(), f*FS, .7)
     for o in (34, 74, 90): add(fx, click(2100), (T('follow')+o)*FS, .7)
-    add(fx, ding(), (T('dream')+22)*FS, .9); add(fx, ding(), (T('launch')+212)*FS, .5); add(fx, boom(2), T('end')*FS, .6)
+    add(fx, ding(), (T('dream')+22)*FS, .9); add(fx, ding(), (T('launch')+257)*FS, .5); add(fx, boom(2), T('end')*FS, .6)
     quiet = np.ones(L)          # senyap sekejap sebelum launch
     a, b = (T('launch')+20)*FS, (T('launch')+30)*FS; quiet[a:b] = .15
     M = M*duck*quiet; nt = nt*np.repeat(1-.35*act, FS)
