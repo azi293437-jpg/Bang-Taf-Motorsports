@@ -9,6 +9,6 @@
 Klip asal: TikTok rasmi @protoncarsofficial (kredit dipaparkan dalam video).
 
 ## Kapsyen EP1
-Proton sengaja seksa SUV baru dia 😳 Panas, hujan, jalan teruk, air dalam, semua kena. Nak tahu dulu bila harga keluar? Komen X30 👇
+Proton lenjan SUV baru dia 😳 Panas, hujan, jalan teruk, air dalam, semua kena. Nak tahu dulu bila harga keluar? Komen X30 👇
 Video: @protoncarsofficial
 #ProtonX30 #AMA02 #Proton #BangTafMotorsport #KeretaBaru
