@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    {"vo":"Proton sengaja seksa SUV baru dia!","cap":["Proton sengaja *seksa*","SUV baru dia!"],"title":["PROTON SEKSA","SUV BARU DIA!"],"sticker":"shock","clips":[[17.85,0.5,0.7],[34.2,0.35,0.85],[56.45,0.5,0.6],[35.2,0.5,1.0,365]]},
+    {"vo":"Satu, berjemur tengah panas terik.","cap":["*Satu*, berjemur","tengah *panas terik*."],"title":["1. UJIAN","PANAS TERIK"],"sticker":"facepalm","clips":[[22.0,0.5,1.1,290],[24.1,0.5,1.4,290]]},
+    {"vo":"Dua, kena simbah hujan lebat.","cap":["*Dua*, kena simbah","*hujan lebat*."],"title":["2. UJIAN","HUJAN LEBAT"],"sticker":"think","clips":[[25.7,0.85,0.85],[26.65,0.5,0.85,290],[27.7,0.5,0.95,290]]},
+    {"vo":"Tiga, hentam jalan teruk.","cap":["*Tiga*, hentam","*jalan teruk*."],"title":["3. HENTAM","JALAN TERUK"],"sticker":"laugh","clips":[[59.07,0.5,0.5],[30.2,0.86,0.9],[33.0,0.3,1.0]]},
+    {"vo":"Empat, redah air macam banjir.","cap":["*Empat*, redah air","macam *banjir*."],"title":["4. REDAH","AIR DALAM"],"sticker":"list","clips":[[34.2,0.4,0.85],[35.2,0.5,1.6,365]]},
+    {"vo":"Kod dia A M A kosong dua, yang ramai panggil X tiga puluh.","cap":["Kod dia *AMA02*,","yang ramai panggil *X30*."],"title":["KOD AMA02","A.K.A. X30?"],"note":"Nama rasmi belum diumumkan","sticker":"bulb","clips":[[43.7,0.42,1.3],[20.6,0.35,1.2],[13.0,0.35,0.4]]},
+    {"vo":"Jurutera Proton kata, kereta ni dibina dari kosong.","cap":["Jurutera Proton kata,","kereta ni dibina *dari kosong*."],"title":["DIBINA","DARI KOSONG"],"sticker":"arms","clips":[[15.65,0.45,1.0],[13.62,0.6,0.9],[16.85,0.5,0.85]]},
+    {"vo":"Lancar bila? Januari dua ribu dua puluh tujuh.","cap":["Lancar bila?","*Januari 2027*."],"title":["LANCAR","JANUARI 2027"],"note":"Tarikh tepat belum diumumkan","sticker":"fist","clips":[[59.65,0.5,1.3],[61.05,0.6,1.4]]},
+    {"vo":"Harga belum keluar. Jangan percaya harga agak-agak.","cap":["*Harga* belum keluar.","Jangan percaya harga *agak-agak*."],"title":["HARGA?","BELUM KELUAR"],"sticker":"shrug","clips":[[47.3,0.5,1.2],[55.8,0.5,1.2],[17.1,0.5,0.6]]},
+    {"vo":"Nak tahu dulu bila harga keluar? Komen X tiga puluh.","cap":["Nak tahu dulu bila harga keluar?","Komen *X30*."],"cta":"X30","sticker":"point"}
+  ]
+}
