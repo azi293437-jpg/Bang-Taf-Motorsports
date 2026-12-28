@@ -38,7 +38,7 @@ const L=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=
 function scene(s,t,first){const lt=t-s.t0;g.fillStyle=COL[s.bg];g.fillRect(0,0,W,DY+60);
  g.save();g.beginPath();g.rect(0,0,W,DY+60);g.clip();g.fillStyle=s.bg=='navy'?'rgba(255,255,255,.045)':'rgba(0,0,0,.055)';for(let i=-3;i<9;i++){const x=i*240+((t*40)%240);g.beginPath();g.moveTo(x+420,0);g.lineTo(x+520,0);g.lineTo(x+100,DY+60);g.lineTo(x,DY+60);g.fill()}g.restore();
  const ink=INK[s.bg],ac=ACC[s.bg];s.draw({t:first?lt+1.2:lt,r:window.CV?99:lt,T:s.T,ink,ac,bg:COL[s.bg]});
- if(s.st){const[n,cx,w=600]=s.st,p=pop(first?lt+1:lt-.04),v=E.env[Math.min(E.env.length-1,Math.floor(t*30))]||0;img(n,cx,DY+30+(1-p)*520,w,{rot:(1-p)*.25+Math.sin(t*2.1)*.012,sy:1+v*.035,k:1+v*.012})}}
+ if(s.st){const[n,cx,w=600]=s.st,p=pop(first?lt+1:lt-.04),v=E.env[Math.min(E.env.length-1,Math.floor(t*30))]||0;img(n,cx,DY+36+Math.max(0,1-p)*520,w,{rot:Math.max(0,1-p)*.25+Math.sin(t*2.1)*.012,sy:1+v*.035+Math.max(0,p-1)*.55,k:1+v*.012})}}
 function desk(t){g.fillStyle=COL.black;g.beginPath();g.moveTo(0,DY+16);g.lineTo(W,DY-16);g.lineTo(W,H);g.lineTo(0,H);g.fill();g.save();g.clip();g.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<14;i++){g.beginPath();g.moveTo(i*110-60,H);g.lineTo(i*110-20,H);g.lineTo(i*110+190,DY-20);g.lineTo(i*110+150,DY-20);g.fill()}g.restore();
  g.fillStyle=COL.gold;g.beginPath();g.moveTo(0,DY+10);g.lineTo(W,DY-22);g.lineTo(W,DY-8);g.lineTo(0,DY+24);g.fill();
  let c=null;for(const s of E.scenes)for(const q of s.c)if(t>=q.t-.05)c=q;c||=E.scenes[0].c[0];const k=E.scenes[0].c[0]==c?1:.86+.14*pop(t-c.t+.05);
