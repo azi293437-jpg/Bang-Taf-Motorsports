@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Bina video TikTok 1080x1920. build.py ASSETS_DIR OUT.mp4 [VO_DIR]
+"""Bina video TikTok 1080x1920: build.py EP.json ASSETS_DIR VO.mp3 OUT.mp4
 ASSETS_DIR: src.mp4, stickers.png, logo.jpg, fonts/Poppins-*.ttf
-VO_DIR (pilihan): 01.mp3 .. 10.mp3; panjang setiap babak ikut audio."""
+Masa babak dan sari kata dalam EP.json ialah saat dalam VO.mp3."""
 import json, math, multiprocessing as mp, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
@@ -9,28 +9,17 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy import ndimage as nd
 from scipy.signal import butter, sosfilt
 
-A, OUT = Path(sys.argv[1]), sys.argv[2]
-VO = Path(sys.argv[3]) if len(sys.argv) > 3 else None
+EP, A, VO, OUT = json.load(open(sys.argv[1])), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
 W, H, FPS, SR = 1080, 1920, 30, 48000
 NAVY, NAVY2, YEL, WHITE = (8, 26, 64), (13, 34, 80), (246, 201, 45), (255, 255, 255)
-SC = json.load(open(Path(__file__).parent / "scenes.json"))["scenes"]
+SC = EP["scenes"]
 F = lambda w, s: ImageFont.truetype(str(A / f"fonts/Poppins-{w}.ttf"), s)
 PX, PY, PW, PH = 40, 530, 1000, 720
 
 # ---------- masa ----------
-def dur(p):
-    return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(p)]))
-def vofile(i):
-    for e in ("mp3", "wav"):
-        p = VO / f"{i+1:02d}.{e}"
-        if p.exists(): return p
-    sys.exit(f"VO tiada: {i+1:02d}")
-t = 0.0
-for i, s in enumerate(SC):
-    s["vlen"] = dur(vofile(i)) if VO else max(1.7, len(" ".join(s["cap"])) / 14.5)
-    s["t0"], s["len"] = t, round((s["vlen"] + (1.3 if "cta" in s else 0.3)) * FPS) / FPS
-    t += s["len"]
-TOTAL = t
+TOTAL = round(EP["end"]*FPS)/FPS
+ST = [round(s["start"]*FPS) for s in SC] + [round(TOTAL*FPS)]
+for i, s in enumerate(SC): s["t0"], s["n"] = ST[i]/FPS, ST[i+1]-ST[i]
 
 # ---------- stiker: isi lubang + garis putih ----------
 REG = dict(thumbs=(0,0,345,340), arms=(388,0,738,340), think=(714,0,1092,340), shock=(1098,0,1536,340),
@@ -102,17 +91,17 @@ CREDIT = label("Video: @protoncarsofficial", F(500, 28), (190, 202, 228), None, 
 def clip(t0, cx, want, lab_w, n):
     """want = saat sumber ada; diperlahankan jika babak lebih panjang. lab_w = lebar label ujian yang ditutup."""
     dl = f"delogo=x=66:y=414:w={lab_w}:h=56," if lab_w else ""
+    bl = f"minterpolate=fps={FPS}:mi_mode=blend," if n/FPS/want > 1.15 else f"fps={FPS},"
     cw = round(430*PW/PH); x = round((1024-cw)*cx); k = max(1.0, n/FPS/want)
     raw = subprocess.check_output(["ffmpeg","-v","error","-ss",str(t0),"-t",str(want),"-i",str(A/"src.mp4"),"-vf",
-        f"{dl}crop={cw}:430:{x}:72,setpts={k}*(PTS-STARTPTS),fps={FPS},scale={PW+40}:{PH+28}:flags=lanczos,unsharp=5:5:0.6,eq=contrast=1.06:saturation=1.15",
+        f"{dl}crop={cw}:430:{x}:72,setpts={k}*(PTS-STARTPTS),{bl}scale={PW+40}:{PH+28}:flags=lanczos,unsharp=5:5:0.6,eq=contrast=1.06:saturation=1.15",
         "-f","rawvideo","-pix_fmt","rgb24","-"])
     a = np.frombuffer(raw, np.uint8).reshape(-1, PH+28, PW+40, 3)
     return [a[min(j, len(a)-1)] for j in range(n)]
 CUTS = []
 for s in SC:
-    s["n"] = round(s["len"]*FPS); s["st"] = sticker(s["sticker"], 400 if "cta" in s else 350)
-    s["caps"] = [caption(c) for c in s["cap"]]
-    ln = [len(c) for c in s["cap"]]; s["sw"] = s.get("sw") or s["vlen"]*ln[0]/sum(ln)
+    s["st"] = sticker(s["sticker"], 400 if "cta" in s else 350)
+    s["caps"] = [(t, caption(c)) for c, t in s["cap"]]
     if "cta" in s: continue
     s["t1"] = label(s["title"][0], fit(s["title"][0], 700, 100, 960), WHITE)
     s["t2"] = label(s["title"][1], fit(s["title"][1], 700, 100, 880), NAVY, YEL, 44, 14)
@@ -140,13 +129,13 @@ def frame(s, j):
         z = min(1, j/max(1, s["n"])); a = s["fr"][j]; ox, oy = round(40*z), round(28*z)
         fr.paste(Image.fromarray(a[oy:oy+PH, ox:ox+PW]), (PX, PY), PMASK); fr.paste(PEDGE, (PX, PY), PEDGE)
         first = s is SC[0]; o = 1 if first else 0
-        paste(fr, s["t1"], 540, 285, pop(tt+o)); paste(fr, s["t2"], 540, 425, pop(tt-.1+o))
-        if "nt" in s: paste(fr, s["nt"], 540, PY+4, pop(tt-.35))
+        paste(fr, s["t1"], 540, 285, pop(tt+o)); paste(fr, s["t2"], 540, 425, pop(tt-s.get("reveal", .1)+o))
+        if "nt" in s: paste(fr, s["nt"], 540, PY+4, pop(tt-s.get("reveal", 0)-.35))
         st = s["st"]; q = pop(tt-.15+o); bob = 6*math.sin(tt*5)
         if q: fr.paste(st, (round(70 - 420*(1-q)), round(1412-st.height+bob+6)), st)
         cy = 1452; fr.paste(CREDIT, ((W-CREDIT.width)//2, 1512), CREDIT)
-    c = 0 if tt < s["sw"] else 1; ct = tt - (s["sw"] if c else 0)
-    paste(fr, s["caps"][c], 540, cy, .9+.1*min(1, ct/.1) if (ct < .1 and j) else 1)
+    t, im = [c for c in s["caps"] if c[0] <= s["t0"]+tt+.02 or c is s["caps"][0]][-1]; ct = s["t0"]+tt-t
+    paste(fr, im, 540, cy, .9+.1*max(0, ct)/.1 if (ct < .1 and j) else 1)
     if j < 3 and s is not SC[0]: fr = Image.blend(fr, Image.new("RGB", (W, H), WHITE), (.45, .25, .1)[j])
     return fr
 
@@ -171,14 +160,10 @@ def audio(path):
     for s in SC:
         add(fx, max(0, s["t0"]-.25), lo, .30); add(fx, s["t0"], imp, .7)
     for x in CUTS: add(fx, max(0, x-.05), lo[::3], .10)
-    if VO:
-        for i, s in enumerate(SC):
-            raw = subprocess.check_output(["ffmpeg","-v","error","-i",str(vofile(i)),"-ac","1","-ar",str(SR),"-f","f32le","-"])
-            add(vo, s["t0"]+.05, np.frombuffer(raw, np.float32), 1)
-        vo *= .85/max(1e-6, abs(vo).max())
-        env = nd.uniform_filter1d(np.minimum(1, nd.maximum_filter1d(abs(vo), SR//8)*8), SR//8)
-        mix = vo + (bed*.30 + fx*.35)*(1-.6*env)
-    else: mix = bed*.55 + fx*.6
+    raw = subprocess.check_output(["ffmpeg","-v","error","-i",VO,"-ac","1","-ar",str(SR),"-f","f32le","-"])
+    add(vo, 0, np.frombuffer(raw, np.float32), 1); vo *= .85/abs(vo).max()
+    env = nd.uniform_filter1d(np.minimum(1, nd.maximum_filter1d(abs(vo), SR//8)*8), SR//8)
+    mix = vo + (bed*.30 + fx*.35)*(1-.6*env)
     fade = np.ones(N); e = int(TOTAL*SR); fade[e-SR//2:e] = np.linspace(1, 0, SR//2); fade[e:] = 0
     mix = np.tanh(mix*fade)[:e]; mix *= .89/abs(mix).max()
     with wave.open(path, "wb") as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix*32767).astype("<i2").tobytes())
@@ -196,4 +181,4 @@ with tempfile.TemporaryDirectory() as td:
     Path(td+"/l.txt").write_text("".join(f"file '{td}/{i:02d}.mp4'\n" for i in range(len(SC))))
     subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",td+"/l.txt","-i",td+"/a.wav","-map","0:v","-map","1:a","-c:v","copy",
         "-c:a","aac","-b:a","192k","-ac","2","-af","loudnorm=I=-14:TP=-1.5","-ar","48000","-movflags","+faststart","-shortest",OUT], check=True)
-print(f"{OUT}: {TOTAL:.1f}s", "dengan VO" if VO else "tanpa VO")
+print(f"{OUT}: {TOTAL:.1f}s")

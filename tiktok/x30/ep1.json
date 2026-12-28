@@ -1,0 +1,16 @@
+{
+  "vo_tags": "[surprised] Eh korang, Proton seksa SUV baru dia sendiri weh! [pause] [chuckles] Mula-mula, dia jemur dulu tengah panas terik. [pause] Lepas tu, kena simbah hujan lebat. [pause] [mischievously] Tak cukup lagi? Hentam pulak jalan teruk! [pause] [excited] Last sekali, redah air macam banjir. Gila lah! [pause] [curious] Kod dia AMA02, tapi ramai yang panggil X30. [pause] [warmly] Jurutera dia cakap, kereta ni dibina dari kosong tau. [pause] [excited] Lancar bila? Januari 2027! [pause] [sighs] Harga? Belum keluar lagi. Jangan percaya sangat harga agak-agak tu. [pause] [happy] Nak tahu dulu bila harga keluar? Komen je... X30!",
+  "end": 39.8,
+  "scenes": [
+    {"start":0,"cap":[["Eh korang,",0],["Proton *seksa*",0.92],["SUV baru dia sendiri weh!",1.72]],"title":["PROTON SEKSA","SUV BARU DIA!"],"sticker":"shock","clips":[[17.85,0.5,0.6],[34.15,0.35,0.95,365],[56.0,0.5,0.9],[35.2,0.5,1.2,365]]},
+    {"start":3.8,"cap":[["Mula-mula,",3.8],["dia *jemur* dulu",5.55],["tengah *panas terik*.",6.48]],"title":["1. UJIAN","PANAS TERIK"],"sticker":"facepalm","clips":[[22.0,0.5,1.1,290],[23.25,0.5,0.7,290],[24.05,0.5,1.45,290]]},
+    {"start":7.93,"cap":[["Lepas tu, kena simbah",7.93],["*hujan lebat*.",9.7]],"title":["2. UJIAN","HUJAN LEBAT"],"sticker":"think","clips":[[25.7,0.85,0.8],[26.65,0.5,0.85,290],[27.7,0.5,1.2,290]]},
+    {"start":10.8,"cap":[["Tak cukup lagi?",10.8],["Hentam pulak *jalan teruk*!",11.97]],"title":["3. HENTAM","JALAN TERUK"],"sticker":"laugh","clips":[[59.07,0.5,0.5],[30.2,0.86,1.4],[33.0,0.3,1.05]]},
+    {"start":13.9,"cap":[["Last sekali,",13.9],["redah air macam *banjir*.",14.93],["*Gila lah!*",16.7]],"title":["4. REDAH","AIR DALAM"],"sticker":"list","clips":[[34.15,0.4,0.95,365],[35.2,0.5,1.65,365]]},
+    {"start":17.98,"cap":[["Kod dia *AMA02*,",17.98],["tapi ramai yang panggil *X30*.",20.35]],"title":["KOD AMA02","A.K.A. X30?"],"reveal":2.4,"note":"Nama rasmi belum diumumkan","sticker":"bulb","clips":[[43.7,0.42,1.4],[20.6,0.35,1.25],[13.0,0.35,0.4],[54.6,0.6,1.3]]},
+    {"start":22.8,"cap":[["Jurutera dia cakap,",22.8],["kereta ni dibina *dari kosong* tau.",24.03]],"title":["DIBINA","DARI KOSONG"],"sticker":"arms","clips":[[15.65,0.45,1.05],[13.62,0.6,0.9],[16.85,0.5,0.85]]},
+    {"start":26.22,"cap":[["Lancar bila?",26.22],["*Januari 2027!*",27.15]],"title":["LANCAR","JANUARI 2027"],"reveal":0.95,"note":"Tarikh tepat belum diumumkan","sticker":"fist","clips":[[59.65,0.5,1.3],[61.05,0.6,1.4]]},
+    {"start":29.2,"cap":[["*Harga?*",29.2],["Belum keluar lagi.",30.98],["Jangan percaya sangat",32.35],["harga *agak-agak* tu.",33.32]],"title":["HARGA?","BELUM KELUAR"],"reveal":1.8,"sticker":"shrug","clips":[[47.3,0.5,1.9],[57.15,0.5,1.15],[40.15,0.5,1.25],[17.0,0.5,0.7]]},
+    {"start":34.65,"cap":[["Nak tahu dulu bila harga keluar?",34.65],["Komen je... *X30!*",36.35]],"cta":"X30","sticker":"point"}
+  ]
+}
