@@ -5,6 +5,7 @@
 - `build.py`: `python3 build.py ep1.json ASSETS_DIR VO.mp3 OUT.mp4` (tambah `--semak` untuk helaian semakan sahaja)
 - `logo.py`: `python3 logo.py profile.png logo.png`, buat logo tanpa latar
   - ASSETS_DIR (dari Google Drive, tidak dimasukkan dalam repo): `src.mp4`, `stickers.png`, `logo.png`, `fonts/Poppins-{500,600,700,800}.ttf`
+- `poster.py`: `python3 poster.py ASSETS_DIR OUT_DIR`, buat poster cover EP1 hingga EP5
 - Perlu: ffmpeg, Python dengan numpy, scipy, Pillow
 
 Klip asal: TikTok rasmi @protoncarsofficial (kredit dipaparkan dalam video).
