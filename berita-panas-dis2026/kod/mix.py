@@ -3,12 +3,13 @@ from scipy.signal import butter,sosfiltfilt
 S='/tmp/claude-0/s/831568504960/scratchpad'; R=48000
 def rd(f,ss=0,t=None,ch=1): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f,'-ac',str(ch),'-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,'<f4').reshape(-1,ch).astype(float)
 OFF=[36.0,72.0,104.55,36.0,72.0]
-for n in range(1,6):
+import sys
+for n in map(int,sys.argv[1].split(",")):
     m=json.load(open(f'{S}/meta{n}.json')); N=int(m['dur']*R)
     raw=subprocess.run(['ffmpeg','-v','error','-i',f'{S}/vo/{n}.mp3','-af','highpass=f=80,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout
     v=np.frombuffer(raw,'<f4').astype(float); v=np.pad(v,(0,max(0,N-len(v))))[:N]
     env=np.sqrt(np.clip(sosfiltfilt(butter(1,4,fs=R,output='sos'),v*v),0,None)); vr=np.sqrt((v[env>env.max()*.12]**2).mean()); v*=.13/vr; env*=.13/vr
-    mu=rd(f'{S}/a/music.m4a',OFF[n-1],m['dur'],2); mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N]; mu*=.13/np.sqrt((mu**2).mean())
+    mu=rd(f'{S}/a/music.m4a',OFF[(n-1)%5],m['dur'],2); mu=np.pad(mu,((0,max(0,N-len(mu))),(0,0)))[:N]; mu*=.13/np.sqrt((mu**2).mean())
     duck=np.clip(env/.05,0,1); gain=10**((-13-9*duck)/20); mu*=gain[:,None]
     f=np.ones(N); k=int(.8*R); f[-k:]=np.linspace(1,0,k); mu*=f[:,None]
     fx=np.zeros(N)
