@@ -1,5 +1,7 @@
 # Kapsyen 20 video berita (nombor 06 hingga 25)
 
+Kemas kini 2 Januari 2027: jangan post video 06 dan 07, dua-dua dah tamat 31 Disember. Jadual terbaru dalam `JADUAL_POSTING.md`.
+
 Salin kapsyen, tampal kat TikTok, lepas tu pin komen yang aku tulis. Hidupkan label "AI-generated content" masa post, sebab suara dijana AI.
 
 Tarikh, masa dan cover setiap video ada dalam `JADUAL_POSTING.md`. Kalau pembahagian masa kat bawah tak sama, ikut jadual tu.

@@ -30,7 +30,7 @@ Sumber untuk topik lain ada dalam `SKRIP_20.md`. Sumber topik baru ada kat bawah
 
 ## 12. cukai_rm12000
 
-[excited] Gaji bulan Januari nanti, tengok slip betul-betul! [friendly] Kalau tak nak terlepas info macam ni, follow Bang Taf dulu! Okay, sambung. [serious] Pelepasan cukai individu, naik dari sembilan ribu, jadi dua belas ribu ringgit! [excited] Kali pertama naik, sejak dua ribu sepuluh! [curious] Maksud dia apa? Lagi tiga ribu ringgit gaji korang, tak kena cukai. [confidently] Contoh, kalau kadar cukai korang sebelas peratus, jimat lebih kurang tiga ratus tiga puluh ringgit setahun! [serious] Tapi jangan silap! Ni untuk pendapatan tahun dua ribu dua puluh tujuh. [warmly] Masa isi cukai tahun depan, masih guna sembilan ribu. [curious] Duit lebih tu nak buat apa? Service kereta, atau simpan? Komen! [happy] Dan jangan lupa follow Bang Taf!
+[excited] Gaji bulan Januari nanti, tengok slip betul-betul! [friendly] Kalau tak nak terlepas info macam ni, follow Bang Taf dulu! Okay, sambung. [serious] Pelepasan cukai individu, naik dari sembilan ribu, jadi dua belas ribu ringgit! [excited] Kali pertama naik, sejak dua ribu sepuluh! [curious] Maksud dia apa? Lagi tiga ribu ringgit gaji korang, tak kena cukai. [confidently] Contoh, kalau kadar cukai korang sebelas peratus, jimat lebih kurang tiga ratus tiga puluh ringgit setahun! [serious] Tapi jangan silap! Ni untuk pendapatan tahun dua ribu dua puluh tujuh. [warmly] Masa isi cukai, masih guna sembilan ribu. [curious] Duit lebih tu nak buat apa? Service kereta, atau simpan? Komen! [happy] Dan jangan lupa follow Bang Taf!
 
 ## 13. kwsp_rm300000
 
@@ -82,7 +82,7 @@ Sumber untuk topik lain ada dalam `SKRIP_20.md`. Sumber topik baru ada kat bawah
 
 ## 25. pemandu_mabuk_pampasan
 
-[serious] Memandu mabuk, langgar orang. Lepas ni, kena bayar mangsa! [friendly] Follow dulu tau, nanti terlepas info penting. Okay, sambung! [serious] Dalam Belanjawan dua ribu dua puluh tujuh, kerajaan umum nak pinda Akta Pengangkutan Jalan. [confidently] Pemandu mabuk, atau khayal dadah, wajib bayar pampasan kepada mangsa. [sad] Setakat Ogos tahun ni, dah dua puluh lapan kes maut. [serious] Tapi ingat, benda ni belum jadi undang-undang lagi. Sasaran dibentang di Parlimen, awal tahun depan. [warmly] Dah minum? Jangan drive. Panggil e-hailing, atau call kawan. Nyawa orang tak ada harga. [curious] Setuju tak, pemandu mabuk kena bayar? Komen! [happy] Dan jangan lupa follow Bang Taf!
+[serious] Memandu mabuk, langgar orang. Lepas ni, kena bayar mangsa! [friendly] Follow dulu tau, nanti terlepas info penting. Okay, sambung! [serious] Dalam Belanjawan dua ribu dua puluh tujuh, kerajaan umum nak pinda Akta Pengangkutan Jalan. [confidently] Pemandu mabuk, atau khayal dadah, wajib bayar pampasan kepada mangsa. [sad] Setakat Ogos, dah dua puluh lapan kes maut. [serious] Tapi ingat, benda ni belum jadi undang-undang lagi. Sasaran dibentang di Parlimen, [warmly] Dah minum? Jangan drive. Panggil e-hailing, atau call kawan. Nyawa orang tak ada harga. [curious] Setuju tak, pemandu mabuk kena bayar? Komen! [happy] Dan jangan lupa follow Bang Taf!
 
 ## Sumber topik baru
 

@@ -5,3 +5,5 @@ Foto: Wikimedia Commons, senarai dan pautan dalam `foto.json` (simpan sebagai `f
 
 Video 06 hingga 25: `eps2.js`, `eps3.js`, `eps4.js` (babak), `props.js` (lukisan 2D), `prompt.cjs` (skrip suara), `w<n>.json` (masa setiap perkataan), `env<n>.json` (gerak mulut stiker), `jadi.sh` (cantum MP4).
 Plat nombor dalam foto 58 dan 60 dikaburkan.
+
+Video 26 hingga 35: `eps5.js`. `potong.py` buang perkataan tarikh yang dah basi daripada suara sedia ada (video 12 dan 25) tanpa jana suara baru.
